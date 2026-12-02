@@ -5,7 +5,7 @@ enableToc: true
 openToc: true
 tags: ["tool", "ai", "agents", "open-source", "self-improving", "messaging", "memory"]
 type: tool
-sources: ["_raw/processed/2026-05-03_NousResearchhermes-agent.md", "_raw/processed/2026-11-22_Building always-on agents.md"]
+sources: ["_raw/processed/2026-05-03_NousResearchhermes-agent.md", "_raw/processed/2026-11-22_Building always-on agents.md", "_raw/processed/2026-12-02_wangzan101Mika An on-device AI agent for Android that operates apps and the web to get things done for you.md"]
 agent-created: true
 agent-reviewed: 2026-05-16
 summary: "Nous Research self-improving agent — TUI + Telegram/Discord/Slack/WhatsApp/Signal gateway, autonomous skill creation, FTS5 cross-session search, Honcho user modeling, runtime on a $5 VPS"
@@ -87,6 +87,7 @@ Risks:
 - **[[Ruflo]]** — agent orchestration platform (98 agents, swarm + federation), Hermes is single-agent (Ruflo is a multi-agent platform with MCP)
 - **[[Everything Claude Code]]** — cross-harness perf system; in rc.1 it directly integrates Hermes as the operator workflow layer
 - **OpenClaw** — direct precursor; Hermes has built-in migration (`hermes claw migrate`)
+- **[[Mika]]** — the same remember-and-learn personal agent, but running on an Android phone instead of a server (added 2026-12-02). It remembers stated preferences and turns finished tasks into skills like Hermes, but its reach is the phone itself: it operates any app on a hidden screen, places calls and reads SMS and calendar. You reach it through WeChat or Feishu rather than Telegram, or from Claude Code or Codex on a computer. Apache-2.0, no server; its default Ask mode only confirms spending.
 
 ## 🔗 Resources
 

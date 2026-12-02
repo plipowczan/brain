@@ -5,7 +5,7 @@ enableToc: true
 openToc: true
 tags: ["tool", "ai", "design", "skills", "frontend", "claude-code", "open-source", "apache-2.0"]
 type: tool
-sources: ["_raw/processed/2026-05-28_pbakaus-impeccable.md", "_raw/processed/2026-11-22_How I prompt AI to build good looking demos.md"]
+sources: ["_raw/processed/2026-05-28_pbakaus-impeccable.md", "_raw/processed/2026-11-22_How I prompt AI to build good looking demos.md", "_raw/processed/2026-12-02_Nutlopehallmark Anti-AI-slop design skill for Claude Code, Cursor, and Codex.md"]
 agent-created: true
 summary: "pbakaus/impeccable — a design-language skill (1 skill, 23 commands, 27 anti-pattern rules) that makes any AI coding harness better at frontend design; builds on Anthropic's frontend-design skill, Apache 2.0"
 status-checked: 2026-11-13
@@ -54,6 +54,8 @@ What it adds on top of a base design skill:
 
 **A second slop list, written into the prompt** (added 2026-11-22). Leon Lin puts a ban list into every demo prompt ([[How I Prompt AI to Build Good-Looking Demos (Leon Lin)]]): eyebrow labels, monospace uppercase text, random serif fonts, beige, 01 / 02 / 03 counters, glowing orbs, shockwave rings popping out of everything, and em dashes. It overlaps with Impeccable on fonts and glows. Eyebrow labels, numbered counters, beige and em dashes are clichés I had not seen named here. The two work at different points: his list stops the model from producing the clichés, Impeccable's detector finds the ones that got through anyway. His [[Cook]] skill ships the list as part of its rules.
 
+**A third list, with tiers** (added 2026-12-02). [[Hallmark]] (Together AI, MIT) names Impeccable as one of its inspirations and lints for its own set of tells in a real browser at eight widths: an eyebrow label above every heading, tracked-capital labels, one coloured word in a headline, a page of empty frames or nothing but photographs, a hero that misses its screen, an email sign-up at the end of every page, a form that says thanks without sending anything. Eyebrow labels and uppercase labels are now on both Leon Lin's list and Hallmark's, though not among the Impeccable rules described in this note. Two things it does that Impeccable doesn't: its rules come in tiers (a **Floor** that never ships, **Reflex** gates a build may overrule if it writes down why, **Finish** checks that never block), and its redesign mode records every link, field and handler before a restyle and fails if one goes missing.
+
 ## 🧩 Features
 
 - **23 commands** under `/impeccable`, a shared design vocabulary with the agent. Workflow: `teach` / `document` / `extract` (set up the design system) → `shape` → `craft` → `critique` / `audit` → `polish`. Tone/adjustment verbs: `bolder`, `quieter`, `distill`, `animate`, `colorize`, `typeset`, `layout`, `delight`, `overdrive`, `harden`, `onboard`, `clarify`, `adapt`, `optimize`, `live`. `pin <command>` creates standalone shortcuts (e.g. `/audit`).
@@ -66,6 +68,7 @@ What it adds on top of a base design skill:
 - [[DESIGN MD Spec]] / [[Awesome Design MD]] — the DESIGN.md persistent design-system approach
 - [[UX Pilot]] — generative UI/wireframe platform (different layer: generation vs. design-language guardrails)
 - Anthropic's original `frontend-design` skill — Impeccable's starting point
+- [[Hallmark]] — a design skill inspired partly by Impeccable: 50 material themes, a browser lint at eight widths, tiered gates, a fresh-context reviewer, and a redesign mode that proves the wiring survived
 
 ## Resources
 - License: Apache 2.0 — builds on Anthropic's frontend-design skill (see NOTICE.md for attribution)

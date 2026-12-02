@@ -5,7 +5,7 @@ enableToc: true
 openToc: true
 tags: ["knowledge", "info", "compiled", "ai", "memory", "knowledge-base", "rag", "code-intelligence", "comparison", "agents"]
 type: compiled-note
-sources: ["research deep research — content/_raw/research-workspaces/ai-tools-review-2026-11/", "_raw/processed/2026-11-22_Building always-on agents.md"]
+sources: ["research deep research — content/_raw/research-workspaces/ai-tools-review-2026-11/", "_raw/processed/2026-11-22_Building always-on agents.md", "_raw/processed/2026-12-02_thedotmackclaude-mem Persistent Context Across Sessions for Every Agent.md"]
 agent-created: true
 status-checked: 2026-11-13
 summary: "LightRAG, PageIndex, CocoIndex, OpenKB, OpenWiki, Super Brain, Graphify, Codebase Memory MCP and HORMA: four different jobs, when to pick which, and what none of them solves."
@@ -46,6 +46,7 @@ Every status line was checked against the repository, releases page or docs on *
    - [[Graphify]]: a CLI and skill that builds a graph from code (tree-sitter) and adds docs, images and media through an optional LLM pass.
 4. **Experience memory.** The agent's own trajectories, organised so it can find what worked last time.
    - [[HORMA — Structured Agent Memory|HORMA]] (Duke + Snowflake AI Research): build a hierarchical memory tree first, then navigate it with a small RL-trained policy instead of similarity search. It is a research method, not a product. HORMA stands for Hierarchical Organize-and-Retrieve Memory Agent; the video that introduced it called it "HORMA", the name my note used until 2026-11-13.
+   - [[Claude-Mem]] (added 2026-12-02, after the review, so not in the table below and not status-checked): a shipping tool for this job, aimed at coding agents. Hooks record every tool call, a second "observer" model writes short observations and a summary per session into SQLite with Chroma on top, and the next session starts with an index it searches in three steps. Unlike HORMA it organises nothing by learning; the structure is a fixed schema (types, dates, projects) and the observer's judgement. Apache-2.0, but with a paid hosted observer, analytics on by default and a crypto token in the README.
 
 ## 📒 Side by side
 

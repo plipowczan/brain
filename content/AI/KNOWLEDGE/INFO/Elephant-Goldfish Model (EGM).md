@@ -5,7 +5,7 @@ enableToc: true
 openToc: true
 tags: ["knowledge", "info", "ai", "coding-agents", "claude-code", "agent-skills", "sdd", "specs", "multi-agent", "red-teaming", "methodology"]
 type: knowledge-note
-source: "_raw/processed/2026-11-01_yt-fo9fyl-xJQM_googles-free-elephant-goldfish-ai-agents.md"
+sources: ["_raw/processed/2026-11-01_yt-fo9fyl-xJQM_googles-free-elephant-goldfish-ai-agents.md", "_raw/processed/2026-12-02_cloudflaresecurity-audit-skill A coding-agent skill for multi-phase security audits with independently verified, machine-readable findings.md", "_raw/processed/2026-12-02_Nutlopehallmark Anti-AI-slop design skill for Claude Code, Cursor, and Codex.md"]
 source_repo: "https://github.com/google/elephant-goldfish-model"
 source_url: "https://www.youtube.com/watch?v=fo9fyl-xJQM"
 video_id: "fo9fyl-xJQM"
@@ -152,6 +152,7 @@ Also: EGM's skills and reviewer prompts are tuned for **software design docs**. 
 - **Two different ways to break the echo chamber.** Claudex Loop changes the *model* (Claude writes, Codex attacks). EGM changes the *context* (same model, no memory). The two combine: a zero-context reviewer from another model family is the strongest version of both. Same principle as the roast/council in [[4 Claude Code Upgrades for Making Money (Nate Herk)]] and the swarms in [[Swarm Research — Orchestrating Coding Agents]]: whoever built it should not grade it.
 - **`egm-bootstrap` is DOX by another name.** It builds a README tree bottom-up where [[DOX — Self-Documenting AGENTS.md]] builds an `AGENTS.md` tree, and `egm-drift-report` is the audit that DOX's update-after-edit rule tries to make unnecessary. For this vault's code layer, a weekly drift check of each folder's `AGENTS.md` against its code is the part worth taking.
 - **It fits next to [[OpenSpec]], not instead of it.** OpenSpec versions the change; EGM stress-tests the design before the change is written. EGM's `docs/designs/` plays roughly the role of OpenSpec's proposal and design artifacts. See [[Spec-Driven + Self-Documenting]] and [[AI-Native SDLC Playbook]].
+- **The goldfish shows up outside design docs too** (added 2026-12-02). Two more tools make the fresh reviewer a hard rule. [[Cloudflare Security Audit Skill]] gives every vulnerability candidate to a fresh verifier that tries to disprove it, and its principle reads "the agent that checks a finding is never the agent that found it". It also gives a rare number for repeating the review: in Cloudflare's tests one run found roughly half of what repeated runs found in total. [[Hallmark]] builds the hero section alone and has it reviewed cold before the rest of the page exists, and a fresh-context subagent gets the last word on the finished page.
 - **The cold-reader panel works for content too.** Before a LinkedIn post or landing page goes out, run a scroller, a skeptic, a first-time visitor and a buyer as zero-context subagents ([[LinkedIn Strategy]]). `egm-review-loop` is enough to build this. The paid skill from the video isn't needed.
 
 ## 📖 Further reading / watching
@@ -164,6 +165,7 @@ Also: EGM's skills and reviewer prompts are tuned for **software design docs**. 
 - [[Spec-Driven + Self-Documenting]] — the two axes of agent context engineering
 - [[DOX — Self-Documenting AGENTS.md]] — the doc-tree counterpart to `egm-bootstrap` and `egm-drift-report`
 - [[Claudex Loop]] — adversarial plan review across models (Claude plans, Codex attacks)
+- [[Cloudflare Security Audit Skill]] · [[Hallmark]] — the fresh-reviewer rule applied to security findings and to web design
 - [[Superpowers]] — brainstorm → plan → subagent-driven development
 - [[Matt Pocock Skills]] — grill-me and to-spec, the interview half of the same job
 - [[AI-Native SDLC Playbook]] — Anthropic's intent → spec → plan chain with human gates

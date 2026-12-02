@@ -5,7 +5,7 @@ enableToc: true
 openToc: true
 tags: ["knowledge", "info", "ai", "claude-code", "agent-skills", "coding-agents", "video", "design", "memory", "research", "token-optimization"]
 type: compiled-note
-sources: ["_outputs/answers/2026-07-12_claude-code-tools-i-use-by-operation.md", "_raw/processed/2026-11-20_mksglucontext-mode Context window optimization for AI coding agents. Sandboxes tool output (98% reduction), persists session memory, and   enforces routing across 17 platforms via MCP + hooks.md"]
+sources: ["_outputs/answers/2026-07-12_claude-code-tools-i-use-by-operation.md", "_raw/processed/2026-11-20_mksglucontext-mode Context window optimization for AI coding agents. Sandboxes tool output (98% reduction), persists session memory, and   enforces routing across 17 platforms via MCP + hooks.md", "_raw/processed/2026-12-02_thedotmackclaude-mem Persistent Context Across Sessions for Every Agent.md", "_raw/processed/2026-12-02_mvanhornlast30days-skill AI agent skill that researches any topic across Reddit, X, YouTube, HN, Polymarket, and the web - then synthesizes a grounded summary.md"]
 agent-created: true
 summary: "The tools I actually use to extend Claude Code where it's weak out of the box — video, design, memory, research and token usage — with how I use each."
 ---
@@ -76,6 +76,10 @@ The methodology is Andrej Karpathy's [[LLM Knowledge Bases|LLM Wiki]] — the op
 
 I just started using NotebookLM-py — it's a nice **alternative for pulling YouTube transcripts**, and it puts **most of NotebookLM's options inside Claude Code**. It's an unofficial Python API + CLI + MCP + agent skill for Google NotebookLM ([teng-lin/notebooklm-py](https://github.com/teng-lin/notebooklm-py)); it drives NotebookLM as a **zero-token, grounded synthesis + memory layer** — Gemini does the server-side reasoning, your agent orchestrates. The recipe worth stealing: **distill Deep Research → bake into a `SKILL.md`** the agent loads at startup (build once, reuse with zero runtime tokens), or run a "Master Brain" notebook as cross-session memory queried from `CLAUDE.md`. Caveat: undocumented endpoints, use at your own risk. Install `uv tool install "notebooklm-py[browser]"` then `notebooklm login`. (Self-hosted alternative: [[Open Notebook]].)
 
+### Automatic session memory (catalogued, not tested): [[Claude-Mem]]
+
+The two layers above are memory I curate. [[Claude-Mem]] ([thedotmack/claude-mem](https://github.com/thedotmack/claude-mem), Apache-2.0) records it for me: hooks send every tool call to a local worker, a second "observer" model writes short observations and a summary per session into SQLite, and the next session starts with a compact index it can search in three steps (search → timeline → full records). It is [[Progressive Disclosure]] applied to the agent's own work history. What keeps me from installing it yet: the observer costs model usage on every session, the installer pushes a sign-in and a paid trial, analytics are on by default, and the README promotes a crypto token. [[Context Mode]] covers part of the same job deterministically, without an observer model.
+
 ## 🔎 Research — deeper and more reliable than the built-ins
 
 The built-in web tools are shallow and sometimes broken. My research stack has three legs.
@@ -97,6 +101,10 @@ A skill I found online, now **adapted in this repo for an LLM Wiki like this one
 - **`/research-report`** promotes only the final `report.md` into `content/_raw/inbox/` for [[Agentic Coding|/ingest]] to classify — working files stay outside the published site.
 
 That "deep research → structured records → report → ingest → interlinked notes" loop is the LLM-Wiki adaptation. Related concept: [[Swarm Research — Orchestrating Coding Agents]].
+
+### The recency layer (catalogued, not tested): [[last30days]]
+
+All three legs above read the web as editors and vendors wrote it. [[last30days]] ([mvanhorn/last30days-skill](https://github.com/mvanhorn/last30days-skill), MIT) reads what people said in the last 30 days, on Reddit, Hacker News, Polymarket, GitHub, X, YouTube, TikTok and more, ranks it by engagement and writes one cited brief. It fits the questions the others miss: what a person or company did this month before a meeting, and what users complain about before I build something. Caveat before I run it on client topics: reranking sends the topic and snippets to whatever provider key happens to be in the shell.
 
 ## 🪙 Token usage — spending less mouth, and less brain-food
 
@@ -132,6 +140,8 @@ From [[Token Optimization for Claude Code]] — tools that cut usage 40–98%:
 | Research | [[Firecrawl]] | Built-in scraper flaky | Fallback scraper → clean Markdown |
 | Research | [[NotebookLM-py]] | Shallow deep research | Deep research (to test) |
 | Research | [[Deep-Research-skills]] (agent swarm) | No structured parallel research | Deep research wired to the wiki |
+| Research | [[last30days]] | No recent, people-ranked signal | Catalogued, not yet tested |
+| Memory | [[Claude-Mem]] | Session amnesia, automatically | Catalogued, not yet tested |
 | Token | [[Caveman]] | Verbose output | Output compression (caveat: `full` unreadable, esp. PL) |
 | Token | [[Headroom]] et al. | Bloated context | Catalogued, not yet tested |
 

@@ -5,7 +5,7 @@ enableToc: true
 openToc: true
 tags: ["knowledge", "info", "ai", "open-source", "claude-code", "agents", "token-optimization"]
 type: knowledge-note
-source: "_raw/processed/2026-06-14_yt-zjFE-dBzP_E_you-need-to-try-these-open-source-ai-projects-right-now.md"
+sources: ["_raw/processed/2026-06-14_yt-zjFE-dBzP_E_you-need-to-try-these-open-source-ai-projects-right-now.md", "_raw/processed/2026-12-02_mvanhornlast30days-skill AI agent skill that researches any topic across Reddit, X, YouTube, HN, Polymarket, and the web - then synthesizes a grounded summary.md"]
 source_url: "https://www.youtube.com/watch?v=zjFE-dBzP_E"
 video_id: "zjFE-dBzP_E"
 channel: "Matthew Berman"
@@ -33,6 +33,7 @@ A [[Claude Code]]-style **skill** (install, then `/last30days <query>`) that wor
 - ~40k stars; by **Matt Van Horn** (co-founder of the company that became Lyft).
 - V3 engine **resolves entities before searching** — type `openclaw` and it maps to the right X handle and subreddits.
 - Can `--emit=html` a shareable brief. Good for *recent, trending* knowledge (e.g. researching a week-old term like "loop engineering").
+- **Update 2026-12-02** (from the README, clipped 2026-12-01): it is now at **v4**, and the clipping's star chart shows about 78k stars. v4 reads a company's US patent filings and careers page for unannounced moves, puts the best quotes, Polymarket odds and a share-price line under each story, and can search Reddit as your logged-in account. Reddit, HN, Polymarket and GitHub work with no setup; X, YouTube, TikTok and the rest need keys or browser cookies. → dedicated note: [[last30days]].
 
 ### 2. Open Notebook — local NotebookLM clone
 
@@ -62,7 +63,7 @@ Compresses everything the agent reads (tool outputs, logs, RAG chunks, files, hi
 ## 📖 Further reading/watching
 
 - Source video: https://www.youtube.com/watch?v=zjFE-dBzP_E (Matthew Berman, 15:53)
-- Dedicated tool notes: [[Headroom]], [[Open Notebook]]
+- Dedicated tool notes: [[last30days]], [[Headroom]], [[Open Notebook]]
 - Related: [[gstack]], [[Agent Skills]], [[Caveman]], [[Token Optimization for Claude Code]], [[Context Engineering]]
 - Companion roundup: [[10 Free GitHub Repos That Replace Paid Tools]]
 

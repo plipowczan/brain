@@ -5,7 +5,7 @@ enableToc: true
 openToc: true
 tags: ["tool", "ai", "context-engineering", "token-optimization", "mcp", "hooks", "memory", "claude-code", "coding-agents", "source-available"]
 type: tool
-sources: ["_raw/processed/2026-11-20_mksglucontext-mode Context window optimization for AI coding agents. Sandboxes tool output (98% reduction), persists session memory, and   enforces routing across 17 platforms via MCP + hooks.md"]
+sources: ["_raw/processed/2026-11-20_mksglucontext-mode Context window optimization for AI coding agents. Sandboxes tool output (98% reduction), persists session memory, and   enforces routing across 17 platforms via MCP + hooks.md", "_raw/processed/2026-12-02_thedotmackclaude-mem Persistent Context Across Sessions for Every Agent.md"]
 agent-created: true
 summary: "mksglu/context-mode — MCP server plus agent hooks that keep raw tool output in a sandboxed subprocess and a local SQLite FTS5 index, so only results enter context (98% claimed with hooks, ~60% without), and rebuild the working state after compaction; Elastic License 2.0, 17+ agents"
 repo: "https://github.com/mksglu/context-mode"
@@ -121,6 +121,7 @@ Caveats before I install it:
 - [[Caveman]] — shrinks the output side instead
 - [[Trail-code]] — avoids reading code at all through a prebuilt repo graph
 - Claude Code's built-in `/compact` — lossy and keeps no searchable record
+- [[Claude-Mem]] — overlaps with the session-continuity half (added 2026-12-02). Both hook every tool call into a local SQLite FTS5 store and bring the past back at session start. The difference is who decides what to keep: Context Mode stores deterministic events and searches them with BM25, Claude-Mem runs a second "observer" model that writes observations and session summaries, so it costs model usage on every session. Claude-Mem keeps memory across sessions by default; Context Mode deletes the previous session's data unless you start with `--continue`. Claude-Mem does nothing for the sandbox half.
 
 ## Resources
 

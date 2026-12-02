@@ -6,7 +6,7 @@ openToc: true
 tags: ["knowledge", "info", "ai", "security", "agents"]
 type: knowledge-note
 agent-created: true
-sources: ["_raw/processed/2026-11-22_Building always-on agents.md", "_raw/processed/2026-11-27_aden-hive-hive-repo.md", "_raw/processed/2026-11-27_open-hive-playbooks.md"]
+sources: ["_raw/processed/2026-11-22_Building always-on agents.md", "_raw/processed/2026-11-27_aden-hive-hive-repo.md", "_raw/processed/2026-11-27_open-hive-playbooks.md", "_raw/processed/2026-12-02_cloudflaresecurity-audit-skill A coding-agent skill for multi-phase security audits with independently verified, machine-readable findings.md", "_raw/processed/2026-12-02_wangzan101Mika An on-device AI agent for Android that operates apps and the web to get things done for you.md"]
 summary: "Security analysis of autonomous AI agents — OpenClaw case study, CVEs, supply chain risks, safety practices"
 ---
 
@@ -113,6 +113,16 @@ Two traps from [[Open Hive]] (2026-11-27), both relevant to any agent that reads
 - **An inbound sweep is an injection surface.** Its Inbound Sales Email Sweep reads every vendor pitch, spam folders included, and answers it ([[Open Hive Sales Playbooks]]). Each of those emails is untrusted text the agent acts on. Treat inbound mail as data, and keep the reply a draft.
 - **An LLM supervisor can approve on your behalf.** Open Hive's opt-in Sentinel classifier treats "should I proceed to the next batch?" as needless permission-seeking and prefers `continue` when unsure, and its docs say goal constraints such as "never more than 3 messages per person per week" are only prompt text. An approval written as a question the agent asks is weaker than a gate the runtime enforces ([[Pilot, Skill, Playbook — Open Hive's Fan-out Pattern]]).
 
+A third example of a narrow gate, on a phone (added 2026-12-02): [[Mika]], an open-source Android agent, operates every app on the phone through wireless debugging. Its default **Ask mode** checks with the user only before spending money (orders, payments), plus deleting data and sending texts; everything else in every app runs without asking. Its README warns that automating third-party apps may break their terms of service. A gate that covers only payments says nothing about what the agent reads in mail, chats or banking apps on the way there.
+
+# 🔍 Auditing agent code with agents
+
+The other side of the same problem: checking your own agent code (skills, MCP servers, hooks, the tools an agent calls) for these holes before someone else finds them. [[Cloudflare Security Audit Skill]] (added 2026-12-02) is the skill Cloudflare's vulnerability harness grew from, and three of its rules apply directly here:
+
+- **It has attack classes for LLM-backed targets:** prompt injection, agent and tool abuse, and unsafe handling of model output. These are the OpenClaw failure modes above, turned into hunting prompts.
+- **Target code runs only in an OS-enforced sandbox** with external network off, a sanitised environment, resource limits and writes only to scratch paths. Without that sandbox the skill does not execute the code; it records the lead as `needs_validation` with the one fact it could not check. The same rule fits any agent that runs code it didn't write.
+- **The agent that checks a finding is never the agent that found it**, and one run found only about half of what repeated runs found in Cloudflare's tests. A single audit pass over an agent repo is a sample.
+
 # 📒 Podsumowanie
 
 - OpenClaw wyważył drzwi do ery agentów — próg wejścia drastycznie obniżony, te drzwi się nie zamkną
@@ -123,6 +133,8 @@ Two traps from [[Open Hive]] (2026-11-27), both relevant to any agent that reads
 - Powiązane: [[NemoClaw]], [[Agentic Systems]]
 - [[Building Always-On Agents (Anthropic)]] — Anthropic's architecture for unattended agents: credential proxy, auto mode, deferred tool calls
 - [[Open Hive]] — a batch-agent runtime whose supervisor leans toward continuing and whose goal constraints are prompt text only
+- [[Cloudflare Security Audit Skill]] — a multi-agent security audit of a codebase, with LLM-specific attack classes and a sandbox rule for running target code
+- [[Mika]] — an Android agent with access to every app, whose default approval gate covers only spending
 - [[AI-Native SDLC Playbook]] — Anthropic's managed-settings policy for a regulated enterprise: deny secrets and network egress, an OS-level sandbox with a domain allowlist, managed-only hooks, MCP servers and plugin marketplaces
 
 # 🔗 Zasoby

@@ -5,10 +5,10 @@ enableToc: true
 openToc: true
 tags: ["knowledge", "info", "compiled", "ai", "tools", "map", "agents", "coding-agents", "comparison", "index"]
 type: compiled-note
-sources: ["research deep research — content/_raw/research-workspaces/ai-tools-review-2026-11/", "_raw/processed/2026-11-19_JustVuggcolibri A hierarchical inference engine for frontier MoE models.md", "_raw/processed/2026-11-20_mksglucontext-mode Context window optimization for AI coding agents. Sandboxes tool output (98% reduction), persists session memory, and   enforces routing across 17 platforms via MCP + hooks.md", "_raw/processed/2026-11-20_cathrynlaverydiagram-design Editorial diagram design for Claude Code, Codex, GitHub Copilot, Cursor, Factory Droid, Qoder, and Pi. 45 diagram types. Self-contained HTML + SVG. No shadows. No Mermaid slop.md", "_raw/processed/2026-11-20_morlutorea Reverse engineer anything with agents, from app behavior down to native binaries.md", "_raw/processed/2026-11-22_Leonxlnxcook Give your agent a target, a bar and time, then let it cook.md", "_raw/processed/2026-11-26_Claude Motion Graphics Pack (everything).zip", "_raw/processed/2026-11-27_aden-hive-hive-repo.md"]
+sources: ["research deep research — content/_raw/research-workspaces/ai-tools-review-2026-11/", "_raw/processed/2026-11-19_JustVuggcolibri A hierarchical inference engine for frontier MoE models.md", "_raw/processed/2026-11-20_mksglucontext-mode Context window optimization for AI coding agents. Sandboxes tool output (98% reduction), persists session memory, and   enforces routing across 17 platforms via MCP + hooks.md", "_raw/processed/2026-11-20_cathrynlaverydiagram-design Editorial diagram design for Claude Code, Codex, GitHub Copilot, Cursor, Factory Droid, Qoder, and Pi. 45 diagram types. Self-contained HTML + SVG. No shadows. No Mermaid slop.md", "_raw/processed/2026-11-20_morlutorea Reverse engineer anything with agents, from app behavior down to native binaries.md", "_raw/processed/2026-11-22_Leonxlnxcook Give your agent a target, a bar and time, then let it cook.md", "_raw/processed/2026-11-26_Claude Motion Graphics Pack (everything).zip", "_raw/processed/2026-11-27_aden-hive-hive-repo.md", "_raw/processed/2026-12-02_Nutlopehallmark Anti-AI-slop design skill for Claude Code, Cursor, and Codex.md", "_raw/processed/2026-12-02_cloudflaresecurity-audit-skill A coding-agent skill for multi-phase security audits with independently verified, machine-readable findings.md", "_raw/processed/2026-12-02_mvanhornlast30days-skill AI agent skill that researches any topic across Reddit, X, YouTube, HN, Polymarket, and the web - then synthesizes a grounded summary.md", "_raw/processed/2026-12-02_thedotmackclaude-mem Persistent Context Across Sessions for Every Agent.md", "_raw/processed/2026-12-02_wangzan101Mika An on-device AI agent for Android that operates apps and the web to get things done for you.md", "_raw/processed/2026-12-02_yetonemagpie Pool every plan you pay for.md"]
 agent-created: true
 status-checked: 2026-11-13
-summary: "All 132 AI tool notes in the vault sorted into 13 categories, one sentence each, with the status checked on 2026-11-13 (colibri, Context Mode, Diagram Design, REA, Cook, Motion Ads, Higgsfield and Open Hive, added 2026-11-19 to 2026-11-27, not yet): what it is, whether it is still alive, what to use instead of the retired ones, and where the comparison notes go deeper."
+summary: "All 138 AI tool notes in the vault sorted into 13 categories, one sentence each, with the status checked on 2026-11-13 (colibri, Context Mode, Diagram Design, REA, Cook, Motion Ads, Higgsfield, Open Hive, Hallmark, Cloudflare Security Audit Skill, last30days, Claude-Mem, Mika and magpie, added 2026-11-19 to 2026-12-02, not yet): what it is, whether it is still alive, what to use instead of the retired ones, and where the comparison notes go deeper."
 ---
 
 # AI Tools Map
@@ -33,7 +33,7 @@ For closed products and APIs "active" means the product is sold and documented t
 ## 📒 The review in numbers
 
 - **126 tools** in **13 categories**, each checked on 2026-11-13. Two of them were archived after the review, so the map below listed **124**.
-- **Added after the review:** [[colibri]] (2026-11-19), [[Context Mode]], [[Diagram Design]] and [[REA]] (2026-11-20), [[Cook]] (2026-11-22), [[Motion Ads]] and [[Higgsfield]] (2026-11-26), and [[Open Hive]] (2026-11-27), so the map now lists **132**. They have no status check yet; the counts below are the 2026-11-13 review's.
+- **Added after the review:** [[colibri]] (2026-11-19), [[Context Mode]], [[Diagram Design]] and [[REA]] (2026-11-20), [[Cook]] (2026-11-22), [[Motion Ads]] and [[Higgsfield]] (2026-11-26), [[Open Hive]] (2026-11-27), and [[Hallmark]], [[Cloudflare Security Audit Skill]], [[last30days]], [[Claude-Mem]], [[Mika]] and [[magpie]] (2026-12-02), so the map now lists **138**. They have no status check yet; the counts below are the 2026-11-13 review's.
 - **107 active** and **8 maintained**: most of the field moves fast, many tools ship weekly or daily.
 - **3 slowing**: [[Space Agent]], [[OpenKB]], [[Santander AI Open Source]].
 - **5 stale**: [[MCP Language Server]], Claude Peers MCP (archived), [[Autoresearch]], [[Meme Factory]], [[Slack GIF Creator]].
@@ -62,6 +62,7 @@ The agent you talk to and the harness it runs in: terminal agents, IDEs, open ha
 | [[Cursor]] | A VS Code fork built around agents (Agents Window, cloud agents, CLI, SDK), now owned by SpaceX after the Anysphere acquisition. | active, 3.30 (changelog 2026-11-06) |
 | [[GitHub Copilot]] | GitHub's assistant: completions, chat, cloud and local agents and code review, for teams whose work already lives on GitHub. | active, weekly releases (2026-11-06) |
 | [[Hermes Agent]] | Nous Research's open, model-agnostic personal agent with one gateway for CLI, desktop, web and chat bots, which keeps memory and writes its own skills. | active, v0.23.1 (2026-11-10) |
+| [[Mika]] | An Android app that runs a personal agent on the phone with your own model: it operates any app on a hidden screen, browses, runs code, places calls and learns skills. | added 2026-12-02, not status-checked yet |
 | [[oh-my-pi]] | A terminal coding agent forked from Pi whose tools carry IDE-grade code intelligence: hash-anchored edits, LSP, a debugger and worktree subagents. | active, v18.20.0 (2026-11-12) |
 | [[Agent Zero]] | An open agent framework that gives the model its own Linux container with terminal, browser and desktop apps, driven from a web UI. | active, v2.15 (2026-11-01) |
 | [[Space Agent]] | A browser-runtime agent from the Agent Zero team that builds pages, widgets and workflows straight into its own running workspace. | **slowing**, v0.66 (2026-04-30) |
@@ -114,9 +115,11 @@ Skills, plugins and the lists that index them. Compared in [[Claude Code Skill P
 | [[Awesome Claude Code]] | A hand-picked list of Claude Code resources: guides, skills, plugins, orchestrators, status lines and tooling (CC BY-NC-ND). | active, v3 relaunch 2026-07-03; commits weekly |
 | [[Claude Code Best Practice]] | A reference repo that explains Claude Code primitives, collects sourced tips and compares popular agentic workflows. | active, no releases; last commit 2026-11-13 |
 | [[Deep-Research-skills]] | Five skills that turn a research topic into an items-by-fields matrix filled by parallel web-search subagents, then a report. | maintained, no releases; last commit 2026-08-23 |
+| [[last30days]] | A research skill that searches Reddit, X, YouTube, HN, Polymarket and 20 more sources for the last 30 days, ranks by engagement and writes one cited brief. | added 2026-12-02, not status-checked yet |
 | [[LifeOS]] | Daniel Miessler's personal 'life operating system' for Claude Code (formerly Personal AI Infrastructure, PAI): goals, memory, preferences and verified workflows. | active, v8.761.0 (2026-10-27) |
 | [[ASD-STE100 Skill]] | A skill with a Python linter that rewrites ambiguous English into ASD-STE100 Simplified Technical English for agents and docs. | active, no releases; last commit 2026-11-12 |
 | [[Claude SEO]] | A free Claude Code plugin that runs multi-agent SEO audits (technical, content, schema, AI search) and writes the report locally. | active, v2.6.0 (2026-11-10) |
+| [[Cloudflare Security Audit Skill]] | Cloudflare's skill for a multi-agent security audit of a codebase: isolated hunters, a fresh verifier per finding, schema-checked findings.json. | added 2026-12-02, not status-checked yet |
 | [[UX RULER]] | An open UX and product-discovery skill that walks you or an agent from mission and audience to decisions and metrics. | active, no releases; last commit 2026-10-16 |
 
 ### Memory, knowledge bases & code intelligence
@@ -131,6 +134,7 @@ Long-term memory for agents: document RAG, compiled wikis, code graphs and vecto
 | [[OpenKB]] | A CLI and local web UI where an LLM compiles your documents into an interlinked Markdown wiki you can query and chat with. | **slowing**, v0.4.5 (2026-07-20) |
 | [[OpenWiki]] | LangChain's CLI that writes and maintains a linked Markdown wiki of a repo, or of your sources in personal mode, searchable over MCP. | active, v0.9.0 (2026-11-05) |
 | [[Super Brain]] | An Obsidian-compatible vault template with Claude Code and Codex skills that runs Karpathy's LLM-wiki method. | active, no releases; last commit 2026-10-26 |
+| [[Claude-Mem]] | Hooks plus an observer model that turn a coding agent's sessions into searchable observations, injected as an index at the next session start. | added 2026-12-02, not status-checked yet |
 | [[Codebase Memory MCP]] | A single binary that indexes a repo into a local SQLite knowledge graph and answers structural code questions over MCP. | active, v0.12.1 (2026-10-16) |
 | [[CocoIndex]] | A Python framework with a Rust core that keeps vector indexes, graphs and tables in sync with changing sources incrementally. | active, v1.2.0 (2026-11-09) |
 | [[Trail-code]] | A CLI and MCP server (formerly Graft) that maps a repo with tree-sitter into markdown and keeps a shared store of team learnings. | active, 0.29.0 (2026-11-06) |
@@ -157,6 +161,7 @@ Fewer tokens per task and cheaper models per token: compression proxies, terse-o
 | [[Ponytail]] | A skill that makes coding agents reuse existing code, the standard library or platform features before writing new code. | active, v5.3.3 (2026-10-29) |
 | [[OmniRoute]] | A self-hosted AI gateway with one OpenAI-compatible endpoint over hundreds of providers and their free tiers, with failover. | active, v3.8.53 (2026-11-06) |
 | [[LiteLLM]] | A Python SDK and self-hosted proxy that calls 100+ LLM providers in the OpenAI format, with virtual keys, budgets and fallbacks. | active, v1.109.1 (2026-11-12) |
+| [[magpie]] | A desktop app and local gateway that pools your subscriptions and keys so any of about 90 agents can use any of them, failing over when a quota runs out. | added 2026-12-02, not status-checked yet |
 | [[Peon Ping]] | Hooks that play a game-character voice line and show a notification when your agent finishes, fails or needs input. | active, v2.37.0 (2026-08-26) |
 | [[CLI-Anything]] | A plugin that reads an application's source and generates an installable CLI with JSON output and a SKILL.md for agents. | maintained, v0.4.0 (2026-06-25) |
 
@@ -255,6 +260,7 @@ Skills and tools that make agents better at interface design, and AI design gene
 | Tool | What it is | Status |
 |---|---|---|
 | [[Impeccable]] | A design skill and CLI for coding agents with design playbooks, commands like critique and polish, and an 'AI slop' detector. | active, 4.9.0 (2026-11-13) |
+| [[Hallmark]] | A design skill that builds a page in one of 50 material themes, lints it in a real browser against named AI tells and lets a fresh-context reviewer decide. | added 2026-12-02, not status-checked yet |
 | [[UI UX Pro Max]] | A skill with a local database of UI styles, palettes, fonts and UX rules that produces a design-system spec before building UI. | active, v2.15.0 (2026-08-13) |
 | [[Open Design]] | A desktop and web app that turns your coding-agent CLI or a hosted model into a design agent for prototypes, decks and video. | active, v0.27.1 (2026-11-10) |
 | [[DESIGN MD Spec]] | Google Labs' DESIGN.md format: design tokens in YAML front matter, reasoning in prose, plus a CLI to lint and export. | active, 0.4.0 (2026-07-27) |

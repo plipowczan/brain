@@ -5,7 +5,7 @@ enableToc: true
 openToc: true
 tags: ["knowledge", "info", "ai", "context-engineering", "progressive-disclosure", "agents", "memory"]
 type: knowledge-note
-sources: ["_raw/processed/2026-04-30_progressive-disclosure.md", "_raw/processed/2026-11-22_Building always-on agents.md"]
+sources: ["_raw/processed/2026-04-30_progressive-disclosure.md", "_raw/processed/2026-11-22_Building always-on agents.md", "_raw/processed/2026-12-02_thedotmackclaude-mem Persistent Context Across Sessions for Every Agent.md"]
 agent-created: true
 agent-reviewed: 2026-08-12
 summary: "Index-first context priming — show what exists and retrieval cost, let the agent decide what to fetch"
@@ -50,6 +50,10 @@ Progressive disclosure inverts it:
 - ~800 tokens of index → agent scans → fetches ~200 tokens on demand
 - 100% relevance, 99k tokens free for the actual task
 
+> [!contradiction] Are these savings measured?
+> Earlier: an ~800-token index plus ~200 tokens fetched on demand gives 100% relevance and leaves 99k tokens free (source: Claude-Mem documentation, _raw/processed/2026-04-30_progressive-disclosure.md)
+> New: Claude-Mem's README gives ~50–100 tokens per index row and ~500–1,000 per full record, and says this ratio "is not a measured recall or end-to-end saving"; the total also includes the timeline and the records fetched (issue #4138) (source: _raw/processed/2026-12-02_thedotmackclaude-mem Persistent Context Across Sessions for Every Agent.md)
+
 ## 🧩 The index format
 Compact tabular index showing **what exists, when, type, retrieval cost**:
 
@@ -91,7 +95,9 @@ Emoji icons signal observation type — visual scanning, language-agnostic, toke
 ## The 3-layer workflow (Claude-Mem)
 - **Layer 1 — search** — `search({ query: "hook timeout", limit: 10 })` → returns IDs (~50–100 tokens each)
 - **Layer 2 — timeline** — `timeline({ anchor: 2543, depth_before: 3, depth_after: 3 })` → narrative arc around an observation
-- **Layer 3 — get_observations** — `get_observations({ ids: [2543, 2102] })` → full details for selected IDs
+- **Layer 3 — get_observations** — `get_observations({ ids: [2543, 2102] })` → full details for selected IDs (~500–1,000 tokens each, per the README of 2026-12-01)
+
+The tool behind these docs now has its own note: [[Claude-Mem]]. Hooks feed every tool call to a local worker, a second "observer" model writes the observations, and a `mem-search` skill drives the three MCP tools. Its README now says plainly that "filtering decides how many records you pay to fetch, not how large each one is".
 
 ## The same pattern in agent memory (Anthropic)
 
@@ -136,6 +142,7 @@ The article's reason is the same as here: the always-loaded part is paid on ever
 - [[Agent Skills]] — skills are themselves a progressive-disclosure mechanism (load on demand)
 - [[LLM Knowledge Bases]] — Obsidian vault here uses index-first navigation (`vault-map.md` → `catalog.md` → notes)
 - [[Token Optimization for Claude Code]] — tools that operationalize this pattern
+- [[Claude-Mem]] — the session-memory tool whose docs this note started from: an index of observations first, full records on demand
 - [[Graphify]] — knowledge-graph index over arbitrary content
 - [[Codebase Memory MCP]] — the pattern applied to source code: one graph query (~3.4k tokens) replaces file-by-file grep (~412k tokens), a 99.2% cut
 - [[Structural Retrieval for Code]] — the code-retrieval lanes (LSP / graph / grep) that operationalize index-first over source

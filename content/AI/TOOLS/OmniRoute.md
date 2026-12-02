@@ -5,7 +5,7 @@ enableToc: true
 openToc: true
 tags: ["tool", "ai", "llm", "gateway", "proxy", "token-optimization", "cost-optimization", "mcp", "self-hosted", "open-source", "mit"]
 type: tool
-source: "_raw/processed/2026-10-12_diegosouzapwOmniRoute Never stop coding. Free MIT AI gateway.md"
+sources: ["_raw/processed/2026-10-12_diegosouzapwOmniRoute Never stop coding. Free MIT AI gateway.md", "_raw/processed/2026-12-02_yetonemagpie Pool every plan you pay for.md"]
 agent-created: true
 agent-reviewed: 2026-11-27
 summary: "cheaper-inference/OmniRoute (moved from diegosouzapw on 2026-10-21; owned by the Cheaper Inference gateway org) — self-hosted MIT AI gateway: one OpenAI-compatible endpoint over ~380–393 providers and 1,400+ models, quota-aware auto-fallback across 20 routing strategies, and a 12-engine compression stack (RTK → Caveman) that cuts 15–95% of tokens transparently. v3.8.53 (2026-11-06)."
@@ -150,6 +150,7 @@ New in v3.8.53 that I'd note:
 
 ## Alternatives considered
 - **[[oh-my-pi]]** — a coding agent rather than a gateway, but it does its own routing in the harness (fallback chains on 429s, round-robin credentials, path-scoped model sets), so for one agent it can replace the gateway layer.
+- **[[magpie]]** — a desktop app and local gateway aimed at a different pool (added 2026-12-02): the subscriptions you already pay for (Claude, ChatGPT, Copilot, Gemini, Grok, coding plans sold as keys) rather than hundreds of providers' free tiers. It rewrites each agent's own config file (about 90 agents) instead of launching CLIs through a wrapper, and its routing groups (`smart` = the subscription that renews soonest, `order`, `rotate`, `usage`, `pace`) play the role of OmniRoute's combos. No compression stack. Its secret masking is off by default, like OmniRoute's opt-in credential-masking guardrail, and it fails closed (503) when on and broken. Same caveats in a different shape: sponsors listed first, a daily usage ping, it reads other agents' sign-ins by default, and pooling a vendor's subscription into another agent may break that vendor's terms. MIT.
 - **[[LiteLLM]]** — the mature, boring choice: 100+ APIs in unified OpenAI format with cost tracking and guardrails. No compression stack, no free-tier quota arbitrage, far smaller surface. Better fit for production.
 - **OpenRouter** — hosted, not self-hosted; you pay a margin and hand over your traffic, but there's nothing to run or patch.
 - **[[Ollama]]** — different axis entirely: local models rather than routing to remote ones. Complementary; OmniRoute ships an Ollama provider card.
