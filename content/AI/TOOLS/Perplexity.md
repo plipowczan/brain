@@ -29,7 +29,7 @@ An AI "answer engine": instead of a list of links it returns a synthesized, **ci
 >
 > The guide maps the old tiers to effort levels: Sonar → `fast`, Sonar Pro → `fast`, Sonar Reasoning Pro → `low`, Sonar Deep Research → `high`, and it recommends `xhigh` for deep research. Perplexity's own 2026-08-13 blog post gave a different mapping, so trust the current guide.
 >
-> **Still answered two months after support ended.** In Travelcast's Vienna run on 2026-11-27, Historian, Vibe and Critic sent 19 synchronous calls to `https://api.perplexity.ai/chat/completions` with `sonar-pro` as the model in the request (Historian 17, Vibe 1, Critic 1). Every one came back billed: \$0.15183 in total. The 200 status is inferred, not read directly: the generator's paid-stage log records a cost only for a 200 response, and all 19 calls have one (log read on 2026-11-29). What stays open is how Perplexity served them, as `sonar-pro` or reformulated as Agent API requests, because the generator doesn't store the `model` field of the response.
+> **Still answered two months after support ended.** In Travelcast's Vienna run on 2026-11-27, Historian, Vibe and Critic sent 19 synchronous calls to `https://api.perplexity.ai/chat/completions` with `sonar-pro` as the model in the request (Historian 17, Vibe 1, Critic 1). Every one came back billed: \$0.15183 in total. The 200 status is inferred, not read directly: the generator's paid-stage log records a cost only for a 200 response, and all 19 calls have one (log read on 2026-11-27 and 28, written up on 2026-11-29). What stays open is how Perplexity served them, as `sonar-pro` or reformulated as Agent API requests, because the generator doesn't store the `model` field of the response.
 
 ## Links
 
