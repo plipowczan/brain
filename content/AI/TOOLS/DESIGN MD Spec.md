@@ -5,7 +5,7 @@ enableToc: true
 openToc: true
 tags: ["tool", "ai", "design", "coding-agents", "specs", "design-systems", "google", "open-source"]
 type: tool
-source: "_raw/processed/2026-05-19_google-labs-codedesign.md A format specification for describing a visual identity to coding agents. DESIGN.md gives agents a persistent, structured understanding of a design system.md"
+sources: ["_raw/processed/2026-05-19_google-labs-codedesign.md A format specification for describing a visual identity to coding agents. DESIGN.md gives agents a persistent, structured understanding of a design system.md", "_raw/processed/2026-12-04_designlang.md"]
 agent-created: true
 summary: "Google Labs format spec — DESIGN.md combines YAML design tokens with markdown rationale so coding agents have a persistent, structured grasp of a design system"
 status-checked: 2026-11-13
@@ -95,6 +95,7 @@ When you have an actual brand to enforce across agent-generated UIs. Pairs with 
 
 - [[Awesome Design MD]] — collection of real-brand DESIGN.md files
 - [[UI UX Pro Max]] — design system generator skill
+- [[designlang]] — extracts tokens from a live site; its `verify-ui` command checks a local UI against a `DESIGN.md`
 - [[UX Pilot]], [[UX RULER]], [[Open Design]] — UX generation tools
 - [[Claude Code]] — host agent
 - Frontend Design — skill that consumes these tokens

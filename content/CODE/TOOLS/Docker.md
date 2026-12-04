@@ -8,6 +8,7 @@ type: tool
 agent-created: true
 summary: "Container platform for packaging and deploying applications"
 homepage: "https://www.docker.com/"
+sources: ["_raw/processed/2026-12-04_mutagen-synchronization.md"]
 ---
 # Docker
 
@@ -25,6 +26,8 @@ Essential infrastructure tool. Used for:
 - Deploying [[Qamera AI]] services
 - Running [[NemoClaw]] (k3s-based setup)
 - Isolating services and dependencies
+
+Docker Inc. also owns [[Mutagen]], file synchronization and network forwarding for working against code in containers or on remote hosts.
 
 ## Alternatives considered
 - Podman — Docker-compatible, daemonless. Good alternative but Docker has broader ecosystem.

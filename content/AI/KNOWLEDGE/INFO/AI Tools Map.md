@@ -5,10 +5,10 @@ enableToc: true
 openToc: true
 tags: ["knowledge", "info", "compiled", "ai", "tools", "map", "agents", "coding-agents", "comparison", "index"]
 type: compiled-note
-sources: ["research deep research — content/_raw/research-workspaces/ai-tools-review-2026-11/", "_raw/processed/2026-11-19_JustVuggcolibri A hierarchical inference engine for frontier MoE models.md", "_raw/processed/2026-11-20_mksglucontext-mode Context window optimization for AI coding agents. Sandboxes tool output (98% reduction), persists session memory, and   enforces routing across 17 platforms via MCP + hooks.md", "_raw/processed/2026-11-20_cathrynlaverydiagram-design Editorial diagram design for Claude Code, Codex, GitHub Copilot, Cursor, Factory Droid, Qoder, and Pi. 45 diagram types. Self-contained HTML + SVG. No shadows. No Mermaid slop.md", "_raw/processed/2026-11-20_morlutorea Reverse engineer anything with agents, from app behavior down to native binaries.md", "_raw/processed/2026-11-22_Leonxlnxcook Give your agent a target, a bar and time, then let it cook.md", "_raw/processed/2026-11-26_Claude Motion Graphics Pack (everything).zip", "_raw/processed/2026-11-27_aden-hive-hive-repo.md", "_raw/processed/2026-12-02_Nutlopehallmark Anti-AI-slop design skill for Claude Code, Cursor, and Codex.md", "_raw/processed/2026-12-02_cloudflaresecurity-audit-skill A coding-agent skill for multi-phase security audits with independently verified, machine-readable findings.md", "_raw/processed/2026-12-02_mvanhornlast30days-skill AI agent skill that researches any topic across Reddit, X, YouTube, HN, Polymarket, and the web - then synthesizes a grounded summary.md", "_raw/processed/2026-12-02_thedotmackclaude-mem Persistent Context Across Sessions for Every Agent.md", "_raw/processed/2026-12-02_wangzan101Mika An on-device AI agent for Android that operates apps and the web to get things done for you.md", "_raw/processed/2026-12-02_yetonemagpie Pool every plan you pay for.md"]
+sources: ["research deep research — content/_raw/research-workspaces/ai-tools-review-2026-11/", "_raw/processed/2026-11-19_JustVuggcolibri A hierarchical inference engine for frontier MoE models.md", "_raw/processed/2026-11-20_mksglucontext-mode Context window optimization for AI coding agents. Sandboxes tool output (98% reduction), persists session memory, and   enforces routing across 17 platforms via MCP + hooks.md", "_raw/processed/2026-11-20_cathrynlaverydiagram-design Editorial diagram design for Claude Code, Codex, GitHub Copilot, Cursor, Factory Droid, Qoder, and Pi. 45 diagram types. Self-contained HTML + SVG. No shadows. No Mermaid slop.md", "_raw/processed/2026-11-20_morlutorea Reverse engineer anything with agents, from app behavior down to native binaries.md", "_raw/processed/2026-11-22_Leonxlnxcook Give your agent a target, a bar and time, then let it cook.md", "_raw/processed/2026-11-26_Claude Motion Graphics Pack (everything).zip", "_raw/processed/2026-11-27_aden-hive-hive-repo.md", "_raw/processed/2026-12-02_Nutlopehallmark Anti-AI-slop design skill for Claude Code, Cursor, and Codex.md", "_raw/processed/2026-12-02_cloudflaresecurity-audit-skill A coding-agent skill for multi-phase security audits with independently verified, machine-readable findings.md", "_raw/processed/2026-12-02_mvanhornlast30days-skill AI agent skill that researches any topic across Reddit, X, YouTube, HN, Polymarket, and the web - then synthesizes a grounded summary.md", "_raw/processed/2026-12-02_thedotmackclaude-mem Persistent Context Across Sessions for Every Agent.md", "_raw/processed/2026-12-02_wangzan101Mika An on-device AI agent for Android that operates apps and the web to get things done for you.md", "_raw/processed/2026-12-02_yetonemagpie Pool every plan you pay for.md", "_raw/processed/2026-12-04_opencode.md", "_raw/processed/2026-12-04_snarktank-ralph.md", "_raw/processed/2026-12-04_higgs-audio.md", "_raw/processed/2026-12-04_designlang.md"]
 agent-created: true
 status-checked: 2026-11-13
-summary: "All 138 AI tool notes in the vault sorted into 13 categories, one sentence each, with the status checked on 2026-11-13 (colibri, Context Mode, Diagram Design, REA, Cook, Motion Ads, Higgsfield, Open Hive, Hallmark, Cloudflare Security Audit Skill, last30days, Claude-Mem, Mika and magpie, added 2026-11-19 to 2026-12-02, not yet): what it is, whether it is still alive, what to use instead of the retired ones, and where the comparison notes go deeper."
+summary: "All 142 AI tool notes in the vault sorted into 13 categories, one sentence each, with the status checked on 2026-11-13 (colibri, Context Mode, Diagram Design, REA, Cook, Motion Ads, Higgsfield, Open Hive, Hallmark, Cloudflare Security Audit Skill, last30days, Claude-Mem, Mika, magpie, OpenCode, Ralph, Higgs Audio and designlang, added 2026-11-19 to 2026-12-04, not yet): what it is, whether it is still alive, what to use instead of the retired ones, and where the comparison notes go deeper."
 ---
 
 # AI Tools Map
@@ -33,7 +33,7 @@ For closed products and APIs "active" means the product is sold and documented t
 ## 📒 The review in numbers
 
 - **126 tools** in **13 categories**, each checked on 2026-11-13. Two of them were archived after the review, so the map below listed **124**.
-- **Added after the review:** [[colibri]] (2026-11-19), [[Context Mode]], [[Diagram Design]] and [[REA]] (2026-11-20), [[Cook]] (2026-11-22), [[Motion Ads]] and [[Higgsfield]] (2026-11-26), [[Open Hive]] (2026-11-27), and [[Hallmark]], [[Cloudflare Security Audit Skill]], [[last30days]], [[Claude-Mem]], [[Mika]] and [[magpie]] (2026-12-02), so the map now lists **138**. They have no status check yet; the counts below are the 2026-11-13 review's.
+- **Added after the review:** [[colibri]] (2026-11-19), [[Context Mode]], [[Diagram Design]] and [[REA]] (2026-11-20), [[Cook]] (2026-11-22), [[Motion Ads]] and [[Higgsfield]] (2026-11-26), [[Open Hive]] (2026-11-27), and [[Hallmark]], [[Cloudflare Security Audit Skill]], [[last30days]], [[Claude-Mem]], [[Mika]] and [[magpie]] (2026-12-02), and [[OpenCode]], [[Ralph]], [[Higgs Audio]] and [[designlang]] (2026-12-04), so the map now lists **142**. They have no status check yet; the counts below are the 2026-11-13 review's.
 - **107 active** and **8 maintained**: most of the field moves fast, many tools ship weekly or daily.
 - **3 slowing**: [[Space Agent]], [[OpenKB]], [[Santander AI Open Source]].
 - **5 stale**: [[MCP Language Server]], Claude Peers MCP (archived), [[Autoresearch]], [[Meme Factory]], [[Slack GIF Creator]].
@@ -72,6 +72,7 @@ The agent you talk to and the harness it runs in: terminal agents, IDEs, open ha
 | [[Laya]] | A library, CLI and server that answers typed questions (choice, score, yes/no) about a text in one non-generative pass. | active, v0.4.31 (2026-11-10) |
 | [[Lovable]] | An AI app builder: describe a web app in chat and it writes, hosts and deploys a React app with a built-in backend. | active, updated 2026-11-12 |
 | [[v0]] | Vercel's AI builder that turns prompts, screenshots or a repo into React/Next.js apps with shadcn/ui and publishes them to Vercel. | active, updated 2026-11-10 |
+| [[OpenCode]] | An open-source coding agent from Anomaly for terminal, desktop and mobile that works with 200+ model providers. | added 2026-12-04, not status-checked yet |
 
 ### Orchestration, loops & multi-agent
 
@@ -94,6 +95,7 @@ Tools that run several agents, or one agent many times: workflow engines, contro
 | [[herdr]] | A background terminal server with a tmux-style TUI that keeps agent terminals running and shows which are working, blocked or idle. | active, v0.9.5 (2026-10-14) |
 | [[Orca]] | A desktop app (plus mobile companion) for running many CLI coding agents in parallel, each in its own worktree, with diff review. | active, v1.4.258 (2026-11-13) |
 | [[Overmind]] | A platform that ingests an agent's OpenTelemetry traces, scores them per capability and turns them into evals, optimised prompts and fine-tunes. | active, v0.1.32 (2026-11-11) |
+| [[Ralph]] | A bash loop that starts a fresh Amp or Claude Code instance for each PRD story until all pass. | added 2026-12-04, not status-checked yet |
 
 ### Skill packs & curated lists
 
@@ -233,6 +235,7 @@ Speech in and out: TTS models and platforms, voice agents and meeting transcript
 | [[Voicebox]] | A free local desktop voice studio that clones voices, generates speech with open engines, dictates, and speaks for agents over MCP. | maintained, v0.5.0 (2026-04-25) |
 | [[VAPI]] | A developer platform for real-time phone and web voice agents that wires your choice of STT, LLM and TTS to telephony and tools. | active, updated 2026-11-09 |
 | [[Tactiq]] | A browser extension and macOS app that transcribes Meet, Zoom and Teams calls without a bot and writes AI summaries. | active, extension build 3.1.7556 (2026-11-13) |
+| [[Higgs Audio]] | Boson AI's open-weights text-to-speech with voice cloning and 100+ languages, non-commercial licence. | added 2026-12-04, not status-checked yet |
 
 ### Image, video & memes
 
@@ -268,6 +271,7 @@ Skills and tools that make agents better at interface design, and AI design gene
 | [[Diagram Design]] | A skill that draws 45 diagram types as one self-contained HTML/SVG file in a strict editorial style matched to your site's brand, and redraws draw.io, Mermaid and Excalidraw files. | added 2026-11-20, not status-checked yet |
 | [[Cook]] | A skill for visual builds that must match reference images (3D worlds in code, films, launch videos): numeric bar, time floor, zero-context critics, stills before the final render. | added 2026-11-22, not status-checked yet |
 | [[UX Pilot]] | An AI wireframe and high-fidelity UI generator that goes from sketch or PRD to screens and exports to Figma and code. | active, 2.0 (July 2026), updated 2026-10-22 |
+| [[designlang]] | A CLI that reads a live site's design system into tokens and checks AI-made UI against a brand. | added 2026-12-04, not status-checked yet |
 
 ### Domain tools
 

@@ -5,7 +5,7 @@ enableToc: true
 openToc: true
 tags: ["tool", "ai", "agents", "open-source", "self-improving", "messaging", "memory"]
 type: tool
-sources: ["_raw/processed/2026-05-03_NousResearchhermes-agent.md", "_raw/processed/2026-11-22_Building always-on agents.md", "_raw/processed/2026-12-02_wangzan101Mika An on-device AI agent for Android that operates apps and the web to get things done for you.md"]
+sources: ["_raw/processed/2026-05-03_NousResearchhermes-agent.md", "_raw/processed/2026-11-22_Building always-on agents.md", "_raw/processed/2026-12-02_wangzan101Mika An on-device AI agent for Android that operates apps and the web to get things done for you.md", "_raw/processed/2026-12-04_daytona.md"]
 agent-created: true
 agent-reviewed: 2026-05-16
 summary: "Nous Research self-improving agent — TUI + Telegram/Discord/Slack/WhatsApp/Signal gateway, autonomous skill creation, FTS5 cross-session search, Honcho user modeling, runtime on a $5 VPS"
@@ -54,6 +54,7 @@ Native Windows = no; WSL2 required.
 - **Scheduled automations** — built-in cron with delivery to any platform. Daily reports, nightly backups, weekly audits — in natural language, unattended.
 - **Delegates and parallelizes** — spawns isolated subagents for parallel workstreams; Python scripts call tools via RPC, collapsing multi-step pipelines into zero-context-cost turns.
 - **Runs anywhere** — 6 terminal backends: local, Docker, SSH, Daytona, Singularity, Modal. **Daytona / Modal = serverless persistence** — env hibernates when idle, wakes on demand, ~zero cost between sessions.
+- **About the [[Daytona]] backend** (checked 2026-12-04) — Daytona is a paid pay-as-you-go service; its public repository is archived and core development moved to a private codebase in June 2026
 - **Research-ready** — batch trajectory generation, Atropos RL environments, trajectory compression for training next-gen tool-calling models.
 
 ### 🧩 Model providers (bring your own)

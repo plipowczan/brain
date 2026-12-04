@@ -6,7 +6,7 @@ openToc: true
 tags: ["knowledge", "info", "ai", "ux", "design", "product"]
 type: knowledge-note
 agent-created: true
-sources: ["_raw/processed/2026-11-22_How I prompt AI to build good looking demos.md", "_raw/processed/2026-12-02_Nutlopehallmark Anti-AI-slop design skill for Claude Code, Cursor, and Codex.md"]
+sources: ["_raw/processed/2026-11-22_How I prompt AI to build good looking demos.md", "_raw/processed/2026-12-02_Nutlopehallmark Anti-AI-slop design skill for Claude Code, Cursor, and Codex.md", "_raw/processed/2026-12-04_designlang.md"]
 summary: "Hub for AI-driven UX/product design tools — methodology skills (UX RULER) and generative design platforms (UX Pilot)"
 ---
 
@@ -31,6 +31,7 @@ In practice the sensible stack is: **UX RULER** for decisions and product memory
 - [[Impeccable]] — design-language skill (1 skill, 23 commands, anti-slop linter) that hardens any AI harness against generic AI design; extends Anthropic's frontend-design
 - [[Hallmark]] — Together AI's design skill (MIT): deals 3 of 50 material themes, builds the page around its job, lints it in a real browser against named AI tells, and lets a fresh-context reviewer decide; tiered gates (Floor, Reflex, Finish) and a redesign mode that keeps the wiring
 - [[Cook]] — Leon Lin's skill for visual builds that must match reference images (3D worlds in code, films, launch videos): a numeric bar, a time floor, zero-context critics, stills before the final render
+- [[designlang]] — reads a live site's design system into tokens and verifies AI-made UI against a brand file (MIT CLI)
 
 ## 🧩 Feature comparison
 

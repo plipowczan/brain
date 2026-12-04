@@ -5,7 +5,7 @@ enableToc: true
 openToc: true
 tags: ["knowledge", "info", "ai", "coding-agents", "context-engineering", "claude"]
 type: knowledge-note
-sources: ["_raw/processed/2026-04-09_skill_issue_harness_engineering.md", "_raw/processed/2026-11-22_yt-EFGvVCpW9zc_fable-5-2-is-insane-only-if-you-use-it-anthropic-s-way.md"]
+sources: ["_raw/processed/2026-04-09_skill_issue_harness_engineering.md", "_raw/processed/2026-11-22_yt-EFGvVCpW9zc_fable-5-2-is-insane-only-if-you-use-it-anthropic-s-way.md", "_raw/processed/2026-12-04_snarktank-ralph.md"]
 agent-created: true
 summary: "Configuring coding agent harness (CLAUDE.md, MCP, skills, sub-agents, hooks) to maximize output quality"
 ---
@@ -106,6 +106,8 @@ Likelihood sukcesu silnie koreluje z agent's ability to verify own work:
 - Unit/integration tests
 - Code coverage reporting
 - UI testing (Playwright, agent-browser)
+
+[[Ralph]] states this as a precondition for an unattended loop: without typecheck, tests and green CI, broken code compounds across iterations and the loop does not work.
 
 **Context-efficient**: swallow output, only surface errors. Success is silent.
 

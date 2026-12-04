@@ -5,7 +5,7 @@ enableToc: true
 openToc: true
 tags: ["research", "compiled", "ai", "tts", "voice", "polish"]
 type: compiled-note
-source: "research deep research — content/_raw/research-workspaces/tts-silniki-porownanie/"
+sources: ["research deep research — content/_raw/research-workspaces/tts-silniki-porownanie/", "_raw/processed/2026-12-04_higgs-audio.md"]
 agent-created: true
 summary: "19 TTS engines compared for Polish quality and cost; Azure (MOS-backed) wins quality, Polly wins price."
 ---
@@ -527,6 +527,10 @@ summary: "19 TTS engines compared for Polish quality and cost; Azure (MOS-backed
 ### Deployment
 - **Access:** Self-host only. No official hosted API (vendor defunct). Run via the Python package 'coqui-tts' (idiap fork) as a CLI or library, or self-deploy as an API (community guides on Lightning AI, Spheron, Replicate, Docker images, etc.). Weights pulled from Hugging Face (coqui/XTTS-v2).
 
+
+## Added after the research: Higgs Audio v3
+
+Not part of the 19 engines compared above (added 2026-12-04). [[Higgs Audio]] from Boson AI has open weights and lists Polish in its top tier (WER/CER under 5), which measures correct words, not native sound. Boson AI also reports an Emergent TTS win-rate of 53.65% against 43.80% for Fish Audio S2 Pro; that is the vendor's own figure on a different benchmark from the Artificial Analysis Speech Arena cited above. The licence is research and non-commercial, with free use for creator content with attribution.
 
 ## 🔗 Related notes
 

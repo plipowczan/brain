@@ -5,7 +5,7 @@ enableToc: true
 openToc: true
 tags: ["tool", "ai", "open-source", "apache-2.0", "harness", "responsible-ai", "fintech"]
 type: tool
-source: "_raw/processed/2026-06-24_Santander AI Open Source.md"
+sources: ["_raw/processed/2026-06-24_Santander AI Open Source.md", "_raw/processed/2026-12-04_snarktank-ralph.md"]
 agent-created: true
 summary: "Banco Santander AI Lab's open-source org — small models, harness engineering, evolving agents, responsible AI, graph ML for financial services; Apache-2.0"
 status-checked: 2026-11-13
@@ -52,6 +52,8 @@ Run by an **OSPO** with a transparent **two-track release review**:
 
 ## Reasoning for
 Direct overlap with this vault's working themes. **`ralph`** is a production-grade implementation of the loop-engineering idea — fresh session per iteration is exactly the context-rot mitigation behind [[Loop Engineering]] and the [[Harness Engineering]] practice; **`ralph-vault-skill`** auto-generates a project knowledge vault, paralleling [[LLM Knowledge Bases]] / [[OpenKB]]. **`autoguardrails`** and **`mech-gov-framework`** are concrete patterns for the "keys not prompts" / hard-gate governance lesson (see [[Building an AI Second Brain]]). Worth mining for harness and agent-governance ideas from a regulated-bank perspective.
+
+[[Ralph]] (snarktank) is a separate project with the same name and the same fresh-session idea, driven by a PRD with pass/fail stories.
 
 ## Alternatives considered
 - [[Archon]], [[Superpowers]], [[gstack]] — other harness/agent-skill stacks; Santander's angle is governance + responsible AI under banking constraints.

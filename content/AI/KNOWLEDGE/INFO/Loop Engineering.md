@@ -5,7 +5,7 @@ enableToc: true
 openToc: true
 tags: ["knowledge", "info", "ai", "coding-agents", "agentic-engineering", "orchestration", "cost-optimization", "claude-code"]
 type: knowledge-note
-sources: ["_raw/processed/2026-06-18_yt-UztrFXaSWv0_the-creators-of-claude-code-and-openclaw-don-t-prompt-their.md", "_raw/processed/2026-11-22_Building always-on agents.md", "_raw/processed/2026-11-25_2026-11-25-research-version-control-for-ai-agents.md"]
+sources: ["_raw/processed/2026-06-18_yt-UztrFXaSWv0_the-creators-of-claude-code-and-openclaw-don-t-prompt-their.md", "_raw/processed/2026-11-22_Building always-on agents.md", "_raw/processed/2026-11-25_2026-11-25-research-version-control-for-ai-agents.md", "_raw/processed/2026-12-04_snarktank-ralph.md"]
 source_url: "https://www.youtube.com/watch?v=UztrFXaSWv0"
 video_id: "UztrFXaSWv0"
 channel: "Cole Medin"
@@ -77,6 +77,10 @@ Anthropic's [[Building Always-On Agents (Anthropic)]] (2026-11-13) describes the
 - **Lasting state lives outside the session**, in memory files: user instructions, notes, what was already reported, and one progress file per task, so the next run picks up where the last one stopped. Same idea as the external Postgres state in Cole's dashboard above.
 - **Human in the loop by design.** A tool call that needs approval is deferred: the run ends, the user answers, and the answer starts the next run.
 
+## 🧩 Ralph as a small concrete case
+
+[[Ralph]] (snarktank) is the loop in one bash script: each iteration starts a **fresh** Amp or Claude Code instance, takes one PRD story, runs the checks, commits and records what it learned. State lives outside the session in git, `progress.txt` and `prd.json`. My reading: that answers the context bloat of downside 3. Its README sets the condition for it to work at all: stories small enough for one context window, and feedback loops (typecheck, tests, CI).
+
 ## 📒 Takeaways
 
 - **Loop engineering ≈ harness engineering.** The durable skill is designing the harness, not writing magic loop prompts. Don't let the buzzword fool you into thinking it's a new discipline.
@@ -89,6 +93,7 @@ Anthropic's [[Building Always-On Agents (Anthropic)]] (2026-11-13) describes the
 
 - Source video: [The Creators of Claude Code and OpenClaw don't Prompt Their Agents Anymore?!](https://www.youtube.com/watch?v=UztrFXaSWv0) — Cole Medin, 2026-06-18 (24:39)
 - [[Loop Engineering (cobusgreyling)]] — the practical companion: patterns, starter kits, and `loop-audit` / `loop-init` / `loop-cost` CLIs
+- [[Ralph]] — snarktank's fresh-instance-per-story loop driven by a PRD
 - [[Archon]] — the harness builder used throughout
 - [[Version Control for Parallel AI Coding Agents]] — what parallel sessions need beyond worktrees: ownership, one queue onto main, tests on the merged tree
 - [[AI Software Factory]] — Cole Medin's follow-through: Archon's SDLC pack run on a schedule, with a mission, journeys and holdout as the gates that make an unread merge defensible
