@@ -5,9 +5,9 @@ enableToc: true
 openToc: true
 tags: ["tool", "ai", "ide", "coding-agents"]
 type: tool
-agent-reviewed: 2026-11-13
+agent-reviewed: 2026-12-04
 agent-created: true
-summary: "AI-powered IDE based on VS Code with built-in coding agents"
+summary: "AI-powered IDE based on VS Code with built-in coding agents; renamed Grok Build on 2026-11-30"
 sources: ["_raw/processed/2026-11-25_2026-11-25-research-version-control-for-ai-agents.md"]
 status-checked: 2026-11-13
 project-status: active
@@ -27,9 +27,9 @@ AI-powered IDE built on VS Code with integrated coding agents.
 ### Description
 Fork of Visual Studio Code with native AI capabilities — inline completions, chat, and autonomous agent mode. Since Cursor 3.0 (2026-04-02) the centre of the app is the Agents Window, which runs several agents in parallel across local, worktree, cloud and remote SSH setups.
 
-**Ownership:** SpaceX acquired Anysphere, the company behind Cursor. Cursor's own post says the deal closed on 2026-08-14, and Grok 4.6 shipped as the first model built together. Cursor carries on as a product and brand. The post gives no deal terms; the ~\$60B all-stock figure comes from press reports.
+**Ownership:** SpaceX acquired Anysphere, the company behind Cursor. Cursor's own post says the deal closed on 2026-08-14, and Grok 4.6 shipped as the first model built together. The post gives no deal terms; the ~\$60B all-stock figure comes from press reports. Cursor carried on under its own brand until 2026-11-30, when it was renamed **Grok Build**: the desktop app is now the Grok Build desktop app, cursor.com's pricing pages redirect to grok.com, and `@Cursor` tags give way to `@Build` from 2026-12-07.
 
-**Pricing (new customers since 2026-10-12):** Cursor is sold as part of the X Subscription, bundled with Grok and X Premium: Free, Plus \$8, Premium \$30, Super \$100, Ultra \$200 per month, Teams from \$30 per seat, Enterprise custom. The weekly included pool covers Cursor's own models (Grok 4.5–4.7, Composer 2.5) and is shared with the Grok apps. Claude, GPT and Gemini are not in the pool: Plus gets Grok models only, Premium and above pay API list price for third-party models from prepaid credit, and Teams/Enterprise pay an extra \$0.25 per 1M tokens on eligible third-party requests. Legacy Pro, Pro+, Ultra and Teams plans keep working for existing customers.
+**Pricing (new customers since 2026-10-12):** Cursor is sold as part of the X Subscription, one plan for Grok, Grok Build and X: Free, Plus \$8, Premium \$30, Super \$100, Ultra \$200 per month, Teams seats at the Premium, Super or Ultra price (no Plus seats), Enterprise custom. The weekly included pool covers Cursor's own models (Grok 4.5–4.7, Composer 2.5) and is shared with the Grok apps. Claude, GPT and Gemini are not in the pool: Plus gets Grok models only, Premium and above pay API list price for third-party models from prepaid credit, and Teams/Enterprise pay an extra \$0.25 per 1M tokens on eligible third-party requests. Legacy Hobby, Start, Pro, Pro+, Ultra and Teams Standard and Premium seats keep working for existing customers. Prices re-checked on grok.com on 2026-12-04; the 2026-10-12 start date no longer appears there.
 ### Download or use
 [cursor.com](https://cursor.com) — desktop app for macOS, Windows and Linux (3.30 on the download page as of 2026-11-13), plus web and iOS.
 
@@ -94,7 +94,8 @@ Two vendor posts, summarised in [[Version Control for Parallel AI Coding Agents]
 
 - [Cursor changelog](https://cursor.com/changelog)
 - [Cursor is now part of SpaceX](https://cursor.com/blog/joining-spacex) — 2026-08-14
-- [Pricing](https://cursor.com/pricing) · [Plan details and model billing](https://cursor.com/docs/account/pricing)
+- [Cursor is now Grok Build](https://grok.com/news/cursor-is-now-grok-build) — 2026-11-30
+- [Pricing](https://grok.com/pricing) · [Plan details and model billing](https://docs.grok.com/build/agents-window/models-and-pricing) (the old cursor.com pricing URLs redirect here since the rename)
 
 - [[Version Control for Parallel AI Coding Agents]] — where Origin and the swarm posts sit among 29 options
 - [[Cursor Plugins]] — the official plugin marketplace and manifest spec (skills, rules, MCP in one package)
