@@ -5,7 +5,7 @@ enableToc: true
 openToc: true
 tags: ["knowledge", "info", "ai", "claude", "claude-code", "coding-agents", "models", "multi-agent", "orchestration", "cost-optimization", "harness"]
 type: knowledge-note
-sources: ["_raw/processed/2026-11-22_yt-EFGvVCpW9zc_fable-5-2-is-insane-only-if-you-use-it-anthropic-s-way.md"]
+sources: ["_raw/processed/2026-11-22_yt-EFGvVCpW9zc_fable-5-2-is-insane-only-if-you-use-it-anthropic-s-way.md", "_raw/processed/2026-12-06_Post by @xsmryze on X.md", "https://code.claude.com/docs/en/advisor (read 2026-12-06)"]
 agent-created: true
 summary: "AI LABS' nine rules for Claude Fable 5.2, drawn from Anthropic's guidance: start on Opus 5.5, give Fable a testable finish line and a high bar, use it for big, 3D and hardest jobs, as a lead over cheaper workers or a fresh reviewer, prepare unattended runs, switch models only between tasks; checked against Anthropic's own Fable guide."
 source_url: "https://www.youtube.com/watch?v=EFGvVCpW9zc"
@@ -184,6 +184,7 @@ I checked the rules against Anthropic's Fable 5.2 migration and prompting guidan
 - **The video is a packaging of Anthropic's own Fable guide plus a few field tests.** For exact wording I'd go to the guide in the `claude-api` skill, not to the video. The video's real additions are the Opus-builds / Fable-reviews result and the 1.7× warning on lead-and-workers for small jobs.
 - **Four places to put Fable:**
   1. **Advisor:** the everyday model consults it only at big decisions ([[7 New Claude Features (RoboNuggets)]]). On 2026-11-22 the session that wrote this note ran that way, on Opus 5.5 with an advisor tool backed by a stronger model. What a consultation costs is unknown.
+     - *Answered 2026-12-06 by the [Claude Code docs](https://code.claude.com/docs/en/advisor):* on the API you pay the advisor model's rates; on a subscription it counts toward plan limits, and a **Fable advisor bills to usage credits** on plans where Fable usage does. Each call processes the full transcript anew, with no caching between calls. So the price of a consultation grows with the length of the session. See [[Claude Code Advisor]].
   2. **Fresh-context reviewer** of what Opus built (rule 2).
   3. **Lead** over cheaper workers, for big parallel jobs only (rule 4).
   4. **Main model** for big jobs, 3D and the hardest problems (rule 3).

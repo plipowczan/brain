@@ -5,10 +5,10 @@ enableToc: true
 openToc: true
 tags: ["knowledge", "info", "compiled", "ai", "claude-code", "agent-skills", "skills", "coding-agents", "comparison", "methodology"]
 type: compiled-note
-source: "research deep research — content/_raw/research-workspaces/ai-tools-review-2026-11/"
+sources: ["research deep research — content/_raw/research-workspaces/ai-tools-review-2026-11/", "_raw/processed/2026-12-06_DeadInternetStudios100x-engineer-skill 100x is a skill by a former Cursor engineer that turns prompts into formally verified, production-ready code.md"]
 agent-created: true
 status-checked: 2026-11-13
-summary: "Superpowers, Matt Pocock Skills, Karpathy Skills, ECC, gstack, Anthropic's Agent Skills, Addy Osmani's pack and the awesome lists: what each one is, when to pick which, and what no skill pack fixes."
+summary: "Superpowers, Matt Pocock Skills, Karpathy Skills, ECC, gstack, Anthropic's Agent Skills, Addy Osmani's pack, 100x (added 2026-12-06) and the awesome lists: what each one is, when to pick which, and what no skill pack fixes."
 ---
 
 # Claude Code Skill Packs Compared
@@ -31,7 +31,7 @@ All status lines were checked against each repository and its releases page on *
 | Kind | Packs | What you get | What it costs you |
 |---|---|---|---|
 | Format | [[Agent Skills]] (Anthropic, spec at agentskills.io) | the `SKILL.md` standard + official example skills (docx, pptx, xlsx, pdf, skill-creator, …) | nothing; it is the base layer |
-| Methodology | [[Superpowers]], [[gstack]], [[Agent Skills (Addy Osmani)]] | a process the agent follows from idea to merged PR | ceremony on small tasks; overlapping triggers if you install two |
+| Methodology | [[Superpowers]], [[gstack]], [[Agent Skills (Addy Osmani)]], [[100x Engineer Skill]] | a process the agent follows from idea to merged PR | ceremony on small tasks; overlapping triggers if you install two |
 | Toolbox | [[Matt Pocock Skills]], [[Karpathy Skills]] | sharp single skills or rules; you stay in charge of the process | you have to know when to call them |
 | Distribution | [[Everything Claude Code]] (ECC) | hundreds of skills, agents, hooks, memory, security scanning, a control plane | context cost, overlap, one maintainer |
 | Directory | [[Awesome Agent Skills]], [[Awesome Claude Code]] | curated links | no installer, no audit |
@@ -47,6 +47,7 @@ All status lines were checked against each repository and its releases page on *
 | [[Matt Pocock Skills]] | about 25–30 skills, split user- vs model-invoked | you | Claude Code, Codex, Copilot, Gemini CLI | active, v1.3.2 (2026-10-29) | MIT |
 | [[Karpathy Skills]] | one `CLAUDE.md`, 4 rules | always on | Claude Code, Cursor | **done**: no merge since 2026-04-20; static file, repo moved to multica-ai | MIT (stated, no LICENSE file) |
 | [[Everything Claude Code]] | ~314 skills, dozens of agents, hooks | the pack + hooks | ~15 (Claude Code best) | active, v2.2.3 (2026-10-01), commits to 11-06 | MIT; paid ECC Pro |
+| [[100x Engineer Skill]] | 13 modes + a `100x` CLI | you pick the mode (`/100x`, `-overnight`, `-mockup`…); then the pack runs the whole job | Claude Code, Cursor, Codex, Pi | added 2026-12-06, not status-checked; 4.7k stars, README badge 0.1.6 | MIT |
 | [[Awesome Agent Skills]] | ~1,500 links | — | cross-agent | active | MIT (list); each skill its own |
 | [[Awesome Claude Code]] | ~250 links | — | Claude Code | active; relaunched as v3 on 2026-07-03 | **CC BY-NC-ND 4.0** |
 
@@ -67,6 +68,10 @@ All status lines were checked against each repository and its releases page on *
 ### [[Agent Skills (Addy Osmani)]]: a lifecycle with gates, less ceremony
 - **Pick it when** you want Define → Plan → Build → Verify → Review → Ship with checklists (testing, security, performance, accessibility) and "anti-rationalisation" tables that say when a step may be skipped.
 - **Watch out:** it leans toward web and frontend work, and installing one skill with `npx skills add --skill` skips the shared `references/` folder.
+
+### [[100x Engineer Skill]]: one job, run end to end with proof *(added 2026-12-06)*
+- **Pick it when** you hand off one bounded job (a feature, a small app) and walk away: it plans, tries the riskiest part first, builds, polishes, tests, has a **second model** review in rounds, and `100x finish` refuses to report while an ask has no saved evidence. Per block it writes properties (invariants, pre/postconditions, liveness) and model-checks them; a property only counts after it has failed on a planted bug.
+- **Watch out:** a run takes hours and a large share of a plan (a lite preset cuts review rounds from five to two and polish passes from three to one); "formally verified" means model checking a small model of each block, not proving the app. Not for small edits.
 
 ### [[Matt Pocock Skills]]: a toolbox that leaves the process to you
 - **Pick it when** you like your own process and want sharper moves inside it: `/grill-me` before a change, `/tdd`, `/diagnosing-bugs`, `/improve-codebase-architecture`. The pack explicitly argues against frameworks that own the process.

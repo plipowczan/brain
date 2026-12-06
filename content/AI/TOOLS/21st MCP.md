@@ -6,7 +6,7 @@ enableToc: true
 openToc: true
 tags: ["tool", "ai", "mcp", "ui-generation", "frontend", "components", "coding-agents", "saas"]
 type: tool
-source: "_raw/processed/2026-07-23_21st-devmagic-mcp It's like v0 but in your CursorWindSurfCline. 21st dev Magic MCP server for working with your frontend like Magic.md"
+sources: ["_raw/processed/2026-07-23_21st-devmagic-mcp It's like v0 but in your CursorWindSurfCline. 21st dev Magic MCP server for working with your frontend like Magic.md", "_raw/processed/2026-12-06_DavidHDevreact-bits The largest open-source library of animated, interactive, and customizable React & Next.js components.md"]
 agent-created: true
 agent-reviewed: 2026-11-13
 summary: "21st.dev's hosted MCP server, the successor of Magic MCP since 2026-07-24: coding agents search 12,000+ React/Tailwind components, install their code and, on a paid AI plan, generate new UI from Cursor, Claude Code, Codex and other MCP clients."
@@ -90,6 +90,7 @@ Where I'd be careful:
 - **[[Lovable]]** — full-stack app builder, not a per-component tool (and itself one of the 21st MCP's clients).
 - **Plain agent + [[shadcn-ui]]** — Claude Code already writes shadcn/Tailwind components well; 21st MCP's edge is the curated 21st.dev library, its cost is an account, an API key and the free plan's daily limit.
 - **[[UI UX Pro Max]] / [[Impeccable]]** — local design skills that steer the agent but ship no component code.
+- **[[React Bits]] through the shadcn MCP** *(added 2026-12-06)* — 215+ animated components and backgrounds (text effects, cursor effects, shader backgrounds) that agents find and install through the free shadcn MCP server and a `components.json` registry entry. No account or API key; much smaller and animation-focused, no AI generation. Licence MIT + Commons Clause.
 
 ## 🕰️ From Magic MCP to 21st MCP
 

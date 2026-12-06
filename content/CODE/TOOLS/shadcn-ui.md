@@ -5,6 +5,7 @@ enableToc: true
 openToc: true
 tags: ["tool", "ui", "react", "components", "tailwind", "design-system", "frontend"]
 type: tool
+sources: ["_raw/processed/2026-12-06_DavidHDevreact-bits The largest open-source library of animated, interactive, and customizable React & Next.js components.md", "_raw/processed/2026-12-06_JCodesMoreai-website-cloner-template Clone any website with one command using AI coding agents.md"]
 agent-created: true
 summary: "Copy-in React component collection built on Tailwind + Radix — you own the code, not a dependency; the component layer of my Next.js apps and the v0/AI-builder lingua franca"
 repo: "https://github.com/shadcn-ui/ui"
@@ -24,6 +25,11 @@ Not a component library in the traditional sense — a collection of beautifully
 - **Theming via CSS variables** — light/dark and brand themes through token variables.
 - **Registry** — a growing catalogue of components and blocks; supports custom/3rd-party registries.
 - **Framework-agnostic-ish** — first-class with [[Next.js]], works across React setups.
+
+🧩 **Third-party registries and the MCP in practice** *(added 2026-12-06)*:
+
+- [[React Bits]] ships its 215+ animated components as a shadcn registry. One entry in `components.json` (`"@react-bits": "https://reactbits.dev/r/{name}.json"`) makes `npx shadcn@latest add @react-bits/Aurora-TS-TW` work, and the **shadcn MCP server** (`npx shadcn@latest mcp init --client claude`) lets Claude Code, Cursor, Codex, VS Code or Antigravity find and add them. The registry has become a distribution channel for other libraries, not only shadcn's own components.
+- **Base UI as an alternative to Radix:** the [[AI Website Cloner Template]] describes its stack as "shadcn/ui — Base UI primitives + Tailwind CSS v4", so a shadcn project no longer has to sit on Radix.
 
 ### Download or use
 

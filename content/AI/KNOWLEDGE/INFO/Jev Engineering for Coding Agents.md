@@ -5,7 +5,7 @@ enableToc: true
 openToc: true
 tags: ["knowledge", "info", "ai", "coding-agents", "harness", "context-engineering", "token-optimization", "cost-optimization", "orchestration"]
 type: knowledge-note
-sources: ["_raw/processed/2026-09-29_Jev-Engineering-for-Coding-Agents.pdf", "_raw/processed/2026-11-19_JustVuggcolibri A hierarchical inference engine for frontier MoE models.md", "_raw/processed/2026-11-22_yt-EFGvVCpW9zc_fable-5-2-is-insane-only-if-you-use-it-anthropic-s-way.md"]
+sources: ["_raw/processed/2026-09-29_Jev-Engineering-for-Coding-Agents.pdf", "_raw/processed/2026-11-19_JustVuggcolibri A hierarchical inference engine for frontier MoE models.md", "_raw/processed/2026-11-22_yt-EFGvVCpW9zc_fable-5-2-is-insane-only-if-you-use-it-anthropic-s-way.md", "_raw/processed/2026-12-06_Post by @xsmryze on X.md", "https://code.claude.com/docs/en/advisor (read 2026-12-06)"]
 agent-created: true
 summary: "Diogo Almeida's (TypeSafe) harness thesis: design a coding agent as if there were no KV cache — typed state, per-query context, routing priced per context rebuild"
 ---
@@ -34,6 +34,7 @@ The thesis in one line: **a coding agent is a while loop around a model, and the
 - [[AI Agent Security]] — programmable permissions and security-aware routing
 - [[Claudex Loop]] — cross-model review, one of the background patterns
 - [[Claude Code]] — the harness I actually run; several of these ideas already exist in it in weaker form
+- [[Claude Code Advisor]] — Claude Code's built-in "consult a stronger model" tool, priced against this note's arithmetic
 - [[Fable 5.2 — Nine Rules for Using It (AI LABS)]] — field numbers for the routing arithmetic (lead-and-workers at 1.7× Opus on a small job) and a counter-claim on how often agents delegate
 - [[Drex]] · [[Laya]] — the two challengers. Drex (Nace.ai, under 10B) claims #1 on Decision Index 0.2, 1.15 points ahead of Jev. Laya is an open-source, Jev-compatible encoder engine that answers in 33 ms, but you have to fine-tune it. Both say Jev's probabilities are overconfident.
 - [[colibri]] — a third Jev-compatible `/v1/systemone` server, this time inside a local inference engine for large MoE models. A Jev client switches by changing `TYPESAFE_BASE_URL`, and the two official Jev SDKs are tested unmodified against `coli serve`. It answers either with any chat model it runs, by scoring each option (four questions about one document came back 5.7× faster than generating the answers), or natively with Laya, GLiNER2.5-Decide and Clef. *(Added 2026-11-19.)*
@@ -77,6 +78,12 @@ The harness hands Jev the current state (goal, context, rules, available actions
 | 5. Restarts | Stateful transcripts corrupt over time | Relevant old state discarded along with the bad |
 | 6. Batteries debate | Every built-in costs permanent context | Forced choice between ease and power |
 
+> [!contradiction] Does a mixed-model setup save money?
+> Earlier: routing fails, because handing back to the large model reprocesses the context, so mixed routes cost more than staying on the frontier model (source: _raw/processed/2026-09-29_Jev-Engineering-for-Coding-Agents.pdf)
+> New: running Sonnet as the main model with Opus as an on-call advisor gives "Opus-level judgment on every big call, without paying Opus rates for every routine turn"; no numbers given (source: _raw/processed/2026-12-06_Post by @xsmryze on X.md)
+
+The Claude Code docs (read 2026-12-06) bear on both sides: the advisor reads the full transcript on every call and that read is not cached, which is the reread this note prices, while switching the advisor on or off doesn't invalidate the main model's cache (the docs don't say what a call itself does to it). See [[Claude Code Advisor]].
+
 A few of these are worth expanding:
 
 - **Tool calling is a weird tradeoff.** Tools are declared up front with full schemas whether or not they're relevant, which eats context and still doesn't produce smart selection. The working hypothesis: models struggle with **high cardinality** (many tools at once) plus **off-policy tool calling** (usage patterns unlike training). That may be why skills (short description, detail deferred) often beat raw tool lists and MCP servers.
@@ -107,6 +114,7 @@ With a plausible session shape of X = 0.65, Y = 0.12, Z = 0.23: **pure Opus 4.15
 
 - [[Fable 5.2 — Nine Rules for Using It (AI LABS)]] reports a Fable lead with cheaper workers costing about **1.7× Opus alone on a small feature**, because the lead rereads everything to check it. That is this arithmetic at work: one team's test, but the direction the notes predict.
 - Anthropic's Fable 5.2 guide adds two switch costs the notes don't price. Prompt caches are scoped to one model. And no earlier model reads Fable 5.2's thinking blocks, so the first turn after a switch rereads the conversation at full price and runs without Fable's reasoning.
+- *(Added 2026-12-06.)* Claude Code's **advisor** is a third shape, neither a switch nor a hand-off: the main model keeps the session (switching the advisor on doesn't invalidate its cache), and a stronger model is consulted at big decisions. Per the docs, each consultation processes the full transcript anew, uncached, at the advisor's rates. In this note's terms the advisor pays the frontier reread on every call (a large-X term per consultation), so it wins when consultations are few and the session short, and loses as both grow. A popular X post's setup ("Sonnet builds, Haiku explores, Opus advises") pairs it with read-only Haiku explorers, which is the narrow-brief, compact-answer routing this note says does pay. Details: [[Claude Code Advisor]].
 
 ## 🧩 Where tokens actually go
 

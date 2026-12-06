@@ -6,7 +6,7 @@ openToc: true
 tags: ["knowledge", "info", "ai", "ux", "design", "product"]
 type: knowledge-note
 agent-created: true
-sources: ["_raw/processed/2026-11-22_How I prompt AI to build good looking demos.md", "_raw/processed/2026-12-02_Nutlopehallmark Anti-AI-slop design skill for Claude Code, Cursor, and Codex.md", "_raw/processed/2026-12-04_designlang.md"]
+sources: ["_raw/processed/2026-11-22_How I prompt AI to build good looking demos.md", "_raw/processed/2026-12-02_Nutlopehallmark Anti-AI-slop design skill for Claude Code, Cursor, and Codex.md", "_raw/processed/2026-12-04_designlang.md", "_raw/processed/2026-12-06_juliobszskills An agent skill that builds award-caliber websites from one line.md", "_raw/processed/2026-12-06_JCodesMoreai-website-cloner-template Clone any website with one command using AI coding agents.md"]
 summary: "Hub for AI-driven UX/product design tools — methodology skills (UX RULER) and generative design platforms (UX Pilot)"
 ---
 
@@ -32,6 +32,8 @@ In practice the sensible stack is: **UX RULER** for decisions and product memory
 - [[Hallmark]] — Together AI's design skill (MIT): deals 3 of 50 material themes, builds the page around its job, lints it in a real browser against named AI tells, and lets a fresh-context reviewer decide; tiered gates (Floor, Reflex, Finish) and a redesign mode that keeps the wiring
 - [[Cook]] — Leon Lin's skill for visual builds that must match reference images (3D worlds in code, films, launch videos): a numeric bar, a time floor, zero-context critics, stills before the final render
 - [[designlang]] — reads a live site's design system into tokens and verifies AI-made UI against a brand file (MIT CLI)
+- [[Awwwards Skill]] — juliobsz's `/awwwards` (MIT): one line in, a concept-led site out (three scored concepts, `DESIGN.md`, GSAP/Lenis/WebGL), looped on real-browser screenshots and a blind critic until every rubric category reaches 8/10; `/jury` scores any site like an Awwwards jury
+- [[AI Website Cloner Template]] — starting from an existing site instead of a prompt: a Next.js + shadcn template whose `/clone-website` skill rebuilds a live site as editable code and proves it with matched screenshots (migrations, lost source code)
 
 ## 🧩 Feature comparison
 

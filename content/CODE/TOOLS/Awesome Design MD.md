@@ -5,7 +5,7 @@ enableToc: true
 openToc: true
 tags: ["tool", "ai", "design", "coding-agents", "frontend", "ui"]
 type: tool
-source: "_raw/processed/2026-04-10_voltagent-awesome-design-md.md"
+sources: ["_raw/processed/2026-04-10_voltagent-awesome-design-md.md", "_raw/processed/2026-12-06_VoltAgentawesome-design-md A collection of DESIGN.md files analysis by popular brand design systems. Drop one into your project and let coding agents generate a matching UI.md"]
 agent-created: true
 summary: "Collection of DESIGN.md files from real brands — drop into project, AI agent generates matching UI"
 repo: "https://github.com/VoltAgent/awesome-design-md"
@@ -48,7 +48,37 @@ When [[Claude Code]] or [[Cursor]] generates UI, the result tends to look generi
 
 Especially useful for [[Qamera AI]] and [[PLSoft]] projects where I want a distinctive UI without hiring a designer.
 
+## 🧩 State on 2026-12-06
+
+The collection has more than doubled since April: **133 entries** in 11 groups.
+
+| Group | Entries |
+|---|---:|
+| AI & LLM Platforms | 23 |
+| Media & Consumer Tech | 19 |
+| Developer Tools & IDEs | 18 |
+| Backend, Database & DevOps | 18 |
+| Productivity & SaaS | 15 |
+| Fintech & Crypto | 13 |
+| Design & Creative Tools | 8 |
+| E-commerce & Retail | 7 |
+| Automotive | 7 |
+| Enterprise & Consulting (Deloitte, McKinsey, Palantir) | 3 |
+| Retro Web (Dell 1996, Nintendo.com 2001) | 2 |
+
+What changed besides the count:
+
+- **Most links now point to getdesign.md.** 50 of the 133 entries link to a `DESIGN.md` in the repo; the other 83 link to a page on [getdesign.md](https://getdesign.md/). The files themselves have not necessarily left the repo: Stripe is one of the 83, and `design-md/stripe/DESIGN.md` still loaded on GitHub on 2026-12-06. I didn't check the rest.
+- **A preview per site:** each entry ships `preview.html` and `preview-dark.html`, a visual catalog of swatches, type scale, buttons and cards.
+- **Retro Web** is a Saturday series of DESIGN.md files extracted from 1990s and early-2000s sites, for period-accurate vintage UI.
+- **Requests**, including private ones delivered only to you, go through https://getdesign.md/request.
+- Usage is unchanged: copy a site's `DESIGN.md` into the project root and tell the agent to use it. The files follow the Stitch DESIGN.md format with the 9 extended sections above ([[DESIGN MD Spec]]).
+
+Newer tools now produce or consume the same file: the [[Awwwards Skill]] writes its art direction to a `DESIGN.md`, [[designlang]] checks UI against one, and the [[AI Website Cloner Template]] rebuilds a site you can then restyle from one.
+
 ## 🧩 Available Brands (60+)
+
+*The list below is the April 2026 snapshot; see the section above for the current state.*
 
 **AI & LLM:** Claude, Mistral AI, ElevenLabs, Ollama, Replicate, RunwayML, Together AI, xAI
 **Dev Tools:** Cursor, Vercel, Raycast, Warp, Expo, Lovable, Superhuman
@@ -71,6 +101,7 @@ Especially useful for [[Qamera AI]] and [[PLSoft]] projects where I want a disti
 - [getdesign.md](https://getdesign.md/) — browse & request
 - [[Claude Code]] — primary AI coding assistant
 - [[Cursor]] — AI code editor
+- [[DESIGN MD Spec]] · [[designlang]] · [[AI UX Design Tools]] — the format, a checker, and the wider design-tool map
 
 ---
 Template: [[templates/tool]]

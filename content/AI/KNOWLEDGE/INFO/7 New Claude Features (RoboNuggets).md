@@ -5,7 +5,7 @@ enableToc: true
 openToc: true
 tags: ["knowledge", "info", "ai", "claude", "claude-code", "meetings", "whiteboard", "analytics", "mods", "cost-optimization"]
 type: knowledge-note
-sources: ["_raw/processed/2026-11-22_yt-OMfU5iq8Eik_anthropic-just-dropped-7-massive-claude-features-master-them.md", "_raw/processed/2026-11-22_yt-EFGvVCpW9zc_fable-5-2-is-insane-only-if-you-use-it-anthropic-s-way.md"]
+sources: ["_raw/processed/2026-11-22_yt-OMfU5iq8Eik_anthropic-just-dropped-7-massive-claude-features-master-them.md", "_raw/processed/2026-11-22_yt-EFGvVCpW9zc_fable-5-2-is-insane-only-if-you-use-it-anthropic-s-way.md", "_raw/processed/2026-12-06_Post by @xsmryze on X.md", "https://code.claude.com/docs/en/advisor (read 2026-12-06)"]
 agent-created: true
 summary: "Jay (RoboNuggets) on seven new Claude features: Meetings, Whiteboards, Sheets and Data as built-in replacements for Granola, Miro, Google Sheets and Power BI, plus interactive connectors, custom desktop themes, and /advisor for Fable 5.2 judgement on a small share of its usage."
 source_url: "https://www.youtube.com/watch?v=OMfU5iq8Eik"
@@ -127,6 +127,10 @@ A 15-minute YouTube walkthrough by Jay of [RoboNuggets](https://www.youtube.com/
 
 - **Per chat:** type `/advisor fable` in Claude Code.
 - **For every chat:** have Claude amend your settings so the advisor is on by default (the video uses a prompt from its PDF for this).
+
+> [!contradiction] Is `/advisor` per chat?
+> Earlier: type `/advisor fable` for one chat; amend your settings to have the advisor in every chat (source: _raw/processed/2026-11-22_yt-OMfU5iq8Eik_anthropic-just-dropped-7-massive-claude-features-master-them.md)
+> New: "Your selection is saved to `advisorModel` in your user settings and persists across sessions"; for a single session, launch with `claude --advisor <model>` (source: https://code.claude.com/docs/en/advisor, read 2026-12-06)
 - **His numbers** ([14:05](https://youtube.com/watch?v=OMfU5iq8Eik&t=845s)): in the 4 days since he set Fable as advisor, Claude called it about **460 times**, and his Fable usage sits at **3%** on the Ultra plan. His conclusion: a token-efficient way to get Fable's judgement, especially on the Pro plan.
 
 ## 📒 What I take from it
@@ -137,6 +141,7 @@ A 15-minute YouTube walkthrough by Jay of [RoboNuggets](https://www.youtube.com/
   - My Claude artifact publishing offers **Dashboard** and **spreadsheet** types, consistent with Data and Sheets.
   - The built-in `plugin-authoring` skill describes a mod as "a change to Claude's own interface or behaviour, such as a theme", which matches the claim that themes are built on mods.
   - Not checked: `/advisor`, the Whiteboards limits, the 200,000-cell figure, the 20 backdrops and his usage numbers. Those are the video's word only.
+  - *Update 2026-12-06:* `/advisor` is now checked against the [Claude Code docs](https://code.claude.com/docs/en/advisor). It exists as described (aliases `fable`, `opus`, `sonnet`; Claude tends to consult before committing to an approach, on a recurring error and before declaring done), and the docs differ from the video in two places: they say the choice persists in `advisorModel` rather than lasting one chat, except when picked over Remote Control (see the callout above), and that each call rereads the whole transcript uncached. A Fable advisor bills to usage credits on plans where Fable usage does. Everything in one place: [[Claude Code Advisor]]. Jay's usage numbers remain his alone.
 - **The "replace every app" thesis is real but early.** Every replacement ships with a limit that matters for serious use: Meetings is Google Meet and Team-plan only, Whiteboards can't import or export anything but PNG, Sheets has no pivot tables and a ~200k-cell ceiling. The limits also mean the data stays in Claude. For my vault diagrams I'd keep [[BUSINESS/TOOLS/Excalidraw|Excalidraw]]: its open `.excalidraw` format lives in Obsidian and git, which a PNG export can't replace. Whiteboards look like a better fit for a quick brainstorm with a client than for anything I want to keep.
 - **Meetings vs [[Tactiq]]:** Tactiq captures through a browser extension with no bot on the call and covers Meet, Zoom and Teams. Claude Meetings is a visible participant that can build artifacts during the call. Different trade-offs on consent and coverage; for in-person meetings and phone calls neither helps, see [[AI Voice Recorders for Meetings (Polish)]].
 - **The advisor and the routing arithmetic.** [[Jev Engineering for Coding Agents]] argues that switching models mid-session usually costs more than staying on the frontier model, because the big model has to reread the context on every hand-back. The advisor is a different shape: the everyday model keeps the session and only *consults* the stronger one. Whether that is cheap depends on how much context each consultation sends, which the video doesn't say. Jay's 460 calls / 3% is one user on the top plan over four days, not a measurement. [[oh-my-pi]] has the same idea as an `advisor` model role, but there it reads every turn rather than being called on demand.
@@ -162,6 +167,7 @@ A 15-minute YouTube walkthrough by Jay of [RoboNuggets](https://www.youtube.com/
 - [[Tactiq]] · [[AI Voice Recorders for Meetings (Polish)]] — meeting capture outside Claude
 - [[BUSINESS/TOOLS/Excalidraw|Excalidraw]] · [[Miro]] — whiteboards outside Claude
 - [[Jev Engineering for Coding Agents]] · [[oh-my-pi]] — model routing and advisor models
+- [[Claude Code Advisor]] — the advisor checked against the docs, plus the "Sonnet builds, Haiku explores, Opus advises" setup
 - [[Fable 5.2 — Nine Rules for Using It (AI LABS)]] — when to use Fable at all, and the lead and reviewer placements
 
 ---

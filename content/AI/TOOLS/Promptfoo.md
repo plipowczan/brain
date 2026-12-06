@@ -5,7 +5,7 @@ enableToc: true
 openToc: true
 tags: ["tool", "ai", "llm", "evaluation", "testing", "security", "red-teaming", "cli", "open-source", "mit"]
 type: tool
-source: "https://github.com/promptfoo/promptfoo"
+sources: ["https://github.com/promptfoo/promptfoo", "_raw/processed/2026-12-06_promptfoopromptfoo Test your prompts, agents, and RAGs.md"]
 agent-created: true
 summary: "CLI + library for evaluating and red-teaming LLM apps — declarative test configs, side-by-side model comparison, and vulnerability scanning; MIT, now part of OpenAI"
 status-checked: 2026-11-13
@@ -54,6 +54,11 @@ promptfoo redteam init && promptfoo redteam run    # vulnerability scan
 ### 🧩 Red teaming
 - **Automated attacks** — jailbreaks, prompt injection, PII leakage, harmful-content probes, and OWASP-LLM-style checks.
 - **Scoped to your app** — generates adversarial inputs against your actual prompts/agents, not a generic benchmark.
+
+### 🧩 Code scanning *(added 2026-12-06, from the README)*
+- **Reviews pull requests** for LLM-related security and compliance issues, so a risky prompt or agent change is flagged at review time, not only when an eval runs. Guide: https://www.promptfoo.dev/docs/code-scanning/
+
+The README also says evals run "100% locally", so "your prompts never leave your machine", and that Promptfoo powers LLM apps serving 10M+ users (its own figure). My reading of the first claim: the eval engine and results stay local, but the prompts under test still go to whichever model providers you configure.
 
 ## ✍️ Reasoning for
 - **Regression safety** — prompt changes silently break behaviour; a Promptfoo eval suite in CI turns "seems fine" into a pass/fail gate (pairs with [[Claude Code]]-driven dev loops).

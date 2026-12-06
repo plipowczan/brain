@@ -5,7 +5,7 @@ enableToc: true
 openToc: true
 tags: ["tool", "ai", "cursor", "plugins", "agent-skills", "mcp", "marketplace", "coding-agents"]
 type: tool
-source: "_raw/processed/2026-11-01_cursorplugins Cursor plugin specification and official plugins.md"
+sources: ["_raw/processed/2026-11-01_cursorplugins Cursor plugin specification and official plugins.md", "_raw/processed/2026-12-06_DeadInternetStudios100x-engineer-skill 100x is a skill by a former Cursor engineer that turns prompts into formally verified, production-ready code.md"]
 agent-created: true
 summary: "cursor/plugins — the official Cursor plugin marketplace repo and spec: per-plugin manifest bundling skills, rules and MCP; ~100 plugins from agent workflows to SaaS and finance integrations"
 status-checked: 2026-11-13
@@ -43,6 +43,8 @@ Three groups, by folder:
 - **Integrations** (`third_party/`, ~70): CRM and sales (Salesforce, HubSpot, Attio, Clay), meetings (Gong, Zoom, Fireflies, Otter, Fathom), SEO (Semrush, Ahrefs), marketing email (Klaviyo, Brevo, MailerLite), notes (Craft, Mem, Readwise, Coda), dev (GitHub, Playwright, Excalidraw, BigQuery, Statsig), finance and trading (Xero, QuickBooks, Brex, Interactive Brokers, Robinhood, Coinbase, eToro, Webull)
 
 Several finance plugins can *place trades* — I would never enable those on an agent without a hard confirmation step.
+
+**pstack has a descendant** *(added 2026-12-06)*: `pstack` is by Lauren Tan (MIT), and the [[100x Engineer Skill]] says it builds on pstack's working principles, reworked for prototypes and for one conversation with the agent. What 100x adds: a report page at the end of every run, a `100x finish` step that refuses claims it cannot check, and a second model reviewing in rounds. The `advisor` plugin here is the same idea as Claude Code's built-in [[Claude Code Advisor|advisor]].
 
 ## Reasoning for
 

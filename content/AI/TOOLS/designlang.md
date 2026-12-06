@@ -5,7 +5,7 @@ enableToc: true
 openToc: true
 tags: ["tool", "ai", "design", "design-systems", "design-tokens", "frontend", "mcp", "open-source", "mit"]
 type: tool
-sources: ["_raw/processed/2026-12-04_designlang.md"]
+sources: ["_raw/processed/2026-12-04_designlang.md", "_raw/processed/2026-12-06_JCodesMoreai-website-cloner-template Clone any website with one command using AI coding agents.md"]
 agent-created: true
 summary: "Manavarya09/design-extract (MIT CLI) — reads a live site's design system into tokens and checks AI-made UI against a brand, with a slop score and CI drift check"
 repo: "https://github.com/Manavarya09/design-extract"
@@ -52,6 +52,7 @@ Two uses for me: getting a starting token set from an existing site, and a measu
 - [[Awesome Design MD]] — ready `DESIGN.md` files of known brands instead of extraction
 - [[Hallmark]] — a design skill that builds and lints pages
 - [[Impeccable]] — design skill and CLI with a slop detector
+- [[AI Website Cloner Template]] *(added 2026-12-06)* — goes a step further than extraction: its `/clone-website` skill rebuilds the whole site as editable Next.js components and compares screenshots at matched sizes. designlang gives you the tokens; the cloner gives you the pages. The two combine for a migration: clone the structure, then check the result against the extracted brand with `verify-ui`.
 
 ## Resources
 

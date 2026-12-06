@@ -8,7 +8,7 @@ type: tool
 agent-reviewed: 2026-04-10
 agent-created: true
 summary: "Anthropic's CLI for AI-assisted development — primary dev environment"
-sources: ["_raw/processed/2026-11-22_yt-OMfU5iq8Eik_anthropic-just-dropped-7-massive-claude-features-master-them.md", "_raw/processed/2026-11-22_Building always-on agents.md", "_raw/processed/2026-11-22_yt-EFGvVCpW9zc_fable-5-2-is-insane-only-if-you-use-it-anthropic-s-way.md", "_raw/processed/2026-11-25_2026-11-25-research-version-control-for-ai-agents.md"]
+sources: ["_raw/processed/2026-11-22_yt-OMfU5iq8Eik_anthropic-just-dropped-7-massive-claude-features-master-them.md", "_raw/processed/2026-11-22_Building always-on agents.md", "_raw/processed/2026-11-22_yt-EFGvVCpW9zc_fable-5-2-is-insane-only-if-you-use-it-anthropic-s-way.md", "_raw/processed/2026-11-25_2026-11-25-research-version-control-for-ai-agents.md", "_raw/processed/2026-12-06_Post by @xsmryze on X.md", "https://code.claude.com/docs/en/advisor (read 2026-12-06)"]
 status-checked: 2026-11-13
 project-status: active
 repo: "https://github.com/anthropics/claude-code"
@@ -37,6 +37,12 @@ This is where I spend most of my development time. Instead of writing code manua
 - **Sub-agents** — parallel task execution with isolated context
 - **[[Harness Engineering]]** — the practice of configuring all the above
 - **Advisor** (`/advisor`, per [[7 New Claude Features (RoboNuggets)]]) — the everyday model (Sonnet or Opus) calls in a stronger model only at big decisions, such as before committing to a plan or when stuck on the same error. `/advisor fable` makes Fable 5.2 the advisor for one chat; a settings change turns it on for every chat. Not yet tried by me
+  - *(added 2026-12-06, from the docs)* `claude --advisor opus` sets the advisor for **one session** without touching the saved setting (the flag isn't in `claude --help`); `/advisor` saves to the `advisorModel` user setting. The advisor reads the full transcript on every call, and that read is not cached. Setup, costs and the "Sonnet builds, Haiku explores, Opus advises" tree: [[Claude Code Advisor]]
+
+> [!contradiction] Is `/advisor` per chat?
+> Earlier: `/advisor fable` makes Fable 5.2 the advisor for one chat; a settings change turns it on for every chat (source: _raw/processed/2026-11-22_yt-OMfU5iq8Eik_anthropic-just-dropped-7-massive-claude-features-master-them.md)
+> New: "Your selection is saved to `advisorModel` in your user settings and persists across sessions"; the single-session form is the `--advisor` flag (source: https://code.claude.com/docs/en/advisor, read 2026-12-06)
+
 - **Custom themes** (desktop app, Code tab) — colours, light/dark mode and animated backgrounds, built on [[Claude Code Mods (RoboNuggets)|mods]]; Anthropic ships a theme examples plugin
 - **Auto memory** — memory kept as a directory of files across sessions (on my machine: a `MEMORY.md` index plus one file per fact, opened when relevant). Anthropic names it as the model for an always-on agent's memory ([[Building Always-On Agents (Anthropic)]])
 - **Auto mode** — classifiers review higher-risk actions and block the dangerous ones, so Claude can work without constant confirmation; the most important decisions still go to me
@@ -105,5 +111,6 @@ Framework [claude-piv-skeleton](https://github.com/plipowczan/claude-piv-skeleto
 - [[billion-context]] — proxy that lets the model compress and restore its own context
 - [[Version Control for Parallel AI Coding Agents]] — how to land the work of 5–30 (and hundreds of) parallel agents on one repository
 - [[Fable 5.2 — Nine Rules for Using It (AI LABS)]] — when to use Fable over Opus, lead-and-workers and reviewer setups, effort, and preparing `CLAUDE.md` for unattended runs
+- [[Claude Code Advisor]] — the advisor tool in one place: `/advisor`, `advisorModel`, `--advisor`, what each call costs, and the Sonnet + Haiku + Opus setup checked against the docs
 ---
 Template: [[templates/tool]]

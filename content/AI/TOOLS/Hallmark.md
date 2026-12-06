@@ -5,7 +5,7 @@ enableToc: true
 openToc: true
 tags: ["tool", "ai", "design", "frontend", "skills", "agent-skills", "claude-code", "codex", "open-source", "mit"]
 type: tool
-sources: ["_raw/processed/2026-12-02_Nutlopehallmark Anti-AI-slop design skill for Claude Code, Cursor, and Codex.md"]
+sources: ["_raw/processed/2026-12-02_Nutlopehallmark Anti-AI-slop design skill for Claude Code, Cursor, and Codex.md", "_raw/processed/2026-12-06_juliobszskills An agent skill that builds award-caliber websites from one line.md"]
 agent-created: true
 summary: "Nutlope/hallmark (Together AI, MIT) — a design skill for Claude Code, Codex, Cursor and OpenCode: deals 3 of 50 'material' themes, builds the page around its job, lints it in a real browser at 8 widths against named AI tells, a fresh-context reviewer has the last word; gates in three tiers (Floor, Reflex, Finish)"
 repo: "https://github.com/Nutlope/hallmark"
@@ -87,6 +87,7 @@ Not tried yet. The tells list is the vendor's; the README gives no numbers on ho
 - [[Open Design]] — a design-agent workspace rather than a skill
 - [[Cook]] — for visual builds that must match reference images
 - [[Stage Show — Benji Taylor's Demo Design Skill (AI LABS)]] — narrower: animated product demos
+- [[Awwwards Skill]] *(added 2026-12-06)* — the closest rival: also a fresh critic and real-browser checks, but it starts from **three scored concepts** instead of a theme deal, builds a whole motion-led site (GSAP, Lenis, WebGL), and loops until every rubric category scores 8/10. Its `/jury` scores any existing site on the Awwwards criteria, with a screenshot or measurement behind every number.
 
 ## Resources
 

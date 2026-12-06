@@ -5,7 +5,7 @@ enableToc: true
 openToc: true
 tags: ["tool", "ai", "claude-code", "codex", "agent-skills", "coding-agents", "plan", "red-teaming", "open-source", "mit"]
 type: tool
-source: "_raw/processed/2026-09-06_chaseai-ytclaudex-loop Claude Code skill four-phase plan hardening.md"
+sources: ["_raw/processed/2026-09-06_chaseai-ytclaudex-loop Claude Code skill four-phase plan hardening.md", "_raw/processed/2026-12-06_DeadInternetStudios100x-engineer-skill 100x is a skill by a former Cursor engineer that turns prompts into formally verified, production-ready code.md"]
 agent-created: true
 agent-reviewed: 2026-09-06
 summary: "chaseai-yt/claudex-loop — Claude Code plugin where Claude locks the plan with you and OpenAI Codex attacks it round after round in a read-only sandbox; whoever built a thing never grades it. MIT."
@@ -87,6 +87,7 @@ Pass e.g. `rounds=3` when invoking to override.
 - **[[Superpowers]] brainstorming / spec-first skills** — great at *reaching* a plan, but the plan is still single-model. Claudex Loop is the adversarial layer you bolt on after.
 - **[[Elephant-Goldfish Model (EGM)]]** — Google's plugin breaks the echo chamber by *context* rather than by *model*: same model, but reviewers are fresh subagents with no conversation history and named lenses. Complementary; a zero-context reviewer from another model family gets both.
 - **Manual "ask another model"** — works, but nothing accumulates: no session memory of prior findings, no arbitration log, no bounded convergence.
+- **[[100x Engineer Skill]]** *(added 2026-12-06)* — the same "builder never grades its own work" rule, applied to the **finished build** rather than the plan: a second model reviews code and screenshots in rounds (five by default, two in its lite preset), and the builder fixes each finding or writes down why it defers or disagrees. Its README's own example: the reviewer flagged 9 problems in round one, 7 were fixed and 2 deferred. Complementary: Claudex Loop hardens the plan, 100x reviews what was built from it.
 
 Predecessors: this repo *was* `grill-me-codex`, then `crucible`; GitHub redirects the old URLs and the old skills live in [`legacy/`](https://github.com/chaseai-yt/claudex-loop/blob/main/legacy). Act 1 of the legacy skills is © [Matt Pocock](https://github.com/mattpocock/skills) (MIT); phase 3's Codex-as-builder pattern is adapted from Peter Steinberger's [`codex-first`](https://github.com/steipete/agent-scripts).
 
