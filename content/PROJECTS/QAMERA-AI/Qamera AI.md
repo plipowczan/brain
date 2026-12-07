@@ -7,6 +7,7 @@ tags: ["project", "ai", "saas", "product", "qamera"]
 type: basic-note
 agent-created: true
 agent-reviewed: 2026-12-07
+sources: ["_raw/processed/2026-12-07_2026-12-07-research-website-copywriting-ai-seo.md"]
 summary: "AI-powered virtual photo studio for e-commerce — B2B SaaS by 200IQ Labs"
 ---
 # Qamera AI
@@ -50,6 +51,19 @@ Primary niche: swimwear & lingerie brands (high sizing complexity, ad censorship
 - **Platform-first pivot (2026-04)**: ~70% effort on e-commerce platform integrations (Saleor, Shoper, PrestaShop, then Shopify), ~30% founder-led direct sales in the swimwear/lingerie niche.
 - **"Language of money" value selling**: every artifact anchored to a concrete profit number + proof + before/after visual. A pre-discovery sales pipeline (account scoring → contact selection → opportunity FSM → opener → drafts → response monitoring → next-step) is itself implemented as a chain of agent skills over an Airtable CRM.
 
+## 🌐 Marketing site — what the copy research says
+
+*Added 2026-12-07 from the website-copywriting research ([[Writing Website Copy — Research Overview]]). Item numbers refer to that research.*
+
+- **A page per platform integration.** The platform-first pivot makes integration pages core: one per platform (Saleor, Shoper, PrestaShop, then Shopify), each describing real behaviour (images back to product media, variants, alt text, draft vs live) from a verified fact sheet, with a matching marketplace listing. Use-case pages go by job (flat lay to on-model, packshots, reels, ad variants); a swimwear and lingerie page once a case exists (#47).
+- **A credit table with a worked cost per image.** The 3–12-credit tiers need a per-action credit table, images per plan and a cost per image to set against a photoshoot, with the credit formula in plain text. Prices stay identical across language versions and platform listings, and plans, per-image prices, limits and image rights are server-rendered text on /pricing (Server Components or static on [[Next.js]]), because AI fetchers don't run JavaScript (#20, #52).
+- **A trust page with an AI section.** Training stance per image provider and for Qamera, retention, image rights, and Art. 50(2) output marking with its dates left open; whether Qamera counts as an Art. 50(2) "provider" is a question for counsel. Controls: row-level security as the tenant boundary, [[Stripe]] payments (verify no card data is stored), what [[Sentry]] receives. The sub-processor list starts from the providers above; every integration page links to it (#32, #48).
+- **Compare against a studio shoot, not a self-ranked list.** Comparison pages set Qamera against a studio shoot, an in-house photographer, freelance retouchers, generic AI image tools and named competitors, with sample images and real cost per image. No "best AI product photography tools" list with Qamera first (#46).
+- **One category label.** "AI product photography", not alternating with "virtual photo studio" and "AI fashion models" unless a fact sheet defines how they relate; reviews on app stores and directories that name the use case (swimwear sizing, ad-policy variants) (#53).
+- **The IPTC AI tag survives exports.** Merchant Center requires AI-generated product images to carry IPTC DigitalSourceType trainedAlgorithmicMedia. Writing the tag by default, and keeping it through optimisers that strip metadata, turns a customer duty into a selling point; the site should say so (#13, #32).
+- **A limit on "language of money".** The value-selling rule above anchors every artifact to a profit number. The research adds where that number may come from: time-to-publish or cost-per-image figures only where a customer measured them; conversion or return-rate claims need the customer's data, a period and a named or described store, or they are labelled customer-reported. The research found no independent study of AI product photography and conversion, so no conversion-lift promises (#7, #13, #41).
+- **Proof and tests.** Real before/after pairs from named brands, with permission and labelled as AI-generated; a free sample on the buyer's own product is proof and risk reversal in one (#7). First-party test data with method and date (quality across garment types, turnaround, cost per image vs a studio shoot) is what AI answers can cite (#36). Tests go on value proposition, offer, proof and pricing presentation, measured on activation (first successful generation), not sign-up clicks (#10).
+
 ## 🔗 Links
 - [[About]] — my role
 - [[PLSoft]] — my consulting practice (separate entity)
@@ -60,3 +74,4 @@ Primary niche: swimwear & lingerie brands (high sizing complexity, ad censorship
 - [[Spec-driven SEO and GEO]] — SEO foundation case study (2026-04, 9 spec-driven changes in 5 days)
 - [[Dev Libraries & Build Tools]] (Zod, Playwright, Vitest, Pino) · [[Marketing, Sales & Publishing SaaS]] (Keystatic, Meta Ads)
 - [[AI UX Design Tools]] — design skills for the product and marketing site; UI UX Pro Max's SaaS patterns plus Impeccable fit this Next.js + shadcn stack
+- [[Writing Website Copy — Research Overview]] — the 2026-12-07 website-copy research; for this product see [[Website Copy by Site Type]] (#12–14), [[Website Copy by Page Type]] (#20, #46–48) and [[SEO and GEO for Website Copy]]

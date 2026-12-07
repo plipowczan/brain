@@ -6,7 +6,7 @@ openToc: true
 tags: ["knowledge", "info", "ai", "ux", "design", "product"]
 type: knowledge-note
 agent-created: true
-sources: ["_raw/processed/2026-11-22_How I prompt AI to build good looking demos.md", "_raw/processed/2026-12-02_Nutlopehallmark Anti-AI-slop design skill for Claude Code, Cursor, and Codex.md", "_raw/processed/2026-12-04_designlang.md", "_raw/processed/2026-12-06_juliobszskills An agent skill that builds award-caliber websites from one line.md", "_raw/processed/2026-12-06_JCodesMoreai-website-cloner-template Clone any website with one command using AI coding agents.md", "_outputs/answers/2026-12-07_skills-for-company-website-design-and-copy.md"]
+sources: ["_raw/processed/2026-11-22_How I prompt AI to build good looking demos.md", "_raw/processed/2026-12-02_Nutlopehallmark Anti-AI-slop design skill for Claude Code, Cursor, and Codex.md", "_raw/processed/2026-12-04_designlang.md", "_raw/processed/2026-12-06_juliobszskills An agent skill that builds award-caliber websites from one line.md", "_raw/processed/2026-12-06_JCodesMoreai-website-cloner-template Clone any website with one command using AI coding agents.md", "_outputs/answers/2026-12-07_skills-for-company-website-design-and-copy.md", "_raw/processed/2026-12-07_2026-12-07-research-website-copywriting-ai-seo.md"]
 summary: "Hub for AI-driven UX/product design tools — methodology skills (UX RULER) and generative design platforms (UX Pilot)"
 agent-reviewed: 2026-12-07
 ---
@@ -67,12 +67,20 @@ My judgement on the untried options, from their READMEs:
 - My brand voice files live in [[agentic-ai-private]]; no marketing skill of my own exists yet ([[Marketing Agent Research]]).
 - SEO/GEO side: [[Claude SEO]], [[Spec-driven SEO and GEO]].
 
+**Update 2026-12-07: the copy tools now have a map.** The website-copywriting research ([[Writing Website Copy — Research Overview]], item #28; the workflow around it in [[Writing Website Copy with AI — Workflow, Voice, Anti-Slop]]) read the copy skills from their own files. The list above stays as it was; this is what fills the gap:
+
+- **Drafting:** coreyhaines31/marketingskills (MIT, about 64.9k stars; v2.14.47, released 2026-12-06 and read on 2026-12-07). Its copywriting skill (2.3.6) declines unsupported claims, names the evidence that would unlock them and marks gaps as `[NEED: ...]` instead of inventing stats, which is the behaviour to want. Next to it: product-marketing (2.2.3) for the context file, copy-editing (2.2.4) and cro (2.0.6). The vendor runs a conversion agency, so it has a commercial interest.
+- **Review:** Anthropic's Marketing plugin (1.2.0), whose `/brand-review` always flags superlatives without evidence, comparative claims, missing disclaimers and unattributed testimonials. It can't tell whether a qualified claim is true. Its draft-content command fills proof with placeholders, which is why the gate below exists. Tribe AI's Brand Voice plugin (1.1.0) enforces a voice guide.
+- **De-slop:** pin humanizer at 3.x. Upstream 4.0.0 now tells the model to add "a specific detail you know to be true" where text is generic, which invites invented facts; the installed 3.0.0 forbids it. Claude SEO's `content_humanize.py` only swaps phrases ([[Claude SEO]]).
+- **Publish gate:** grep the built HTML for placeholder proof before anything goes live: brackets, `Lorem`, `Jane Doe`, `Client Name`, `Your Company`, `XX%`, `4.9/5`, "industry leaders", and the Polish `Imię Nazwisko`, `Twoja firma`. Every number, client name, logo, quote and result needs a proof ID with permission.
+
 ## 📖 Further reading
 
 - [[Agent Skills]] — broader context of agent skills, where UX RULER lives
 - [[UI UX Pro Max]] — related tool generating design system + reasoning rules
 - [[Awesome Agent Skills]] — curated list where skills like UX RULER are indexed
 - [[Spec-driven SEO and GEO]] — related pattern: methodology recorded as files in the repo
+- [[Writing Website Copy — Research Overview]] — the 2026-12-07 research on website copy; the copy-tool map is item #28
 - [[Stage Show — Benji Taylor's Demo Design Skill (AI LABS)]] — a narrow design skill: animated product demos with a record-and-check loop
 - [[How I Prompt AI to Build Good-Looking Demos (Leon Lin)]] — reference-first prompting for visual builds, the method behind Cook
 

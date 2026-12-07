@@ -6,7 +6,8 @@ openToc: true
 tags: ["tool", "ai", "research", "search", "rag", "api", "llm"]
 type: tool
 agent-created: true
-agent-reviewed: 2026-12-04
+agent-reviewed: 2026-12-07
+sources: ["_raw/processed/2026-12-07_2026-12-07-research-website-copywriting-ai-seo.md"]
 summary: "AI answer engine with a search-grounded API — returns cited, up-to-date factual answers; Sonar Chat Completions support ended 2026-09-27 (synchronous sonar-pro calls still answered on 2026-11-27), the Agent API (effort levels + tools) replaces it; the research layer behind three of Travelcast AI's four research agents (Historian, Vibe, Critic)"
 status-checked: 2026-11-13
 project-status: active
@@ -65,6 +66,12 @@ Perplexity is the factual-research layer in [[Travelcast AI]]. Three of its four
 The integration still calls `sonar-pro` on Chat Completions (checked on the generator's `main`, 2026-11-13), and those calls were still answered on 2026-11-27 — the warning above has the numbers and what they don't show. It needs moving to the Agent API, and that move has no date yet: the guide maps Sonar Pro to `fast`, and a higher level suits multi-step research such as the Historian's.
 
 Until 2026-11-13 this note also said Perplexity backs the `/research` skill of the [[Fintech Executive Agent System]]. That was wrong: there is no Perplexity call in that system, and the skill (now `/vs-research`) chains [[Firecrawl]] and Claude Code's WebSearch.
+
+## As a source of answers about my own companies
+
+*Added 2026-12-07 from the website-copywriting research ([[Writing Website Copy — Research Overview]]), item #53 ([[SEO and GEO for Website Copy]]).*
+
+In Ahrefs' Xarumei experiment (one invented brand, 8 engines), Perplexity and Grok repeated invented third-party facts about the brand, ChatGPT cited the official FAQ in 84% of answers, and Claude ignored the site. One brand and one test, so it shows a failure mode, not a rate. For [[PLSoft]] and [[Qamera AI]] it means a wrong fact on a directory or a third-party page can reach a Perplexity answer even when my own site is right. The fix the research suggests: one versioned fact sheet that every profile is derived from, and a monthly PL/EN prompt check that corrects each wrong fact at its source.
 
 ## Alternatives considered
 

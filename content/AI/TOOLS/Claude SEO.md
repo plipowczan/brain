@@ -5,7 +5,8 @@ enableToc: true
 openToc: true
 tags: ["tool", "ai", "seo", "claude-code", "agent-skills", "open-source", "geo", "mit"]
 type: tool
-source: "_raw/processed/2026-05-27_AgriciDaniel-claude-seo.md"
+sources: ["_raw/processed/2026-05-27_AgriciDaniel-claude-seo.md", "_raw/processed/2026-12-07_2026-12-07-research-website-copywriting-ai-seo.md"]
+agent-reviewed: 2026-12-07
 agent-created: true
 summary: "Open-source Claude Code plugin — 25 sub-skills + 18 agents for full SEO/GEO audits with parallel sub-agent dispatch and falsifiable recommendations."
 status-checked: 2026-11-13
@@ -68,9 +69,23 @@ Or manual clone + `install.sh` / `install.ps1`. Avoids `irm | iex` deliberately 
 - **Active schema coverage** — Organization, LocalBusiness, Article, Product, Review, BreadcrumbList, etc.; explicitly excludes deprecated types (HowTo retired Sept 2023, FAQ restricted to gov/health, SpecialAnnouncement retired July 2025)
 - **INP-not-FID** — FID removed from Chrome tools Sept 2024; only LCP/INP/CLS measured
 
+> [!contradiction] FAQ rich results
+> Earlier: "FAQ restricted to gov/health" (source: `_raw/processed/2026-05-27_AgriciDaniel-claude-seo.md`)
+> New: Google stopped showing FAQ rich results for all sites on 2026-05-07, government and health sites included; the 2023 restriction no longer describes what Search does. FAQ markup can still describe the page, but it earns no rich result. (source: `_raw/processed/2026-12-07_2026-12-07-research-website-copywriting-ai-seo.md`, item #37)
+
+## 🔍 Checked against the 2026-12-07 website-copy research
+
+*Added 2026-12-07 from the website-copywriting research ([[Writing Website Copy — Research Overview]]; SEO side in [[SEO and GEO for Website Copy]], AI-writing side in [[Writing Website Copy with AI — Workflow, Voice, Anti-Slop]]). Item numbers refer to that research.*
+
+- **E-E-A-T scores are a checklist.** The research treats the content-quality / E-E-A-T sub-skill's scores as a checklist of what a page shows, not as evidence of ranking impact (#35).
+- **Answer-block length is a tension, not a rule.** The citability score rewards 134-167 word self-contained answer blocks. The research found no evidence-based answer length: Google's generative-AI guide says there is no ideal length and no special rewriting or chunking is needed for AI features, the common 40-60-word rule has no primary source, and Microsoft's one-to-two-sentence lift-out answers are a style recommendation, not a measured threshold (#36). The plugin's own anti-pattern catalog above already says chunking is not required, so I read the citability score as a readability hint, not a target.
+- **`content_humanize.py` is the safe kind of de-slop pass.** It makes deterministic phrase swaps and adds no content, which matches the rule the research lands on: an editing pass never invents a detail. Upstream humanizer 4.0.0 reversed its own rule and now says to add a specific detail "you know to be true" where text is generic, so pin humanizer to 3.x or use this script (#28).
+- **llms.txt.** The anti-pattern "llms.txt is not a citation lever" agrees with the research, which treats the file as optional and unproven (#36, #52).
+
 ## 📖 Further reading
 
 - [[Spec-driven SEO and GEO]]
+- [[SEO and GEO for Website Copy]] · [[Writing Website Copy — Research Overview]] — what the 2026-12-07 research says about its scores and rules
 - [[Agent Skills]]
 - [[Awesome Claude Code]]
 - [[Karpathy Skills]]

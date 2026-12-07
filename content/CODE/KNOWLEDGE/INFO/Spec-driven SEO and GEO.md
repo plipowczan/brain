@@ -7,6 +7,8 @@ tags: ["knowledge", "info", "seo", "geo", "claude-code", "openspec"]
 type: knowledge-note
 agent-created: true
 summary: "Synthesis of SEO + GEO optimization patterns from portfolio and Qamera AI case studies — code-stack only top 20% controls"
+sources: ["_raw/processed/2026-12-07_2026-12-07-research-website-copywriting-ai-seo.md"]
+agent-reviewed: 2026-12-07
 ---
 
 # Spec-driven SEO and GEO
@@ -39,6 +41,10 @@ The loop: **audit → proposal → design → specs → tasks → implement → 
 
 Not doable in a CMS panel — requires your own CMS with control over section ordering per language and a fallback for missing `description`.
 
+> [!contradiction] Do AI search tools use llms.txt?
+> Earlier: "In 2026 ChatGPT web search, Perplexity, Claude Search and Gemini Deep Research all respect it." (source: the 2026-04-22 portfolio and Qamera case studies)
+> New: in Ahrefs' May 2026 data 97% of about 38,000 published llms.txt files got zero requests; adoption estimates range from about 28% (Ahrefs) to 10.13% (SE Ranking) to under 0.005% (Sistrix); Google says the file neither helps nor harms Google Search. The research treats llms.txt as optional and unproven and lists it as an open conflict. (source: `_raw/processed/2026-12-07_2026-12-07-research-website-copywriting-ai-seo.md`, items #36 and #52; see [[SEO and GEO for Website Copy]])
+
 ### B. Schema enrichment
 
 `BlogPosting` / `Article` / `Service` / `Product` with the full set of fields. Three non-obvious details:
@@ -63,6 +69,10 @@ Missing fields that add value: `mainEntityOfPage`, `publisher`, `dateModified`, 
 ```
 
 A shared helper `buildLanguageAlternates(pathname)` used both in `sitemap.ts` and in every `generateMetadata`. **A drift-guard test in CI** fails if someone adds a path to the sitemap but forgets `alternates` in `page.tsx`.
+
+> [!contradiction] Sitemap-level vs head-level hreflang
+> Earlier: "Google prefers **sitemap-level `xhtml:link`** for clustering language variants" (source: the 2026-04-22 case studies)
+> New: Google treats hreflang in the HTML head and in the XML sitemap as equivalent methods, so pick one; a sitemap per language helps reporting. (source: `_raw/processed/2026-12-07_2026-12-07-research-website-copywriting-ai-seo.md`, item #54)
 
 ### D. AI bot allowlist — named rules instead of wildcard
 
@@ -103,6 +113,16 @@ Threshold: thematic cohesion + <500 lines of diff + single maintainer → one PR
 3. **The second project = ~30% of the time of the first** — provided the patterns are documented (this note)
 4. **Time compression is multiplicative**: code-based stack × good AI workflow = hours. Either alone is not enough.
 
+## 🔍 Checked against the 2026-12-07 website-copy research
+
+*Added 2026-12-07 from the website-copywriting research ([[Writing Website Copy — Research Overview]], copy side in [[SEO and GEO for Website Copy]]). Item numbers refer to that research.*
+
+- **Bot classes in `robots.txt` (D).** Allowing OAI-SearchBot, Claude-SearchBot, PerplexityBot, Googlebot and Bingbot affects AI search visibility; blocking GPTBot or ClaudeBot only affects training. The allowlist above names neither Claude-SearchBot nor the user-initiated fetchers (ChatGPT-User, Claude-User, Perplexity-User), and OpenAI says robots.txt may not apply to ChatGPT-User. Check the firewall too: Cloudflare has defaulted new domains to blocking AI crawlers since 2025-07-01 (#52).
+- **Google-Extended** controls Gemini training and grounding, not Search; blocking Googlebot or using nosnippet removes pages from AI Overviews as well (#52).
+- **Server-rendered facts.** The main non-Google AI fetchers don't run JavaScript: Vercel/MERJ (December 2024, older than the research window) and Tygart Media (November 2026, 225,276 IP-verified requests: 0% JS execution for ChatGPT-User, Claude-User, ClaudeBot and PerplexityBot). Every decision fact (offer, prices, limits, integrations, security, contact) belongs in the first HTML response, which backs the SSR fix above (#52).
+- **FAQ markup.** FAQ rich results were withdrawn for all sites on 2026-05-07. Whether FAQ JSON-LD lifts AI citations is open: an Ahrefs difference-in-differences study found AI Overview citations −4.6% relative to controls and AI Mode +2.4%. Structured data is not required for Google's generative AI features; keep it for rich results and entity clarity (#36, #37).
+- **Prices in markup** must match the price visible on the page (#13, #20).
+
 ## 🔗 Related
 
 - [[OpenSpec]] / [[OPSX Workflow]] — spec-driven foundation
@@ -113,6 +133,7 @@ Threshold: thematic cohesion + <500 lines of diff + single maintainer → one PR
 - [[Brain]] — related pattern: digital garden as a code artifact with its own verification loop
 - [[PRD Methodologies and Templates]] — spec-driven development in the broader PRD/spec landscape
 - [[Writing Social Media Posts with AI — What Actually Drives Virality]] — GEO for social posts: answer-shaped content and AI citation as a second objective, separate from feed reach
+- [[SEO and GEO for Website Copy]] · [[Writing Website Copy — Research Overview]] — the copy side of SEO/GEO (2026-12-07 research, 55 items); it checks this note's llms.txt and hreflang claims
 
 ## 📖 Further reading
 

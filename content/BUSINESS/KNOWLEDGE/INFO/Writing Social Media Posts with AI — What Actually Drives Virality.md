@@ -5,7 +5,7 @@ enableToc: true
 openToc: true
 tags: ["knowledge", "info", "research", "compiled", "social-media", "ai", "linkedin", "content", "marketing", "virality", "evidence-based"]
 type: compiled-note
-source: "_raw/processed/2026-09-29_2026-09-11-research-ai-social-post-virality.md"
+sources: ["_raw/processed/2026-09-29_2026-09-11-research-ai-social-post-virality.md", "_raw/processed/2026-12-07_2026-12-07-research-website-copywriting-ai-seo.md"]
 agent-created: true
 agent-reviewed: 2026-12-07
 summary: "36 researched items on AI-assisted social writing and the science of sharing, evidence graded, with 18 circulating claims that failed primary-source checks"
@@ -33,6 +33,7 @@ This note condenses the report. The full field-by-field report (1.5 MB) is archi
 - [[Spec-driven SEO and GEO]] · [[Claude SEO]] · [[Perplexity]] — the GEO / AI-citation side
 - [[Deep-Research-skills]] — the pipeline that produced the report
 - [[AI UX Design Tools]] — the website side (added 2026-12-07). The vault has no skill for website copy, so the voice rules, the five-line brief, the substitution audit and #17's AIDA-for-landing-pages here are the closest method I have for it; none of it was tested on web copy
+- [[Writing Website Copy — Research Overview]] — the website-copy research (2026-12-07, 55 items) that fills the gap named in the line above; its AI-writing side is [[Writing Website Copy with AI — Workflow, Voice, Anti-Slop]]. It checks rows 2, 4, 9, 10 and 18 of the table below and items #1, #3, #21 and #28 (callouts and updates marked 2026-12-07)
 
 ## 🚀 Main message
 
@@ -69,6 +70,22 @@ This note condenses the report. The full field-by-field report (1.5 MB) is archi
 | 17 | Storytelling persuades better than argument | 77 experiments, N=24,380: **no significant difference**. The honest case for story is attention, which a dwell-ranked feed rewards anyway. |
 | 18 | Use an LLM panel to pick the best hook | GPT-4o 58.3% vs fine-tuned BERT 76.5% vs 50.9% random over 86,035 pairs. Use a panel to eliminate incomprehensible variants, never to pick the winner. |
 
+*Checked against the 2026-12-07 website-copy research (item numbers in these callouts refer to that research):*
+
+> [!contradiction] Row 4: do GEO content tactics work?
+> Earlier: Princeton GEO: Quotation +41%, Statistics ~+31–33%, Cite Sources +28% as single interventions (source: `_raw/processed/2026-09-29_2026-09-11-research-ai-social-post-virality.md`)
+> New: C-SEO Bench (NeurIPS 2025) found 3 of 54 tactic tests significant, and the Statistics method lowered rankings in 19 of 24 evaluated settings under realistic retrieval. The website research lists Princeton GEO vs C-SEO Bench as an open conflict. (source: `_raw/processed/2026-12-07_2026-12-07-research-website-copywriting-ai-seo.md`, item #36)
+
+> [!contradiction] Row 9: Semrush on follower counts
+> Earlier: "Semrush's actual finding: **nearly half** of cited authors had **over 2,000 followers**." (source: `_raw/processed/2026-09-29_2026-09-11-research-ai-social-post-virality.md`)
+> New: the website research quotes Semrush's 2026 LinkedIn data (325,000 prompts, January–February 2026) as finding that authors with under 500 followers were cited as often as larger ones, and labels it vendor data. That may repeat the misreading this row debunks; the two readings can't both be right, and neither note quotes the Semrush table itself. Open. (source: `_raw/processed/2026-12-07_2026-12-07-research-website-copywriting-ai-seo.md`, item #16)
+
+> [!contradiction] Row 10: are the Art. 50(2) dates settled?
+> Earlier: the grace period "covers providers, Art. 50(2) marking and pre-existing systems only", with grace until 2026-12-02 (source: `_raw/processed/2026-09-29_2026-09-11-research-ai-social-post-virality.md`)
+> New: the Art. 50(2) dates rest on secondary sources only: Lewis Silkin (2026-07-09) and Usercentrics report the adopted Digital Omnibus text as 2026-08-02 for new generative systems and 2026-12-02 for systems already on the market, while the Commission's proposal said 2027-02-02. The Omnibus's legal status was also reported only second-hand, and no agent read the Official Journal text. The website research lists it as an open conflict. Deployer duties from 2026-08-02 are not disputed. (source: `_raw/processed/2026-12-07_2026-12-07-research-website-copywriting-ai-seo.md`, open-conflicts list)
+
+**Row 18, second source (2026-12-07):** PersuasionBench (Singh et al., arXiv 2410.02653) asked models to pick the higher-engagement message from 1.57M pairs of similar brand tweets from the same account. The best model (GPT-4o, 10-shot) got 62.1% against 50% chance, and most models were close to 50%. One study, no replication found (`_raw/processed/2026-12-07_2026-12-07-research-website-copywriting-ai-seo.md`, item #29).
+
 ## 🧩 The 36 items
 
 Format per item: what it is, the evidence worth quoting, what to do, what to watch or measure. Vendor numbers are marked as such.
@@ -81,6 +98,11 @@ A chat model drafts the post, steered by an explicit voice spec and exemplars of
 
 - **Evidence:** co-writing with an LLM homogenises text and makes different authors sound more alike (Padmakumar & He, ICLR 2024). Instruction adherence decays within about eight dialogue rounds (Li et al., arXiv 2402.10962). Conflicting data: GPT-4 posts beat human ones on brand X accounts (Huang & Zhou 2025), while LinkedIn demotes generic AI text. They measure different things.
 - **Do:** once (60–120 min), extract 8–12 checkable voice rules from 20–40 of my own pieces, each backed by three verbatim quotes, plus 15 phrasings I never use. Keep them as a versioned note. Per post (10–20 min): hand-write a 3–5-line brief with one fact only I could supply, generate in a fresh chat ("add no facts I did not give you"), critique in a *second* fresh chat. Pick exemplars for representativeness, not past performance. Hand-write the first two lines and the last line. Realistic time saving: 2–3x, not 10x.
+
+> [!contradiction] Which exemplars to feed the model
+> Earlier: "Pick exemplars for representativeness, not past performance." (source: `_raw/processed/2026-09-29_2026-09-11-research-ai-social-post-virality.md`)
+> New: marketingskills, the drafting skill the website research recommends, picks copy that performed, by the numbers (best reply rate, best-converting page). The website research leans to representative, diverse, same-genre samples for web pages, because per-page performance is rarely measurable at website traffic levels, but lists the question as open. (source: `_raw/processed/2026-12-07_2026-12-07-research-website-copywriting-ai-seo.md`, item #26)
+
 - **Watch / measure:** drift inside long sessions; the model critiquing its own draft in the same thread; posting with nothing to say. Track edit distance from draft to published — it should stabilise, not fall to zero.
 
 #### 2. Multilingual localization pipelines · L1 · STRONG
@@ -97,6 +119,11 @@ A saved configuration — Custom GPT, Claude Project with Styles, Gemini Gem —
 
 - **Evidence:** the STRONG grade covers how these containers *fail*; that a persona improves post performance is anecdotal. Instruction drift within eight rounds (arXiv 2402.10962), degradation across model versions (arXiv 2307.09009), and output quality falling as input grows (Chroma, "Context Rot", 18 frontier models) all argue for a small knowledge set. The report's rule — **persist the configuration, discard the thread** — is an inference, not a measurement.
 - **Do:** keep the canonical instructions in git, ordered: role, hard bans, voice rules, what the human must supply, output format, self-check. Add a refusal rule: if the brief has no author-only fact, ask for one instead of writing. Exactly three knowledge files (10–15 exemplars, voice spec, banned list). A separate Editor persona in its own project. A new chat for every post.
+
+> [!contradiction] Where the banned list lives
+> Earlier: "Exactly three knowledge files (10–15 exemplars, voice spec, banned list)." (source: `_raw/processed/2026-09-29_2026-09-11-research-ai-social-post-virality.md`)
+> New: the website research phrases what to forbid as positive rules in the prompt (e.g. "state each benefit with the number from `<proof>` that supports it") and enforces the literal ban list afterwards with a linter such as Vale, run in the page's language because English-only linters pass Polish slop. Its voice block holds 3-5 exemplars of website copy, not social posts. (source: `_raw/processed/2026-12-07_2026-12-07-research-website-copywriting-ai-seo.md`, item #25)
+
 - **Watch / measure:** every post converging on one shape. Never build a persona that writes comments; the May 2026 crackdown names them. Published Custom GPTs can leak their instructions and files. Monthly, check that the last ten posts don't share one skeleton; an Editor pass rate near 100% means the rubric is stale.
 
 #### 4. RAG-grounded post generation · L1 · SPLIT
@@ -246,6 +273,7 @@ The two best-designed studies point in opposite directions. The deciding test �
 - **Evidence:** GPT-4 posts on brand X accounts beat human ones (Huang & Zhou, *Public Relations Review* 2025). The Instagram field study is a null (see #2 above). Key confound: in detector-based observational data, "AI-detected" and "low-effort" are the same population, so those studies measure the cost of genericness, not of AI authorship.
 - **Do:** name the objective (reach or relationship) and the account type (brand-transactional or personal-relational). Before accepting any performance number, ask six questions: what was the AI condition, the human condition, platform and date, design, funder, p-value. Self-testing needs low hundreds of posts; twelve a month can't resolve it within a year.
 - **Watch:** cherry-picking whichever study suits the argument; applying pre-May-2026 results to today's LinkedIn.
+- **Update 2026-12-07 (website research, #50):** field tests on ads and product pages point to parity. AI-written ad captions on Taboola showed no detectable CTR difference from human captions (Exner et al., *Marketing Science*). In Ju & Aral's field test on X (preprint, 4,932,373 impressions) the human-AI team label had no direct effect on CTR, though team-written text was rated about 0.32 points higher. AI product descriptions added to human ones raised conversion by 1.3% (Fang et al., about 4.77 million consumers). The same research finds that looking like AI costs more than being AI. None of this is a personal LinkedIn account after May 2026, so the deciding test above is still unrun.
 
 #### 22. Berger word-of-mouth synthesis (STEPPS + 2025 review) · L1 · SPLIT
 
@@ -302,6 +330,7 @@ Saying you used AI reliably lowers trust, perceived authenticity and competence,
 - **Evidence:** across 13 experiments, people who disclosed AI use were trusted less (Schilke & Reimann, *OBHDP* 2025). The mechanism is lower perceived effort, and disclosures that *show* effort reduce the drop (Carney et al., *JCR* 2026). A detailed "how and why" AI policy at the organisation level *increased* trust compared with no disclosure (Waddell 2026, N=675). People discount AI-labelled headlines even when they're true or human-made (Altay & Gilardi, *PNAS Nexus* 2024).
 - **Do:** write one standing process statement for the profile or footer, in Waddell's "how and why" shape. Per post, disclose when the model shaped the substance or argument, or with synthetic media, not for spell-checking. A per-post disclosure names the tool, the step and what I did, with at least one verb that has *me* as the subject ("I pulled", "I verified"). On LinkedIn it goes at the end or in the first comment, never in the first two lines.
 - **Watch:** a bare "written with AI" label is worse than silence or a full process note. Claiming verification I didn't do is a checkable falsehood and an unfair-commercial-practices risk. Disclosing on every post wears the signal out.
+- **Update 2026-12-07 (website research, #50):** two counterweights to "disclosure always hurts". Gallegos et al. (arXiv 2504.09865, n = 1,601, US policy messages): an "AI", "human expert" or no label made no significant difference to persuasion, perceived accuracy or sharing intention; it measures persuasion, not trust in the author. Le et al. (*Psychology & Marketing* 2026, four studies, n = 1,175): a statement spelling out what AI did at each stage raised perceived process credibility and, through it, ad attitude, with no direct harm compared with no disclosure. Both fit the "how and why" shape above. On visual ads, telling viewers an ad was AI-made cut CTR by up to 31.5% in one study (Ghose et al.).
 
 #### 29. Timing, cadence and frequency · L2 · STRONG
 

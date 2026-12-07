@@ -5,8 +5,9 @@ enableToc: true
 openToc: true
 tags: ["knowledge", "info", "business", "startup", "lean-startup", "business-model", "methodology"]
 type: knowledge-note
-source: "_raw/processed/2026-05-19_Lean canvas – Encyklopedia Zarządzania.md"
+sources: ["_raw/processed/2026-05-19_Lean canvas – Encyklopedia Zarządzania.md", "_raw/processed/2026-12-07_2026-12-07-research-website-copywriting-ai-seo.md"]
 agent-created: true
+agent-reviewed: 2026-12-07
 summary: "Ash Maurya's one-page business model template adapted from Business Model Canvas for startups — nine segments emphasizing problem, unfair advantage, and key metrics"
 ---
 
@@ -65,6 +66,15 @@ Useful when established firms face declining profitability, stagnant growth, or 
 
 The simple, concise format makes Lean Canvas effective for presenting a business model to investors, partners, and other stakeholders.
 
+## 🌐 From canvas to website copy
+
+*Added 2026-12-07 from the website-copywriting research ([[Writing Website Copy — Research Overview]]), item #2, positioning before copy ([[Website Copy Foundations — Customer Words, Positioning, Proof]]).*
+
+- **The UVP box is the one-line output of positioning.** Positioning decides what I'm best at, for whom, against which real alternatives and in which category, before any page is written. Without that decision, a model drafting from the canvas writes the category average, and every page inherits it. The UVP holds one lead value theme (three at most), each one failing the substitution test, and never leads with "AI-powered".
+- **Existing alternatives are wider than competitors.** For a consultancy the research lists the in-house developer, a software house, a large integrator, a marketplace freelancer, a no-code agency, the client's own team with ChatGPT or Copilot, and doing nothing. The Problem box should name the ones real deals were lost to, with no phantom competitors.
+- **Unfair advantage needs checkable proof.** In the attribute table, anything without proof is marked CLAIM and stays off the page. Comparative claims fall under Directive 2006/114/EC and the Polish UZNK art. 16, B2B included.
+- **Test before publishing.** Use the canvas's UVP as a pitch in 3–5 best-fit sales calls, then write the messaging document, then the pages.
+
 ## 🧩 Supporting methods
 
 - **Design Thinking** — for the problem-discovery phase: research, observation, customer interviews, then innovative solution generation
@@ -86,6 +96,7 @@ The simple, concise format makes Lean Canvas effective for presenting a business
 - [[Autonomous Sales Agent Playbook]] — applies channels + revenue thinking
 - [[Millionaire Fastlane]] — entrepreneurial frame
 - [[Principles]] — work/invest in ongoing-income projects
+- [[Website Copy Foundations — Customer Words, Positioning, Proof]] — positioning, customer words and proof, the step between this canvas and a website
 
 ---
 Template: [[templates/knowledge_note_info]]

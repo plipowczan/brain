@@ -5,9 +5,9 @@ enableToc: true
 openToc: true
 tags: ["research", "compiled", "social-media", "algorithms", "marketing", "reach", "geo", "business"]
 type: compiled-note
-source: "research-en deep research — content/_raw/research-workspaces/algorytmy-social-media-zasieg-2026/"
+sources: ["research-en deep research — content/_raw/research-workspaces/algorytmy-social-media-zasieg-2026/", "_raw/processed/2026-12-07_2026-12-07-research-website-copywriting-ai-seo.md"]
 agent-created: true
-agent-reviewed: 2026-09-11
+agent-reviewed: 2026-12-07
 summary: "How 17 social platforms' 2026 algorithms rank content and the max-reach tactics for each — feeds plus GEO/AI-answer engines, live and broadcast surfaces; corrected 2026-09-11 (X tone-scoring claim retracted, pod-detection figure removed)"
 ---
 
@@ -1322,6 +1322,14 @@ summary: "How 17 social platforms' 2026 algorithms rank content and the max-reac
   - Fix crawlability: server-render HTML (AI crawlers don't run JS), avoid gating/paywalls, don't block GPTBot/PerplexityBot/Google-Extended in robots.txt or the CDN.
   - Submit sitemaps to both Bing (ChatGPT/Copilot) and Google (AI Overviews/AI Mode).
 - **Compounding:** The durable stack: topical cluster + named-author original data + fresh updates + broad third-party consensus (Reddit/YouTube/Wikipedia/PR). Consensus + freshness compound because each new authoritative mention raises entity confidence for every future query.
+
+> [!contradiction] FAQ schema, author lift and AI bots in the GEO playbook
+> Earlier: three playbook lines above: "add FAQ schema"; "Add named authors with real bios and visible publish/update dates (E-E-A-T; ~+40% citation lift)"; "don't block GPTBot/PerplexityBot/Google-Extended in robots.txt or the CDN" (source: `content/_raw/research-workspaces/algorytmy-social-media-zasieg-2026/`)
+> New (2026-12-07 website-copy research, [[Writing Website Copy — Research Overview]]; details in [[SEO and GEO for Website Copy]]):
+> - **FAQ schema:** FAQ rich results were withdrawn for all sites on 2026-05-07, and structured data is not required for Google's generative AI features. Whether FAQ JSON-LD lifts AI citations is open: an Ahrefs difference-in-differences study found AI Overview citations −4.6% relative to controls and AI Mode +2.4% (#37).
+> - **Named authors:** the research treats bylines and author pages as trust and entity clarity, not a ranking or citation bonus; Google says E-E-A-T is not itself a direct ranking factor and promises no boost, and Seer's controlled test found no byline effect on AI Overview citations (#16, #21, #35). The "+40%" figure the research did trace belongs to the Princeton GEO lab benchmark (statistics and quotations), which C-SEO Bench found largely ineffective under competition (#7, #36).
+> - **Bots:** PerplexityBot does affect AI search visibility, but blocking GPTBot only affects training, and Google-Extended controls Gemini training and grounding, not Search (#52).
+> (source: `_raw/processed/2026-12-07_2026-12-07-research-website-copywriting-ai-seo.md`)
 
 ### 2026 Updates & Shifts
 
