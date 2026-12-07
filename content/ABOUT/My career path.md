@@ -7,6 +7,7 @@ tags: ["basic", "career", "programer", "about"]
 type: basic-note
 agent-reviewed: 2026-04-09
 summary: "Reflections on a 17-year .NET and AI development career, lessons learned, and shift to agentic coding."
+sources: ["_raw/processed/2026-12-07_State of Developer Ecosystem 2026 Key Findings.md"]
 ---
 #todo Add backlinks
 # My career path
@@ -31,6 +32,8 @@ Being a programmer is not just about writing code. It's about understanding the 
 
 Finally, programming gives a lot of satisfaction. There's nothing better than seeing the results of your work - how your programs work and make others' lives easier.
 
+*(Added 2026-12-07)* Most developers still feel this: in JetBrains' 2026 survey, three in four would choose the same career if they could start over, most often architects, team leads and DevOps engineers — [[State of Developer Ecosystem 2026 (JetBrains)]].
+
 ## My story
 
 My professional programming adventure began in the fourth year of college. I remember it like today - one of my friends during the vacations started working in one of the software development companies (such a current software house). I spent those vacations in the USA and he wrote to me that they needed someone else. I agreed to an interview and shortly after my return I started working as a junior .NET programmer. Due to my still ongoing studies, the working hours were irregular and unlimited. I worked as much as I could - I usually went straight to the company after class. Even then I paid attention to several aspects:
@@ -45,6 +48,10 @@ The reason I am writing about this is that it is a good idea to look for your fi
 Going back to college, the most important thing you can get out of it is relationships, and if I had to choose one thing, I would take from college it would be relationships with peers, which many times gave more value than knowledge. Also, when it comes to college material, especially when it comes to computer science, it didn't keep up with technology. C# was already a fairly mature programming language and little attention was paid to it in college. It was the same with Java. In contrast, a lot of attention was focused on archaic languages such as PASCAL, C, Assembler. Overall, there was too much theory and not enough practice, and perhaps path profiling should have come earlier than the fourth year.
 
 To find a job in IT, studies are not needed. I have never been asked by anyone for a degree, and I have changed employers many times. It's because the market for programmers is an employee's market, but I the main reason is that studies don't prepare you for a job anyway and are no indicator of your knowledge and capabilities. What appeals to recruiters much better is the training and certifications you have received and the projects you have completed. So, it's worth focusing on building your personal brand and your portfolio from the beginning.
+
+> [!contradiction] Is it still an employee's market?
+> Earlier: "the market for programmers is an employee's market" (this essay, 2022)
+> New: just 18% of developers say job-market conditions in their area are favorable; Japan is the outlier at 43% (source: _raw/processed/2026-12-07_State of Developer Ecosystem 2026 Key Findings.md — see [[State of Developer Ecosystem 2026 (JetBrains)]])
 
 It's also a good idea to have a profile on LinkedIn, where you can upload important information. Often a good profile is more important than a resume. There is much more information there than just our skills and experience. From the profile you can also read what kind of person we are and whether we have the right mentality - we have the right values and whether our character will fit with the organization looking for a candidate. Nowadays, I see more often the option "Apply via LinkedIn" on job offers.
 

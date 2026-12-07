@@ -61,5 +61,6 @@ The tools above cut tokens per call. [[Fable 5.2 — Nine Rules for Using It (AI
 
 - [[billion-context]] — model-driven reversible context compression via proxy
 - [[Fable 5.2 — Nine Rules for Using It (AI LABS)]] — model, effort, sub-agents and model switches as cost levers
+- [[State of Developer Ecosystem 2026 (JetBrains)]] — how companies use token counts to measure AI's payoff, and how far managers trust them
 ---
 Template: [[templates/knowledge_note_info]]

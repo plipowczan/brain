@@ -8,6 +8,7 @@ type: knowledge-note
 agent-reviewed: 2026-04-10
 agent-created: true
 summary: "Paradigm shift: designing agent environments instead of writing code manually"
+sources: ["_raw/processed/2026-12-07_State of Developer Ecosystem 2026 Key Findings.md"]
 ---
 
 # Agentic Coding
@@ -39,6 +40,12 @@ Kluczowa metafora: AI to nie replacement dla programisty, ale junior developer n
 - Fundamenty inżynierskie niezbędne do oceny poprawności kodu i odkręcania błędów
 - Wiedza o architekturze systemów i clean code pozwala kontrolować output
 
+## 📊 What the 2026 developer survey says *(added 2026-12-07)*
+JetBrains' survey of 28,945 developers ([[State of Developer Ecosystem 2026 (JetBrains)]]) backs the "junior on steroids" view from the users' side:
+- **It's mainstream:** more than half of employed developers use AI agents in over 60% of their work tasks.
+- **Seniors brief agents the way this note describes:** they go beyond prompts and give agents guidelines, specs and ways to verify their work — the same "specifications over instructions" and review loops as in the key principles above.
+- **Less experience, more impressed:** 60% of developers with 1–2 years of experience say AI-generated solutions are better than their own, against 47% of those with 16+ years. This is self-reported opinion, not a measure of code quality.
+
 ## 💰 Cost analysis — real numbers
 
 Przykład z budowy portfolio (React + Vite + Tailwind):
@@ -63,6 +70,7 @@ Prerendering SPA (React) daje najlepsze z obu światów: błyskawiczny build (Vi
 [[Claude Code]]
 [[Software 3.0]]
 [[Agentic Engineering]]
+[[State of Developer Ecosystem 2026 (JetBrains)]] — survey data on how developers use agents in 2026
 
 ---
 Template: [[templates/knowledge_note_info]]

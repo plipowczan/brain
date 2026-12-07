@@ -6,8 +6,9 @@ openToc: true
 tags: ["knowledge", "info", "ai", "ux", "design", "product"]
 type: knowledge-note
 agent-created: true
-sources: ["_raw/processed/2026-11-22_How I prompt AI to build good looking demos.md", "_raw/processed/2026-12-02_Nutlopehallmark Anti-AI-slop design skill for Claude Code, Cursor, and Codex.md", "_raw/processed/2026-12-04_designlang.md", "_raw/processed/2026-12-06_juliobszskills An agent skill that builds award-caliber websites from one line.md", "_raw/processed/2026-12-06_JCodesMoreai-website-cloner-template Clone any website with one command using AI coding agents.md"]
+sources: ["_raw/processed/2026-11-22_How I prompt AI to build good looking demos.md", "_raw/processed/2026-12-02_Nutlopehallmark Anti-AI-slop design skill for Claude Code, Cursor, and Codex.md", "_raw/processed/2026-12-04_designlang.md", "_raw/processed/2026-12-06_juliobszskills An agent skill that builds award-caliber websites from one line.md", "_raw/processed/2026-12-06_JCodesMoreai-website-cloner-template Clone any website with one command using AI coding agents.md", "_outputs/answers/2026-12-07_skills-for-company-website-design-and-copy.md"]
 summary: "Hub for AI-driven UX/product design tools — methodology skills (UX RULER) and generative design platforms (UX Pilot)"
+agent-reviewed: 2026-12-07
 ---
 
 # AI UX Design Tools
@@ -45,6 +46,26 @@ In practice the sensible stack is: **UX RULER** for decisions and product memory
 | Phase | Strategy → Need → Plan | Wireframe → Hi-fi → Hand-off |
 | Open source | Yes (GitHub) | No (freemium) |
 | Integration | Claude Code / Codex / repo | Figma / GitHub sync |
+
+## 🏢 For my own company sites (PLSoft, Qamera AI)
+
+*Added 2026-12-07 from a `/b:qa` answer on which skills to use for my company website.*
+
+**Design.** The chain I actually run is [[UX RULER]] → [[UI UX Pro Max]] → [[Impeccable]] ([[Extending Claude Code — Tools for Its Blind Spots]]): audience and value first, then a design-system base, then the anti-slop guardrail. If I take only one skill, it's Impeccable, because it covers both building and auditing. The brand gets locked in a `DESIGN.md` ([[DESIGN MD Spec]], examples in [[Awesome Design MD]]).
+
+My judgement on the untried options, from their READMEs:
+
+- **[[PLSoft]]** (consulting, trust and conversion over motion): [[Hallmark]] fits better than [[Awwwards Skill]], because it builds the page around its job and ends on that action. For a redesign of a site that works, its wiring check (every link, field and handler recorded before, missing ones fail the run) is the feature I'd want.
+- **[[Qamera AI]]** (SaaS product): [[UI UX Pro Max]]'s SaaS patterns plus [[Impeccable]] fit the Next.js + shadcn stack.
+- `/jury` from [[Awwwards Skill]] is useful on its own to score the current site, or a competitor's, before and after a redesign.
+
+**Copy is outside these tools.** No note in the vault covers a skill built for website marketing copy (headlines, value proposition, service pages). The pieces I have:
+
+- Microcopy only: Impeccable's `ux-writing` reference (buttons, errors, empty states).
+- Guardrails: [[Awwwards Skill]] flags placeholder copy and AI-copy tells and lists anything invented; [[Hallmark]] invents no facts and asks for real material.
+- A method, researched for social posts, not web copy: voice rules from my own writing, a five-line brief with one thing only I know, a substitution audit, and formulas such as AIDA kept invisible ([[Writing Social Media Posts with AI — What Actually Drives Virality]]).
+- My brand voice files live in [[agentic-ai-private]]; no marketing skill of my own exists yet ([[Marketing Agent Research]]).
+- SEO/GEO side: [[Claude SEO]], [[Spec-driven SEO and GEO]].
 
 ## 📖 Further reading
 

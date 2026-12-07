@@ -95,6 +95,7 @@ On his "jagged intelligence" / "we're not building animals, we are summoning gho
 - [[Harness Engineering]] — "invest in your setup" made concrete
 - [[Karpathy Skills]] — Karpathy's CLAUDE.md addressing typical LLM-coder pitfalls
 - [[Self-Improving Company]] — agent-native, legible-context org thesis
+- [[State of Developer Ecosystem 2026 (JetBrains)]] — 2026 developer survey on how experienced developers brief and check their agents
 
 ## 📖 Further reading/watching
 

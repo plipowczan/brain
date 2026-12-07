@@ -6,6 +6,7 @@ openToc: true
 tags: ["project", "consulting", "plsoft"]
 type: basic-note
 agent-created: true
+agent-reviewed: 2026-12-07
 summary: "Technology consulting practice — AI integration, process automation, architecture"
 ---
 # PLSoft
@@ -55,3 +56,4 @@ My solo consulting practice (Jednoosobowa Dzialalnosc Gospodarcza), operating si
 - [[Agentic AI Repos]] — full 3-repo architecture
 - [[MACH Architecture]] — when composable/headless fits a client, and when it's overkill
 - [[Open Hive Playbooks — Fit for My Agent Systems]] — sales-agent ideas for a small consultancy: warm intros, referral asks, drafts only
+- [[AI UX Design Tools]] — skills for designing this company's site (my chain UX RULER → UI UX Pro Max → Impeccable; Hallmark as the untried fit for a consulting site). For its copy there is no dedicated skill yet; the proof points under "Notable projects" above and the brand files in [[agentic-ai-private]] are the raw material

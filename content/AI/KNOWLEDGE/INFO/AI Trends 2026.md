@@ -7,6 +7,7 @@ tags: ["knowledge", "info", "ai", "trends", "strategy"]
 type: knowledge-note
 agent-created: true
 summary: "2026 AI shift from experimentation to operationalization — agentic AI, reasoning models, EU AI Act, domain-specific models"
+sources: ["_raw/processed/2026-12-07_State of Developer Ecosystem 2026 Key Findings.md"]
 ---
 
 # 🗒️ Description
@@ -22,6 +23,7 @@ Przesunięcie od modeli generatywnych jako "mądrych asystentów" w stronę syst
 - Orkiestracja wieloagentowa — zespoły wyspecjalizowanych agentów współpracujących przez MCP (Model Context Protocol) i A2A (Agent-to-Agent)
 - Kluczowe wdrożenia: obsługa klienta (bankowość 24/7), marketing (kampanie end-to-end), development (testy, bugi, dokumentacja)
 - **Sukces wymaga "ograniczonej autonomii"** — ścisłe ramy bezpieczeństwa + mechanizmy eskalacji do człowieka
+- **In software development it already happened** *(added 2026-12-07)*: in JetBrains' survey of 28,945 developers (May–July 2026), more than half of employed developers use AI agents in over 60% of their work tasks — [[State of Developer Ecosystem 2026 (JetBrains)]]
 
 Powiązane: [[Agentic Coding]], [[Agentic Systems]], [[NemoClaw]]
 
@@ -115,6 +117,11 @@ Polska implementacja: Komisja Rozwoju i Bezpieczeństwa Sztucznej Inteligencji +
 - IDC: 70% CEO z G2000 skupi ROI z AI na wzroście przychodów (nie tylko redukcji zatrudnienia)
 - **Zmiana modeli cenowych SaaS:** seat-based → outcome-based / consumption-based / agent-based (IDC: 70% dostawców przebuduje modele do 2028)
 
+**How ROI is actually measured in 2026** *(added 2026-12-07, JetBrains developer survey — [[State of Developer Ecosystem 2026 (JetBrains)]])*:
+- Token usage is the most common measure: 51% of tech managers say their organization tracks it, but only 30% count it among the most insightful metrics. Net time gain is the reverse: 39% find it insightful, 28% track it.
+- Satisfaction with AI's ROI falls with company size: more than half of managers at small organizations are satisfied, 34% at large ones.
+- 40% of managers at organizations that don't measure ROI say they're satisfied anyway.
+
 # 👤 Job Market — nowe role
 
 | Nowa rola | Kluczowe kompetencje |
@@ -128,6 +135,7 @@ Polska implementacja: Komisja Rozwoju i Bezpieczeństwa Sztucznej Inteligencji +
 - **Zagrożone:** rutynowe zadania poznawcze — data entry, basic coding, administracja, L1 support
 - **Odporne:** złożony osąd, empatia, kreatywność, głęboka wiedza dziedzinowa
 - Reskilling jako intencjonalna strategia, nie reaktywna eliminacja (Amazon Career Choice, WEF Human-Machine Collaboration)
+- **Developers' own view in 2026** *(added 2026-12-07)*: just 18% of developers say job-market conditions in their area are favorable (Japan is the outlier at 43%), yet three in four would choose the same career again — [[State of Developer Ecosystem 2026 (JetBrains)]]
 
 # 🇵🇱 Poland
 
@@ -150,6 +158,7 @@ Polska implementacja: Komisja Rozwoju i Bezpieczeństwa Sztucznej Inteligencji +
 # 🔗 Zasoby
 
 - [[AI Bubble — What Happens After the Crash]] — Not Unprecedented's scenario connecting a financing crash with cheaper infrastructure and wider business adoption; forecasts remain attributed to the video.
+- [[State of Developer Ecosystem 2026 (JetBrains)]] — measured 2026 developer data: agent use, how managers measure AI's ROI, the job market.
 
 - Raporty: Gartner, Forrester, IDC, Deloitte, McKinsey, Cisco
 - EU AI Act — pełna dokumentacja regulacyjna

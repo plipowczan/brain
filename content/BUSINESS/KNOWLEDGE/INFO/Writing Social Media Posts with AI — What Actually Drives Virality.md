@@ -7,6 +7,7 @@ tags: ["knowledge", "info", "research", "compiled", "social-media", "ai", "linke
 type: compiled-note
 source: "_raw/processed/2026-09-29_2026-09-11-research-ai-social-post-virality.md"
 agent-created: true
+agent-reviewed: 2026-12-07
 summary: "36 researched items on AI-assisted social writing and the science of sharing, evidence graded, with 18 circulating claims that failed primary-source checks"
 ---
 
@@ -31,6 +32,7 @@ This note condenses the report. The full field-by-field report (1.5 MB) is archi
 - [[LinkedIn Strategy]] · [[Build in Public]] · [[Richard van der Blom]] — my LinkedIn playbook and its main data source
 - [[Spec-driven SEO and GEO]] · [[Claude SEO]] · [[Perplexity]] — the GEO / AI-citation side
 - [[Deep-Research-skills]] — the pipeline that produced the report
+- [[AI UX Design Tools]] — the website side (added 2026-12-07). The vault has no skill for website copy, so the voice rules, the five-line brief, the substitution audit and #17's AIDA-for-landing-pages here are the closest method I have for it; none of it was tested on web copy
 
 ## 🚀 Main message
 

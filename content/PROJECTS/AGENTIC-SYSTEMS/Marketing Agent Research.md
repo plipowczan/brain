@@ -5,9 +5,9 @@ enableToc: true
 openToc: true
 tags: ["project", "ai", "agents", "marketing", "social-media", "claude-code", "research"]
 type: compiled-note
-sources: ["_raw/research-workspaces/marketing-agent-research/report.md", "_raw/processed/2026-11-27_aden-hive-hive-repo.md", "_raw/processed/2026-11-27_open-hive-playbooks.md"]
+sources: ["_raw/research-workspaces/marketing-agent-research/report.md", "_raw/processed/2026-11-27_aden-hive-hive-repo.md", "_raw/processed/2026-11-27_open-hive-playbooks.md", "_outputs/answers/2026-12-07_skills-for-company-website-design-and-copy.md"]
 agent-created: true
-agent-reviewed: 2026-08-25
+agent-reviewed: 2026-12-07
 summary: "Brief decyzyjny z researchu 31 itemów: agent marketingowy dla agentic-ai-system i agentic-ai-private — co budować, co kupić, w jakiej kolejności"
 ---
 # Marketing Agent Research
@@ -38,6 +38,12 @@ Nie zaczynamy od zera i to zmienia cały rachunek.
 | **Nasłuch, scoring, kalendarz, akceptacja, orkiestrator** | **brak** | — |
 
 `ss:marketing` w [[Agentic Skills — Plugin and Submodule]] to nadal placeholder `TODO Phase 2`.
+
+> [!contradiction] The `ss:marketing` placeholder
+> Earlier: `ss:marketing` is still a `TODO Phase 2` placeholder (source: this note, 2026-08-25)
+> New: the marketing and product-manager placeholders were removed from shared-skills on 2026-10-15 and come back only when built with `skill-creator`, so there is no marketing skill at all (source: [[Agentic Skills — Plugin and Submodule]], from `../shared-skills/CHANGELOG.md` read 2026-11-27)
+
+**Where the brand files are now (added 2026-12-07).** The 2026-11-27 snapshot of [[agentic-ai-private]] still keeps brand voice in `context/brand/` (voice, channels, LinkedIn, talks), plus PLSoft material in `context/plsoft/marketing/`. The shared plugin's skills read optional brand files from `company/brand/` instead, and only two of them use them: `linkedin-content` (`writing-style.md`) and `/ss:slides:init` (`tone-of-voice.md`, `brand-design.md`) ([[Agentic Skills — Plugin and Submodule]]). No skill writes website copy from these files; the website side, design and copy, is in [[AI UX Design Tools]].
 
 ## ☘️ Werdykt: czego nie da się kupić
 

@@ -6,6 +6,7 @@ openToc: true
 tags: ["project", "ai", "saas", "product", "qamera"]
 type: basic-note
 agent-created: true
+agent-reviewed: 2026-12-07
 summary: "AI-powered virtual photo studio for e-commerce — B2B SaaS by 200IQ Labs"
 ---
 # Qamera AI
@@ -58,3 +59,4 @@ Primary niche: swimwear & lingerie brands (high sizing complexity, ad censorship
 - [[Open Hive Playbooks — Fit for My Agent Systems]] — which Open Hive sales playbooks fit the 200IQ LABS agent repo
 - [[Spec-driven SEO and GEO]] — SEO foundation case study (2026-04, 9 spec-driven changes in 5 days)
 - [[Dev Libraries & Build Tools]] (Zod, Playwright, Vitest, Pino) · [[Marketing, Sales & Publishing SaaS]] (Keystatic, Meta Ads)
+- [[AI UX Design Tools]] — design skills for the product and marketing site; UI UX Pro Max's SaaS patterns plus Impeccable fit this Next.js + shadcn stack
