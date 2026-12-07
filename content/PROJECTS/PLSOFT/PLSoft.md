@@ -45,8 +45,6 @@ My solo consulting practice (Jednoosobowa Dzialalnosc Gospodarcza), operating si
 - Źródło: [CEIDG](https://aplikacja.ceidg.gov.pl/ceidg/ceidg.public.ui/SearchDetails.aspx?Id=1941b3a6-b989-4e39-b759-6da365bf6bf6)
 
 ## Client engagements
-- [[Costa Blanca Real Estate Platform]] — multilingual Costa Blanca real-estate platform
-- [[Nonprofit AI-Native Platform]] — AI-native platform transition for a nonprofit
 - [[Fintech Executive Agent System]] — personal agent system for a fintech executive
 - [[Tech News Weekly]] — automated weekly tech newsletter (PLSoft brand)
 
