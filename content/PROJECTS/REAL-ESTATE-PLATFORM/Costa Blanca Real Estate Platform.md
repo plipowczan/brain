@@ -7,6 +7,7 @@ tags: ["project", "plsoft", "client", "real-estate", "nextjs", "i18n"]
 type: basic-note
 agent-created: true
 summary: "PLSoft client engagement — multilingual Costa Blanca real-estate platform: Next.js + Drizzle + Supabase, Kyero XML feed imports, manual admin curation"
+draft: true
 ---
 # Costa Blanca Real Estate Platform
 

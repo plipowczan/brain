@@ -7,6 +7,7 @@ tags: ["project", "plsoft", "client", "ai", "platform", "nonprofit"]
 type: basic-note
 agent-created: true
 summary: "PLSoft client engagement — IT diagnosis + AI-native transition for a tech-for-good nonprofit: consolidate a fragmented no-code stack into a unified Next.js + Postgres/pgvector platform with governed agentic skills"
+draft: true
 ---
 # Nonprofit AI-Native Platform
 
