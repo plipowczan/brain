@@ -1,11 +1,16 @@
 #!/usr/bin/env python3
 """Vault health scanner. Walks content/ topic folders, parses frontmatter, reports
-issues. If a schema.yml is present in the working directory, the allowed types are
-its keys and each type's `required` fields are enforced (schema_violation).
+issues. The allowed types and their `required` fields (schema_violation) come from
+note_types.py: the declaration in schema.yml (`format: 2`), or, without one, the 0.5.1
+sources: the keys of schema.yml, else DEFAULT_TYPES, plus the types the owner chose at
+onboarding (`NOTE_TYPES` of .kb-onboard.json) without required fields. With a
+declaration, a note outside its type's folders is listed (outside_type_folder), and an
+unknown type names the closest declared one. A schema.yml that is not valid YAML is an
+error (exit 2), so the pre-commit hook blocks.
 
 The classes named in WARNINGS (also printed as the report's `warnings` list) are
-advisory: a `_raw/` source path that does not exist, and contradiction callouts left
-for the owner to resolve. They never block a commit."""
+advisory: a `_raw/` source path that does not exist, contradiction callouts left for the
+owner to resolve, and notes outside their type's folders. They never block a commit."""
 import os
 import re
 import sys
@@ -19,7 +24,8 @@ EXCLUDE_FILES = {"WRITING_STYLE.md", "WRITING_STYLE_ANALYSIS.md", "_index.md"}
 DEFAULT_TYPES = {"basic-note", "book-note", "knowledge-note", "tool",
                  "compiled-note", "answer-note", "quote", "quote-note", "dailyjournal"}
 TODAY = date.today()
-WARNINGS = ["missing_source_file", "contradiction"]
+ONBOARD_FILE = ".kb-onboard.json"
+WARNINGS = ["missing_source_file", "contradiction", "outside_type_folder"]
 CONTRADICTION = re.compile(r'^\s*>\s*\[!contradiction\]', re.I)
 FENCE = re.compile(r'^\s*(`{3,}|~{3,})(.*)$')
 KEY = re.compile(r'^([A-Za-z0-9_-]+):\s*(.*)$')
@@ -121,6 +127,25 @@ def load_schema(path="schema.yml"):
     except FileNotFoundError:
         return {}
     return data.get("types", {}) or {}
+
+
+def load_onboard_types(path=ONBOARD_FILE):
+    """The note types chosen at onboarding: `NOTE_TYPES` of .kb-onboard.json, a string
+    such as `basic-note | knowledge-note | recipe-note` (a JSON list of strings is read
+    too). An empty set when the file is missing, unreadable or not in that shape."""
+    try:
+        with open(path, encoding="utf-8-sig") as f:
+            data = json.load(f)
+    except (OSError, ValueError):
+        return set()
+    raw = data.get("NOTE_TYPES") if isinstance(data, dict) else None
+    if isinstance(raw, str):
+        items = raw.split("|")
+    elif isinstance(raw, list):
+        items = [i for i in raw if isinstance(i, str)]
+    else:
+        return set()
+    return {t for t in (i.strip().strip("`").strip() for i in items) if t}
 
 
 def schema_violations(fm, ntype, schema):
@@ -260,10 +285,8 @@ def contradiction_count(body):
     return count
 
 
-def scan(root=ROOT, schema=None):
-    schema = schema or {}
-    allowed = set(schema) if schema else set(DEFAULT_TYPES)
-    notes = []
+def iter_notes(root=ROOT):
+    """Every note lint checks under root, as {path, name, fm, body, has_fm, raw}."""
     for dirpath, dirnames, filenames in os.walk(root):
         rel = os.path.relpath(dirpath, root)
         if rel != ".":
@@ -286,8 +309,20 @@ def scan(root=ROOT, schema=None):
             with open(path, encoding="utf-8") as f:
                 text = f.read()
             fm, body = parse_fm(text)
-            notes.append({"path": path.replace("\\", "/"), "name": fn[:-3], "fm": fm or {},
-                          "body": body, "has_fm": fm is not None, "raw": text})
+            yield {"path": path.replace("\\", "/"), "name": fn[:-3], "fm": fm or {},
+                   "body": body, "has_fm": fm is not None, "raw": text}
+
+
+def scan(root=ROOT, schema=None, extra_types=None, types=None):
+    """Scan the notes under root. schema is {type: {required: [...]}}; extra_types are
+    further allowed types without required fields. types is note_types.load()'s result:
+    with a declaration it adds placement findings and the closest type of an unknown
+    one, and its source and problems are reported."""
+    schema = schema or {}
+    allowed = (set(schema) if schema else set(DEFAULT_TYPES)) | set(extra_types or ())
+    if types:
+        import note_types
+    notes = list(iter_notes(root))
 
     keys = ["missing_frontmatter", "missing_title", "missing_date", "missing_tags",
             "missing_type", "missing_summary", "bad_type", "stub", "todo", "stale",
@@ -314,7 +349,13 @@ def scan(root=ROOT, schema=None):
         if not t:
             issues["missing_type"].append(p)
         elif t not in allowed:
-            issues["bad_type"].append(f"{p} (type={t})")
+            near = note_types.closest(types, t, p, root) if types else None
+            issues["bad_type"].append(f"{p} (type={t}, closest={near})" if near
+                                      else f"{p} (type={t})")
+        elif types:
+            place = note_types.placement(types, t, p, root)
+            if place:
+                issues["outside_type_folder"].append(place)
         if not fm.get("summary"):
             issues["missing_summary"].append(p)
         clean = re.sub(r'^#.*$', '', body, flags=re.M)
@@ -346,13 +387,22 @@ def scan(root=ROOT, schema=None):
 
     return {"total": len(notes), "issues": issues,
             "counts": {k: len(v) for k, v in issues.items()},
-            "warnings": list(WARNINGS)}
+            "warnings": list(WARNINGS),
+            "types": {"source": types["source"] if types else None,
+                      "problems": list(types["problems"]) if types else []}}
 
 
 def main():
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")  # avoid cp1252 crash on non-Latin content
-    result = scan(ROOT, load_schema())
+    import note_types
+    try:
+        types = note_types.load(".")
+    except note_types.DeclarationError as e:
+        print(f"lint_scan: {e}", file=sys.stderr)
+        return 2
+    schema, extra = note_types.lint_inputs(types)
+    result = scan(ROOT, schema, extra, types)
     print(json.dumps(result, indent=1, ensure_ascii=False))
     return 0
 
