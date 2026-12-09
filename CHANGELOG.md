@@ -5,6 +5,607 @@ who have cloned the template and want to pull improvements into their own base.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/). Dates are ISO (UTC).
 
+## [0.6.1] - 2026-12-08
+
+A patch release. `/b:upgrade` now tells a base without `.kb-onboard.json` which
+instruction files it cannot re-render and how to refresh them, and names old commands and
+paths that `CLAUDE.md` or `AGENTS.md` still mention. With a local clone as the source,
+`fetch` runs the engine of the tag it reads, not the clone's working tree, and shows the
+clone's tag. The template's `.gitignore` now ignores graft's folder.
+
+### Fixed
+- **Instruction files without render inputs are no longer left behind silently.** A base
+  from before `0.2.0` has no `.kb-onboard.json`, so `CLAUDE.md`, `AGENTS.md` and
+  `content/WRITING_STYLE.md` cannot be re-rendered, and each upgrade only proposed them,
+  without saying so. The dry run now names these files, marks the ones whose template
+  changed since the stamp recorded it (an unmarked file may be just as old: without values
+  nothing can compare them), lists the values they need (a flag is marked
+  `(true or false)`), and gives the route: save the values to
+  `.kb-onboard.json`, run the dry run again, and take each proposal whole or merge it by
+  hand. A plan is no longer "Up to date" while an untracked `.kb-onboard.json` waits for
+  the commit that adds it, or while a file that equals its fresh rendering is missing from
+  the stamp: `apply` records it, so later upgrades re-render it by default. Such a commit
+  on the base's own version is titled `chore(template): refresh …`, not "upgrade to".
+
+  Existing bases: nothing to do. The upgrade to this release already gives the route.
+- **The plan names old commands and paths that instruction files still mention.** When
+  the upgrade does not rewrite `CLAUDE.md` or `AGENTS.md` and the file still names a
+  command or a file the template removed or renamed (`/ingest`,
+  `.claude/skills/reindex/scripts/build_indexes.py`), the plan warns and gives the new name
+  (`/b:ingest`, `.claude/skills/brain-reindex/scripts/build_indexes.py`). `/b:upgrade`
+  offers to replace them, item by item, on your yes, in a commit of its own. A file the
+  stamp proves untouched is re-rendered instead, so it keeps following its template.
+- **`fetch` runs the engine of the tag it reads from a clone.** With a local clone as the
+  source, `fetch` named the engine in the clone's working tree, which may be past the tag
+  or hold uncommitted edits, while the plan read the tag. It now unpacks the tag into a
+  temporary folder (deleted when the upgrade ends) and names the engine there, and
+  `/b:upgrade` passes `--to X.Y.Z` with a clone. `fetch` also shows the clone's tag in its
+  provenance instead of `null`. The tag is still only a claim of that clone, so the source
+  still needs your yes.
+
+  Existing bases: this takes effect from the upgrade after this one, because `fetch` runs
+  your base's own engine. For this upgrade, take the default path (a verified download),
+  or, from a clone, take the engine from the tag:
+  `git -C <clone> archive --format=zip -o <zip outside the base> vX.Y.Z`, unpack it, and
+  use its `.claude/skills/brain-upgrade/scripts/upgrade.py`.
+- **`graft/` is ignored by the template's `.gitignore`.** The folder where graft keeps its
+  code index was excluded by the manifest but not ignored by `.gitignore`, so graft
+  appended its own lines to a base's `.gitignore`, and the next release that changes the
+  file would ask about them. `.gitignore` now ends with graft's own three lines: graft
+  leaves the file alone in a new base, and a base where graft already added them now has
+  the template's file, so later changes reach it without a question. The release check
+  (`dev/check_manifest.py`) now fails when a folder the manifest excludes is not ignored by
+  the root `.gitignore`.
+
+  Existing bases: a pristine `.gitignore`, or one with graft's lines only, is updated
+  without a question. If your `.gitignore` holds other lines of your own, the upgrade to
+  this release asks about it once (CONFLICT): answer `keep`. The stamp then records the new
+  file, and later upgrades keep yours without asking while the template's stays the same.
+
+## [0.6.0] - 2026-12-07
+
+Each note type has one declared place in your base's own `schema.yml`: its templates, its
+folders inside a topic and its required fields, read by ingest, compile, import, lint and
+onboarding, and `/b:upgrade` offers to write one from your notes. A gap `/b:qa` could not
+answer can be closed by light web research, marked wherever it lands, and `/b:review`
+shows how the base was used: how many questions end in a gap, and what your Claude Code
+sessions in the base cost and read.
+
+### Added
+- **Note types are declared in one place, `schema.yml`.** For each type it now holds,
+  besides its required fields, the templates a new note starts from (each with its folder
+  inside a topic) and further folders where its notes may live; your own types go in the
+  same file. The file carries `format: 2`. A new script reads it for every skill:
+  `python .claude/skills/brain-lint/scripts/note_types.py show` prints the types, the
+  folders each accepts and where a new note goes. `/b:ingest`, `/b:lint`, `/b:compile`,
+  `/b:import` and `/b:onboard` take types, templates and folders from it. Without a declaration
+  (no `schema.yml`, or one without `format: 2`), lint keeps the types and required fields
+  it had: the keys of `schema.yml` or the built-in list, plus `NOTE_TYPES` of
+  `.kb-onboard.json`.
+
+  Existing bases: after the upgrade commit, run
+  `python .claude/skills/brain-lint/scripts/note_types.py init`. It writes nothing and
+  shows a declaration built from your base as it is: the types it accepts today, their
+  required fields unchanged, their templates, and the folders where at least two notes of
+  a type already sit, with the notes lint would then warn about. If you want it, run the
+  same with `--write` and commit `schema.yml` alone (`chore: declare note types`). Every
+  note the pre-commit hook passed before still passes. The upgrade to this release runs
+  the upgrade skill of your current version, which does not know the declaration yet;
+  later upgrades offer it themselves while `schema.yml` has none.
+- **`/b:lint` warns about a note outside its type's folders** (`outside_type_folder`),
+  grouped in the report by type and folder, so a folder of your own is one line and one
+  edit: move the notes with `/b:refactor`, or add the folder to that type's `folders:`.
+  It is a warning: the pre-commit hook does not block on it. A type without folders is
+  never checked. With a declaration, an unknown type also names the declared type it
+  most likely means (`closest=`), and a `schema.yml` that is not valid YAML stops the lint
+  with the file and line. The scanner's JSON gains a `types` field (its source and the
+  problems of the declaration).
+
+  Existing bases: nothing is checked until you accept a declaration; the report says so.
+- **The ingest row of the operation log counts your corrections of the plan**
+  (`corrected=N`): the planned new notes your reply moved to another folder, gave another
+  type, added or removed. A plan you confirm as it was gives `corrected=0`; a corrected
+  reading of a source, a new title or a cluster choice does not count. Batch mode writes
+  no such key, since nobody reviewed a plan. The ingest that gap research starts counts
+  like any other.
+
+  Existing bases: nothing to do; rows written before the upgrade have no `corrected` key.
+- **`/b:review` shows how the base was used.** Its questions section opens with the
+  period's counts from the question log: questions, saved answers, questions with gaps,
+  gaps stated and gaps the check found in the notes. A new "Use" section, between the
+  metrics and the three moves, gives the session digest for the period: sessions, runs,
+  tokens and time per command or skill, the cost where Claude Code recorded one, the
+  notes read most and how many were not read in the sessions found. "What came in" names
+  plan corrections when ingest rows record them. The review draws no conclusion from
+  these numbers, and they do not change the three moves. An answer that a newer answer
+  supersedes is no longer listed next to it.
+
+  Existing bases: `/b:upgrade` brings `brain-review` and its Codex stub; nothing else to
+  do. The counts start with the first question after the upgrade, and the "Use" section
+  needs Claude Code's traces on the computer that runs the review.
+- **A question log: how many questions end in a gap.** Every `/b:qa` question now adds one
+  row to `content/_outputs/questions.md`: how many notes the answer cites, the gaps it
+  states, the gaps its check found answered, and whether the answer was saved. The row
+  never holds the question, the answer, a note title or a path. `oplog.py read --log
+  questions` reads it, and the file merges across clones without a conflict, as the
+  operation log does. When gap research or `/b:gaps` answers a question again, no row is
+  added. A tool that asks with read-only tools gets a `question-log:` line at the end of
+  the answer to append itself; `ENVIRONMENTS.md` shows the command.
+
+  Existing bases: `/b:upgrade` brings `brain-qa`, `brain-gaps`, `oplog.py`,
+  `.gitattributes`, `ENVIRONMENTS.md` and the Codex stub; the first question creates the
+  file. An `AGENTS.md` you never edited is re-rendered with the file in its table, an
+  edited one gets the change as a proposal.
+- **A session digest: what your Claude Code sessions in this base cost and read.**
+  `python .claude/skills/brain-review/scripts/session_digest.py --days 30 --format table`
+  reads the session traces Claude Code keeps on your computer for this base, its git
+  worktrees and any earlier location you pass with `--path`. It shows the sessions, the
+  runs, tokens and time of each command or skill, the cost where Claude Code recorded
+  one, the notes read most and the notes not read in the sessions it found. It writes
+  nothing, sends nothing and prints no prompt, answer or note text. It says when it found
+  no traces, or when they start after the period. Claude Code deletes them after 30 days
+  by default. `ENVIRONMENTS.md` has a new section on what a session leaves on your
+  computer, the retention setting and OpenTelemetry export as an option for advanced
+  users. Codex sessions are not read.
+
+  Existing bases: `/b:upgrade` brings the script and `ENVIRONMENTS.md`; nothing else to do.
+- **Research a gap your notes could not answer.** When `/b:qa` saves an answer that still
+  lists gaps, it now asks whether to research them on the web. You see each gap with the
+  exact search query, numbered, and pick some or none; nothing is searched or written
+  before you reply. Each chosen gap gets one search agent that brings back 3 to 5 sources,
+  each with its URL, date and the passage a claim rests on, and names where sources
+  disagree. The result is saved as `content/_raw/inbox/research-<slug>.md`, marked
+  `origin: agent-research`, and goes through `/b:ingest` with its usual plan, so you
+  approve what reaches your notes. Then `/b:qa` answers the question again and saves a
+  new answer with `supersedes:`, leaving the old one as it was; `/b:gaps` lists the new
+  answer instead of the old one. `/b:gaps` offers the same research for the unanswered
+  questions it lists, after checking each chosen gap against your notes as they are now,
+  and it names research that still waits in the inbox instead of repeating it.
+
+  Not offered: for `--no-save` or a run nobody can reply to (another tool or a
+  schedule), for an unresolved contradiction, for a part of the notes the answer did not
+  read, or for a gap only you can fill. Queries never carry text from your notes, and
+  they go through the `/b:export --public` privacy sweep first: a term from the "Always
+  cut" list in `content/_privacy.md` or `content/_privacy.local.md`, an email address,
+  a phone number or a key blocks the query, and you are asked to rephrase it. Light
+  research is the default; `/b:research` stays your own choice for a full study.
+- **Web knowledge is marked where it lands.** Everything `/b:ingest` writes from a
+  research source sits in a `> [!research]` callout that links the pages it rests on; a
+  note made only from research opens with one. `/b:qa` presents such a claim as an
+  agent's web research. Delete the callout once you have checked its claims.
+- **`LIMITS.md` section 6, "Knowledge from the web"**: why web research is one agent's
+  choice of pages, and what you and the agent do about it.
+
+  Existing bases: `/b:upgrade` brings `brain-qa` (with its new `gap-research.md`),
+  `brain-gaps`, `brain-ingest`, `LIMITS.md` and their Codex stubs; nothing else to do.
+  If you edited `LIMITS.md`, the upgrade asks what to keep. Research needs a network and
+  an agent that can search the web (`web-search-agent` in Claude Code, its own subagent
+  in Codex); without them nothing is written and the gap stays listed.
+
+### Changed
+- **`schema.yml` belongs to your base.** It moves from the files the template keeps
+  current to the files that are yours from the clone on, like `content/` and
+  `README.md`. No upgrade plan writes it again; the only write is the declaration
+  `/b:upgrade` offers when yours has none, on your yes. A later change to the template's
+  default declaration reaches your base only as information in the dry run.
+
+  Existing bases: nothing to do. The upgrade to this release keeps your `schema.yml`
+  as it is, pristine, edited or deleted, and its dry run lists it under "Now your base's
+  own".
+- **`/b:compile` shows where the article goes and waits.** Before writing it sends one
+  message (title, type, folder, the notes it draws on, contradictions) and writes as you
+  confirm or correct it. A compile nobody can answer, such as a scheduled or scripted
+  `claude -p "/b:compile …"`, now stops there: no article, no changed note, no log row.
+  Indexes it finds out of date may still be rebuilt first, as by any operation.
+
+  Existing bases: run `/b:compile` where you can reply.
+- **The `/b:ingest` plan says where each new note goes.** Its `Create` line names the
+  folder and the type of every note it creates, taken from `schema.yml`, and your reply
+  can move a note or change its type before anything is written. The ingest skill no
+  longer keeps its own list of subfolders, nor points to a "Templates" table that no base
+  had: the template and folder come from the declaration.
+
+  Existing bases: without a declaration the plan says that the folders it shows are the
+  agent's choice; `note_types.py init` (above) gives you one.
+- **Onboarding writes the note types into `schema.yml`.** It shows the template's
+  declaration and lets you remove types, change their folders and add your own, then
+  writes them there. It no longer writes `NOTE_TYPES`, and `AGENTS.md` points to
+  `schema.yml` instead of listing types and subfolders.
+
+  Existing bases: `/b:upgrade` re-renders an `AGENTS.md` you never edited. `NOTE_TYPES`
+  stays in your `.kb-onboard.json`; only a base without a declaration reads it.
+- **`/b:import` places notes by the declaration.** Its folder-mapping prompt proposes,
+  for each incoming note, the topic of this base and the folder its type lives in here,
+  also for a note whose folder exists here but belongs to another type. It still asks
+  at most two questions.
+- **The starter notes sit in their type's folder**, `content/REFERENCE/KNOWLEDGE/INFO/`,
+  so a fresh clone lints without placement warnings.
+
+  Existing bases: your copies stay where they are.
+- **`--no-save` and one-line lookups add the question row.** `--no-save` now means "save
+  no answer file": the question still adds its row of counts to the question log, and so
+  does a one-line lookup. In a git base every question changes
+  `content/_outputs/questions.md`, so `git status` shows it after a session of questions.
+  A run that cannot write prints the row as a `question-log:` line for its caller instead.
+
+  Existing bases: nothing to do; `/b:upgrade` brings it.
+- **`/b:qa` checks every gap before it states it.** Answers often said the notes do not
+  cover something a note covered under other words. Before an answer lists a gap, brain-qa
+  now searches for the gap on its own words, in the catalog and in the note text, and
+  uses a note it finds instead of stating the gap. This also keeps false gaps out of
+  saved answers and `/b:gaps`. A saved answer now records how many proposed gaps the
+  check found answered, as `false-gaps:` next to `gaps:`. An answer that is not saved
+  (`--no-save`, for example a question asked from another tool) gets no answer file and
+  no research offer: only the question log counts its gaps.
+- **`/b:ingest` takes inbox file paths.** `/b:ingest content/_raw/inbox/<file> …` ingests
+  only the named files and leaves the rest of the inbox where it is. Batch mode
+  (`--batch`) never ingests a research source: it stays in the inbox and the report
+  names it with the command that ingests it with the plan. The ingest that gap research
+  starts writes its usual row to the operation log.
+- **`gaps.py` reads `supersedes:` and the inbox.** It leaves out an answer that a newer
+  answer supersedes, and lists research sources waiting in the inbox under
+  `research_pending`.
+
+  Existing bases: nothing to do; `/b:upgrade` brings the skills and the script. Answers
+  without `supersedes:` are listed as before.
+
+## [0.5.1] - 2026-11-27
+
+A patch release. `/b:watch` and the `/b:export --public` sweep now find a private term
+in text that a Mac stores decomposed, in a name written with diacritics when the term is
+listed without them, and when the privacy file itself stores the term decomposed. In a
+shallow clone, such as a CI checkout, `/b:review` and the metrics no longer read the
+cut-off git history. `/b:ingest` rebuilds the indexes with the script and leaves notes
+the source only mentions unchanged, and the indexes record their time in UTC.
+
+### Fixed
+- **A short private term saved decomposed in a privacy file now matches.** A privacy file
+  edited on a Mac can store a term decomposed (NFD: `ę` as `e` plus a combining ogonek).
+  `/b:watch`, the `/b:export --public` sweep and the operation log used each term as
+  saved, while the text they check is usually NFC. A term that keeps fewer than four
+  letters without its diacritics (`Vęx`, a made-up name) has no form without them, so
+  it matched no NFC text. It could reach a status box, the watch report and the committed
+  snapshot, pass the export sweep, and be written unmasked into `content/_outputs/log.md`.
+  A longer term was still found through its form without diacritics. `watch.py` and
+  `privacy_sweep.py` now read every term of the "Always cut" lists in NFC, and
+  `privacy_sweep.py --terms` prints it that way.
+
+  Existing bases: `/b:upgrade` brings `brain-watch/scripts/watch.py` and
+  `brain-export/scripts/privacy_sweep.py`; the privacy files need no change. To see
+  whether yours hold decomposed text, run from the vault root:
+
+  ```bash
+  python -c "import pathlib, unicodedata as u; [print(p.name, 'ok' if u.is_normalized('NFC', p.read_text(encoding='utf-8')) else 'decomposed') for p in pathlib.Path('content').glob('_privacy*.md')]"
+  ```
+
+  If one says `decomposed`:
+  - Search for its short terms in the `/b:export --public` bundles you shared, in the
+    status boxes of your tool notes, in `content/_outputs/reports/*_watch.md`, in
+    `content/_outputs/watch/snapshot.json` and in `content/_outputs/log.md`. The log is
+    only ever appended to, so a row there stays until you edit it. Git history keeps the
+    old versions of these files.
+  - Expect one `/b:watch` run without a baseline for some entries. The snapshot stores a
+    repository or URL whose name holds a private term under a hash keyed with all your
+    terms, so once a term reads differently, every such hash changes. At the next run
+    those repositories and URLs are compared with nothing: an archived or stale
+    repository or a dead link can be flagged again, and a licence or release change since
+    the previous run is not seen. The run after compares as before. A repository or URL
+    with a short term in it was stored in plain; the next run reads that entry and stores
+    it hashed.
+- **`/b:review` in a shallow clone no longer reports the whole base as new.** In a clone
+  made with `--depth` (for example a CI checkout with `fetch-depth: 1`), history stops
+  at the graft. `review_data.py` read "what came in" from `git log`, and when the graft
+  fell inside the review period, every note looked created and changed by the graft's
+  commit, the old ones too. In a shallow clone the review now leaves git out, as in a
+  base without git: no commits, and no list of notes not committed yet. It works from
+  the operation log, `## Recent Changes` and the dates of saved answers and learning
+  sessions. The report says that git was not used, and why.
+
+  Existing bases: nothing to do. `/b:upgrade` brings
+  `brain-review/scripts/review_data.py` and the skill. To have the review read git
+  history in a CI checkout, clone the whole history (`fetch-depth: 0`) or run
+  `git fetch --unshallow` before `/b:review`.
+- **`/b:watch` finds private terms in decomposed text and file names.** `watch.py`
+  checked each line, link and note name only as written. Text and file names from a Mac
+  often come decomposed (NFD: `ą` stored as `a` plus a combining ogonek), and a term from
+  your privacy files did not match them. A name written with diacritics did not match a
+  term listed without them either. Such a name could reach a status box in a note, the
+  watch report, the outline the research agents get, and the committed snapshot. Every
+  check now looks at the text as written, in NFC and without diacritics, as the
+  `/b:export --public` sweep and the operation log already do. `[private]` replaces the
+  term in whichever form it was found.
+
+  Existing bases: `/b:upgrade` brings `brain-watch/scripts/watch.py`; the change in
+  `brain-export/scripts/privacy_sweep.py` is comments only. If your notes come from a Mac
+  or your privacy files list a term without its diacritics, search for those terms in the
+  status boxes of your tool notes, in `content/_outputs/reports/*_watch.md` and in
+  `content/_outputs/watch/snapshot.json`. The next `/b:watch` run stores a repository or
+  URL that now matches under a hash and drops the entry written in plain, but git history
+  keeps the old version of the snapshot.
+- **What `sources:` holds on a book note is now written down.** Nothing said whether a
+  book note's `source:` or `sources:` names the book or what the notes were taken from.
+  When ingest wrote a new book note from an article that discussed the book, the
+  article was its only source, and a reader could take the article for what the note
+  describes. Ingest step 3, a comment in `schema.yml` and a commented line in
+  `content/templates/book.md` now say the same thing. On every note, these fields hold
+  where the content came from: a `_raw/` path, a URL or a description. The book itself
+  is the title and the `Author:` line. A new note about a work (a book, a film, a talk)
+  written from a text about it, not from the work, says so in the first line under its
+  title. No field becomes required.
+
+  Existing bases: `/b:upgrade` brings the skill and `schema.yml`; if you edited
+  `schema.yml`, the upgrade asks first. `content/templates/book.md` belongs to your base,
+  so no upgrade changes it. To get the hint there, add this line before the closing
+  `---` of its frontmatter:
+  `# sources: ["_raw/processed/YYYY-MM-DD_file.md"]  # where these notes came from, not the book`.
+  Book notes that an earlier ingest wrote from a text about the book don't get the first
+  line automatically. Add it by hand if you want it.
+- **Metrics in a shallow clone use the `frontmatter` basis.** In a clone made with
+  `--depth` (for example a CI checkout with `fetch-depth: 1`), history stops at the
+  graft. `metrics.py` then dated every older file from the graft's commit, and
+  `Untouched 90d` came out too low. A shallow clone now gets the `frontmatter` basis, as
+  a vault without git does, and `/b:review` does not compare its `Untouched 90d` with
+  rows on the `git` basis.
+
+  Existing bases: nothing to do. `/b:upgrade` brings `brain-lint/scripts/metrics.py`.
+  To use the `git` basis in a shallow clone, run `git fetch --unshallow` first. Rows that
+  an earlier run recorded there on the `git` basis stay in
+  `content/_outputs/metrics.md`; delete them by hand if you want.
+- **The `/b:export --public` sweep finds private terms in decomposed text.**
+  `privacy_sweep.py` checked each line and file path only as written. Text and file
+  names from a Mac often come decomposed (NFD: `ą` stored as `a` plus a combining
+  ogonek), and a term from your privacy files did not match them. A name written with
+  diacritics did not match a term listed without them either. The sweep now checks each
+  line and path as written, in NFC and without diacritics, as the operation log
+  (`oplog.py`) already did. The hit's context masks the term in whichever form it was
+  found.
+
+  Existing bases: `/b:upgrade` brings `brain-export/scripts/privacy_sweep.py`. If you
+  published a `--public` bundle before, and your notes come from a Mac or your privacy
+  files list a term without its diacritics, search that bundle for those terms.
+- **The indexes record `updated:` in UTC.** `build_indexes.py` wrote local time followed
+  by `Z`, and `Z` means UTC. East of UTC every index claimed to be newer than it was;
+  west of UTC, older. `/b:reindex` reads that time to decide whether an index is stale.
+  The script now writes UTC. Apart from the `updated:` lines its output is byte for byte
+  what it was, so the `kb-maintain` workflow sees no other change.
+
+  Existing bases: nothing to do. `/b:upgrade` brings the script, and the next
+  `/b:reindex` writes the correct time.
+- **`/b:ingest` no longer writes a backlink into a note the source only mentions.**
+  Phase 2 gave two rules: step 6 left such a note alone, and step 8 had every linked note
+  link back. Now there is one rule, in step 8. The main note links to every note in the
+  plan, and each of those links back to it. A note the source only mentions gets a link
+  from the main note and is not changed: it is not in the plan you confirmed, and the
+  report lists only the notes the run changed. `graph.md` still lists that link as
+  incoming.
+
+  Existing bases: nothing to do. `/b:upgrade` brings the skill. Backlinks that earlier
+  runs wrote into mentioned notes stay; remove them by hand if you don't want them.
+- **`/b:ingest` rebuilds the indexes with the script.** Step 11 told the agent to edit
+  `catalog.md`, `vault-map.md` and `graph.md` by hand, while `AGENTS.md` names
+  `build_indexes.py`. A hand edit after a run that touched many notes can miss an entry
+  or an incoming link. Now the skill runs
+  `python .claude/skills/brain-reindex/scripts/build_indexes.py` once, after the last
+  note. The script keeps `## Recent Changes` in `vault-map.md` as it is, so the skill
+  then adds one line per created or changed note at the top of that section. If the
+  script fails, the report lists it under Failures and the indexes wait for
+  `/b:reindex`.
+
+  Existing bases: `/b:upgrade` brings the skill. If you think an earlier ingest left an
+  index incomplete, run `/b:reindex` once. It keeps your Recent Changes.
+- **The `/b:ingest` report has no emoji.** The `Indexes:` line said
+  `✅ vault-map / catalog / graph`. It now says `rebuilt (vault-map, catalog, graph)`,
+  plain text like the reports of the other skills.
+
+  Existing bases: nothing to do. `/b:upgrade` brings the skill.
+
+## [0.5.0] - 2026-11-27
+
+The base reports back. `/b:review` reads the period since the last review and ends with
+three moves you can run as written, `/b:learn` checks what you know against your notes,
+and `/b:ingest --backlog` takes a large inbox in batches; an operation log and dated link
+metrics feed the review. `/b:qa` reads less to answer, and `/b:upgrade` cleans up its
+temporary folders and, in a base without git, can undo an update.
+
+### Added
+- **`/b:review`: a periodic review.** Once a week (or whenever you like) `/b:review`
+  writes a short report to `content/_outputs/reports/YYYY-MM-DD_review.md`: what came
+  in since the last review, where your attention went, open contradictions, thin places,
+  questions your base could not answer, the link metrics against earlier snapshots, and
+  three moves for the next period, each one a command you can run as it stands
+  (`/b:enhance [[Note]]`, `/b:ingest --backlog`, "decide which claim holds in
+  [[Note]]"). It changes no note and asks nothing, so it can run from a schedule. The
+  period starts at the last review (`--since YYYY-MM-DD` or `--days N` to choose
+  another). Below 10 notes it says the base is too young and writes nothing, as
+  `/b:lint` does. The review, the operation log, the metrics over time, `/b:learn` and
+  the backlog batches were inspired by `undefined-ui/second-brain-os` (MIT); no code was
+  taken from it.
+
+  Existing bases: `/b:upgrade` brings the `brain-review` skill and the `/b:review`
+  command. Your first review covers the last 7 days and records the first metrics, so it
+  has no trend yet; the operation log starts empty after the upgrade, so the first
+  review also reads `## Recent Changes` and your git history. `AGENTS.md` lists REVIEW
+  and LEARN and the new folders: an `AGENTS.md` you never edited is re-rendered by the
+  upgrade, an edited one gets the change as a proposal. `README.md` belongs to your base
+  and is not changed.
+- **`/b:learn`: learn from your own notes.** `/b:learn <topic or [[Note]]>` explains the
+  topic from your notes in a few plain sentences and asks you to explain it back in your
+  own words. Then it names what is missing, in three kinds: the base lacks it (no note
+  covers it), its sources lack it (a note claims it, but the source it cites does not
+  say so), you missed it (the notes have it, you did not say it). `/b:learn --quiz
+  <topic> [N]` asks N questions (5 by default) one at a time and grades each answer
+  against the note it came from. Every session is saved to
+  `content/_outputs/learning/YYYY-MM-DD_<topic>.md` with the notes used, your answers,
+  the gaps and the score; no note changes. A gap comes with the command that would close
+  it (`/b:compile`, an ingest, `/b:enhance`). The skill needs a person to answer, so a
+  scheduled run stops before the first question. A topic that holds a term from the
+  "Always cut" lists of your privacy files gets the file name `private`.
+
+  Existing bases: `/b:upgrade` brings the `brain-learn` skill and the `/b:learn` command.
+  Learning sessions are tracked by git like saved answers, so they reach every clone of
+  your base (`/b:export --public` leaves them out); the skill tells you so on its first
+  run. To keep them local, add `content/_outputs/learning/` to `.gitignore`.
+- **`/b:ingest --backlog [N]`: a large inbox in batches.** A backlog of dozens of old
+  notes and recordings no longer has to go through one plan. `--backlog` takes N
+  sources per run (10 when you give no number): every YouTube URL you pass, then the
+  oldest files in `content/_raw/inbox/` (by a `YYYY-MM-DD` date in the file name, else
+  the frontmatter `date:`, else the file's modification time). It shows the usual plan
+  for those, writes them, and stops with "N ingested, M still in the inbox". Run it again
+  for the next batch. The inbox is the checkpoint: a run you stop loses nothing, with or
+  without git. Images and media next to a source are attachments: they do not count and
+  move with the source that uses them. An empty or unreadable file never counts, stays
+  in the inbox and is named in every report, so it cannot stall the queue. A file whose
+  content equals a source already in `_raw/processed/` does not count either and is
+  proposed as a skip; on your OK it moves to `content/_raw/skipped/`, and you can move it
+  back. `--backlog --batch` runs the same batches without the plan question and moves
+  nothing; `--batch` alone still takes the whole inbox. Related sources that fall into
+  two batches become two linked notes; merge them with `/b:refactor` if you want one.
+  The order comes from a new script, `brain-ingest/scripts/inbox_order.py`.
+
+  Existing bases: `/b:upgrade` brings the skill and the script. If you edited
+  `brain-ingest` and keep your version, it does not know `--backlog` and stops on it, as
+  on any unknown argument.
+- **Link metrics over time.** A new script, `brain-lint/scripts/metrics.py`, counts
+  notes, orphans, isolated notes (no link to or from another note), weak notes (at most
+  one), links per note, islands (groups of linked notes cut off from the largest one)
+  and notes untouched for 90 days (by `date`, `agent-reviewed` and, in a git base, the
+  last commit). `/b:review` runs it and keeps one row per day in
+  `content/_outputs/metrics.md`. Orphans are counted by the same code as `/b:lint`
+  (`lint_links.py` can now be imported; what it prints is unchanged), so the two
+  commands never give two numbers. There is no healthy or unhealthy line: a base of
+  recipes links less than a research base. The review shows each value against the
+  previous snapshot and the newest one at least four weeks old, and calls a metric out
+  only when it clearly got worse (orphans or isolated notes up 2 percentage points and
+  at least 2 notes, an island more, half a link per note less, untouched notes up 5
+  points and at least 2 notes), never in a base below 30 notes.
+
+  Existing bases: nothing to do. The first `/b:review` records the first row.
+- **An operation log, `content/_outputs/log.md`.** Every run of `/b:ingest`,
+  `/b:compile`, `/b:enhance`, `/b:curate`, `/b:refactor`, `/b:import` and `/b:watch`
+  that wrote, moved or retired a note adds one row: when (UTC), the operation, counts
+  (`sources=3 created=2 updated=5`) and up to ten note paths. `/b:review` and `/b:learn`
+  add one row each. Rows are only ever added, never rewritten, and the file is created by
+  the first run, so it works without git. A folder or file name that holds a term from
+  the "Always cut" sections of `content/_privacy.md` or `content/_privacy.local.md` is
+  written as `[private]`. The log is committed like your notes; the indexes, `/b:lint`
+  and `/b:export --public` leave it out. `.gitattributes` now merges the log and the
+  metrics file with git's union driver, so two clones that both added rows merge without
+  a conflict.
+
+  Existing bases: `/b:upgrade` brings `brain-reindex/scripts/oplog.py`, the log step in
+  each skill and the `.gitattributes` lines. A skill you edited and keep at your version
+  writes no rows until you take the template's version. If you keep an edited
+  `.gitattributes`, add the two lines yourself:
+  `content/_outputs/log.md merge=union` and `content/_outputs/metrics.md merge=union`.
+  Rows keep the paths of their day: after `/b:refactor` renames a note, earlier rows
+  still name the old path.
+
+### Changed
+- **Three skills describe themselves in one pattern.** `brain-ingest`, `brain-review` and
+  `brain-learn` now say when to use them, what they write and, where a neighbouring
+  skill overlaps, which one to use instead ("Do NOT use for a health audit (use
+  `/b:lint`)"), and each ends with a fixed shape of its report. This helps the agent pick
+  the right skill. The other skills follow when they next change for a reason of their
+  own. For contributors to the template, `CONTRIBUTING.md` describes the pattern and
+  `python dev/build_codex_files.py --check` now fails on a description over 500
+  characters.
+
+  Existing bases: nothing to do.
+- **`/b:ingest` takes an inbox of more than 10 sources in batches.** Without `--backlog`
+  and `--batch`, an inbox of more than 10 sources is now taken as `--backlog 10`: the
+  plan covers the 10 oldest, says so in its first line, and the report says how many
+  wait. A plan over dozens of sources was too long to correct, and reading them all in
+  one go is where the reading got shallow. `--batch` keeps its meaning and takes the
+  whole inbox without the plan, so scripts that call it are unchanged.
+
+  Existing bases: nothing to do. `/b:upgrade` brings the skill.
+- **`/b:qa` reads less on every question.** Until now every question read
+  `vault-map.md` and `LIMITS.md` whole, the skill said to read catalog sections and the
+  link graph, and `/b:qa` spent a separate model call only on loading the skill. Now
+  brain-qa searches `content/_indexes/catalog.md` with a pattern built from the
+  question's key terms, in your vault's language and the question's, with synonyms, and
+  reads only the matching lines. The map, the catalog's folder sections and a direct
+  search of the notes run only when the patterns find nothing, and only after all three
+  does the answer say that your vault does not cover the question. `graph.md` is searched
+  for a note's title when the question needs links, never read whole. `LIMITS.md` is read
+  only before an answer says the vault is sure, complete or consistent, or when you ask
+  how far to trust it; three of its rules (one note citing one source is that source's
+  view, two notes that agree may rest on the same source, a note not read is a gap) now
+  apply to every answer from the skill itself. `/b:qa` includes the skill text, so the
+  agent no longer loads the skill in a call of its own; a question asked without the
+  command, Codex, and `/b:qa` in a session started in a subfolder of the base (where the
+  text is not included) use the skill as before. The Navigation Protocol in `AGENTS.md`
+  says the same: the map comes first only for work that writes or reorganizes notes, and
+  a question starts from the catalog.
+
+  Measured on 40 questions against a real base: accuracy unchanged (34 of 34 questions
+  the base covers answered with the right notes and facts, 6 of 6 correct "the vault
+  does not cover this"), text read from the vault −63 %, input the model processed −18 to
+  −23 % from the new protocol and a further −8 to −14 % from the command, and the 40
+  questions cost 6.75 instead of 8.91 USD. That base had no session-start hook. In a base
+  made from this template the session-start hook already puts the map in context, so
+  there the change removes the skill's second read of the map; that case was not
+  measured.
+
+  Existing bases: nothing to do. `/b:upgrade` brings the skill and the command; if you
+  edited either, it asks what to keep. An `AGENTS.md` you never edited is re-rendered by
+  the upgrade, and an edited one gets the change as a proposal.
+
+### Fixed
+- **`/b:upgrade` warns when your base still ignores `.kb-onboard.json`.** The upgrade
+  commit tracks the file even when a `.gitignore` rule ignores it, but while the rule
+  stays, git hides the file again whenever it becomes untracked, and the values
+  `/b:onboard` recorded stop travelling with the base. The plan now names the rule
+  (file, line, pattern). After the commit, the skill offers to remove that line in a
+  commit of its own, or, when the pattern also covers other files (`*.json`), to add
+  `!.kb-onboard.json` after it. It changes nothing without your yes.
+
+  Existing bases: the upgrade to 0.5.0 shows the warning; the offer comes from the next
+  upgrade on. If you see the warning, run `git check-ignore -v --no-index --
+  .kb-onboard.json` and remove or negate the line it names, in a commit of its own.
+- **An upgrade no longer leaves folders in your temp directory.** Each run left
+  `kb-upgrade-…` folders behind (the download, the unpacked release, the plan and its
+  payload). Now the plan and its payload share one folder, and `commit` deletes it as
+  its last step. `plan` and `fetch` print every folder they create, and the skill ends
+  by passing them to the new `upgrade.py cleanup --path <folder>...`, which deletes only
+  `kb-upgrade-…` folders directly in the temp directory and refuses anything else. The
+  download is offered for deletion too; keep it if you want to plan again offline.
+
+  Existing bases: the upgrade to 0.5.0 runs your old skill, so only the plan folder is
+  deleted. After it, ask the agent to list the `kb-upgrade-…` folders in your temp
+  directory and pass the ones you no longer need to `upgrade.py cleanup --path`. From
+  the next upgrade on, the skill does this itself.
+- **Without git, an update can be undone.** In a base that is not a git repository,
+  `apply` now always creates `.kb-upgrade-backup/<version>-<time>/`, also for an adoption
+  that only adds files (its report used to name a folder that did not exist). The folder
+  holds a copy of every file the update replaced or deleted and `backup.json`, which
+  records each path's state before and after. `upgrade.py undo --backup <folder>` puts
+  that update back: newest update first, only files that still hold what the update
+  wrote, never a note (nothing under `content/` except `WRITING_STYLE.md`). A file you
+  changed since the update is kept and named. The apply report prints the undo command.
+
+  Existing bases: nothing to do. The upgrade to 0.5.0 already writes `backup.json`, so
+  `undo` works for it; the skill describes `undo` from the next upgrade on. A backup
+  from an older upgrade has no `backup.json`: put its copies back by hand.
+- **The upgrade commit no longer records the path of a local source.** When you
+  upgraded from a zip, a folder or a clone, the commit body named its full path (your
+  user name, your Downloads folder) in the base's history. It now names the file or
+  folder only: `Source: zip second-brain-template-v0.5.0.zip (<commit>)`. A download
+  keeps its URL.
+
+  Existing bases: nothing to do. The upgrade to 0.5.0 already writes the short form.
+  Older upgrade commits keep what they say.
+- **`/b:lint` accepts the note types you named in `/b:onboard`.** A type of your own
+  from the onboarding interview (`recipe-note`, say) was reported as an unknown type in
+  every lint, because lint knew only the types in `schema.yml`. Now `lint_scan.py` also
+  accepts every type listed in `NOTE_TYPES` of `.kb-onboard.json`. Such a type has no
+  required fields; to have lint check fields for it, add it to `schema.yml` with its
+  fields. The lint report says so next to an unknown type. A missing or unreadable
+  `.kb-onboard.json` changes nothing.
+
+  Existing bases: nothing to do. `/b:upgrade` brings the fix (`brain-lint`:
+  `scripts/lint_scan.py` and the skill).
+
 ## [0.4.1] - 2026-11-22
 
 A patch release. An untouched `AGENTS.md` now follows every change to its template, and
