@@ -1,7 +1,0 @@
-node_modules/
-.DS_Store
-*.log
-__pycache__/
-*.pyc
-.kb-onboard.json
-content/.obsidian/workspace*.json
