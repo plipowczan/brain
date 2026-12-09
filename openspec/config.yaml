@@ -12,8 +12,9 @@ context: |
     never grep all of content/. Every note needs frontmatter; new notes get agent-created: true.
     The 3 indexes (_indexes/vault-map.md, catalog.md, graph.md) MUST be updated after every
     note create/edit/delete.
-  - code/harness — quartz/ (SSG, treat as vendored/off-limits), scripts/ (kb-template sync),
-    brain-mcp/ (TS MCP server exposing vault search), .claude/skills/ (the workflow skills).
+  - code/harness — quartz/ (SSG, treat as vendored/off-limits), brain-mcp/ (TS MCP server
+    exposing vault search), .claude/skills/ (the workflow skills, most of them the second
+    brain template's, updated by /b:upgrade; see AGENTS.md "Template updates").
     This layer is documented by a scoped DOX AGENTS.md tree (root AGENTS.md + per-code-folder).
 
   Build: `npx quartz build` (prod), `npx quartz build --serve` (dev), `npm install` (deps).

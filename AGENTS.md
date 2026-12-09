@@ -22,13 +22,24 @@ directly — that is your domain. You have full autonomy to create and edit note
 | `/content/<TOPIC>/` | Wiki articles (ABOUT, AI, BUSINESS, CODE, GENERAL, HARDWARE, INVESTMENTS, KNOWLEDGES, LIFE, NOCODE, PROJECTS, TRAVELS, WEB3) | Yes |
 | `/content/_raw/inbox/` | Drop zone for source documents | No |
 | `/content/_raw/processed/` | Archive of ingested sources | No |
+| `/content/_raw/skipped/` | Inbox files a backlog ingest set aside (duplicates, or marked by the owner); move one back to the inbox to ingest it | No |
 | `/content/_indexes/` | Auto-maintained navigation indexes | No |
 | `/content/_outputs/answers/` | Saved Q&A results | No |
-| `/content/_outputs/reports/` | Lint/health reports | No |
+| `/content/_outputs/reports/` | Lint, health, watch and review reports | No |
+| `/content/_outputs/learning/` | `/b:learn` sessions: explanations, quiz answers, gaps | No |
+| `/content/_outputs/log.md` | Operation log: one row per run that wrote notes (append-only) | No |
+| `/content/_outputs/questions.md` | Question log: one row of counts per `/b:qa` question, no text (append-only) | No |
+| `/content/_outputs/metrics.md` | Link metrics over time, one row per day `/b:review` ran | No |
 | `/content/_outputs/watch/` | `/b:watch` snapshot (`snapshot.json`): the baseline the next run compares with | No |
+| `/content/_graveyard/` | Notes `/b:curate` retired (reversible; excluded from indexes) | No |
 | `/content/templates/` | Obsidian note templates | No |
 
 Sub-patterns within topics: `BOOKS/`, `TOOLS/`, `KNOWLEDGE/INFO/`, `KNOWLEDGE/HOWTO/`, `NOTES/`, `HABITS/`
+
+Note types are not declared in `/schema.yml` yet, so `/b:lint` checks types and required
+fields only, not where a type's notes live. `python .claude/skills/brain-lint/scripts/note_types.py show`
+prints what lint accepts today; `note_types.py init` previews a declaration built from the
+vault and writes `schema.yml` only with `--write`, on the owner's yes.
 
 GitHub/open-source repositories → individual `tool` notes in the topic folder matching their domain (e.g., `AI/TOOLS/`, `CODE/TOOLS/`). Each repo gets its own note, not merged into a parent tool note.
 
@@ -37,16 +48,17 @@ GitHub/open-source repositories → individual `tool` notes in the topic folder 
 | Layer | Governed by | Rule |
 |-------|-------------|------|
 | `content/` | **Index protocol** (`_indexes/vault-map.md` → `catalog.md` → `graph.md`) + this file | **Do NOT create per-folder `AGENTS.md` under `content/`.** Progressive disclosure is already provided by the 3 indexes; update them after every note create/edit/delete. |
-| code / harness (`scripts/`, `brain-mcp/`, `.claude/skills/`) | **DOX tree** (this file + per-code-folder `AGENTS.md`) | Read the folder's `AGENTS.md` before editing its code; update it after. See "DOX doc tree" below. |
+| code / harness (`brain-mcp/`, `.claude/skills/`, `.claude/agents/`) | **DOX tree** (this file + per-code-folder `AGENTS.md`) | Read the folder's `AGENTS.md` before editing its code; update it after. See "DOX doc tree" below. |
 
 ## Navigation Protocol (Progressive Disclosure)
 
 You maintain three index files. Read them in order, stopping when you have enough info.
 
-### Level 0: `_indexes/vault-map.md` — read first
+### Level 0: `_indexes/vault-map.md` — the map
 
 Bird's-eye view: folder table (note counts, types, top tags), tag cloud, last 10 changes.
-~50-80 lines at current scale, ~150 lines at 500 notes. Always fits in context.
+~50-80 lines at current scale, ~150 lines at 500 notes. Always fits in context; the
+SessionStart hook (`.claude/hooks/load_vault_map.py`) loads it into every session.
 
 Format:
 ```
@@ -73,10 +85,11 @@ about:3 book:9 business:4 crypto:5 habits:2 howto:15 knowledge:41 tool:26 ...
 ...last 10...
 ```
 
-### Level 1: `_indexes/catalog.md` — read for search/navigation
+### Level 1: `_indexes/catalog.md` — search it with a pattern
 
 One line per note: title, type, date, tags, summary, outgoing links.
-~400-650 lines at current scale. Read only the folder sections you need.
+~400-650 lines at current scale. Search it with a pattern and read the matching lines;
+read a folder section only when a pattern finds nothing.
 
 Format:
 ```
@@ -99,7 +112,8 @@ Entry format: `- **Title** | type | date | [tags] | summary (~15 words) | → li
 
 ### Level 2: `_indexes/graph.md` — read for link traversal
 
-Wikilink graph: outgoing and incoming links per note. Read only when following link chains.
+Wikilink graph: outgoing and incoming links per note. Search it for a note's title when
+following link chains; do not read it whole.
 
 Format:
 ```
@@ -123,17 +137,21 @@ PROJECTS/SHAREFUND/ShareFund <- ABOUT/About
 
 ### Navigation Rules
 
-1. Start a KB operation by reading `vault-map.md`: its folder table and tag cloud tell you
-   which `catalog.md` sections to open. A workflow that already names its note
+1. Read `vault-map.md` first for an operation that writes or reorganizes notes, unless it
+   is already in your context. A workflow that already names its note
    (`/b:enhance [[Note]]`) or runs only a script (`/b:reindex`, `/b:refactor`) can skip it.
-2. For search: scan vault-map tags/folders → read matching sections of `catalog.md`
+   A question starts from the catalog (rule 2).
+2. For search: search `catalog.md` with a pattern built from the question's key terms, in
+   the vault's language and the question's, with synonyms. Read a folder section only when
+   the patterns find nothing.
 3. For specific note: find entry in `catalog.md` → read the note
-4. For related notes: read `graph.md` → follow link chains
+4. For related notes: search `graph.md` for the note → follow link chains
 5. Find notes through the indexes, not by searching all of `content/`: the indexes exist so
-   you open only the notes you need. Search `content/` directly only for a value the
-   indexes don't carry, such as the `video_id` that brain-ingest's idempotency check looks
-   for. The skills' own scanners (`lint_scan.py`, `lint_links.py`, `build_indexes.py`,
-   `refactor.py`) read `content/` by design.
+   you open only the notes you need. Search the notes under `content/` directly only after
+   the catalog found nothing, or for a value the indexes don't carry, such as the
+   `video_id` that brain-ingest's idempotency check looks for. The skills' own scanners
+   (`lint_scan.py`, `lint_links.py`, `build_indexes.py`, `refactor.py`) read `content/` by
+   design.
 6. If any index is missing or `updated` is stale: run full REINDEX before proceeding
 
 ### Auto-Update Rules
@@ -155,7 +173,8 @@ counts and top tags in `vault-map.md`, outgoing and incoming links in `graph.md`
 ### Index size
 
 `build_indexes.py` writes one `catalog.md` and one `graph.md`, whatever the size of the
-vault. Read only the folder sections you need. Splitting an index into per-folder files
+vault. Search them with a pattern; read a folder section only when a pattern finds
+nothing. Splitting an index into per-folder files
 is a change to the script, not a hand edit: the next rebuild would overwrite it.
 
 ## Writing Style
@@ -215,7 +234,7 @@ Each workflow is a skill with a matching slash command:
 - **INGEST** (`ingest`, `process inbox`) — `.claude/skills/brain-ingest/`, command `/b:ingest` — reads every source, maps it against the vault and shows one plan (notes to create, notes to add to, contradictions) before writing; updates every note a source touches and marks conflicts with `> [!contradiction]` callouts instead of overwriting. `--batch` skips the plan; a run with no person present and no `--batch` stops at the plan and writes nothing
 - **COMPILE** (`compile X`, `write article about X`) — `.claude/skills/brain-compile/`, command `/b:compile`
 - **INDEX** (`reindex`, `update indexes`) — `.claude/skills/brain-reindex/`, command `/b:reindex`
-- **Q&A** (`research X`, `what do my notes say about X`) — `.claude/skills/brain-qa/`, command `/b:qa` — saves every substantive answer to `content/_outputs/answers/` with what it rests on and its gaps (`gaps:` count); `--no-save` answers without writing, and every headless caller (e.g. the user-level `/brain` query) must pass it
+- **Q&A** (`research X`, `what do my notes say about X`) — `.claude/skills/brain-qa/`, command `/b:qa` — saves every substantive answer to `content/_outputs/answers/` with what it rests on and its gaps (`gaps:` count); `--no-save` answers without saving the answer, and every headless caller (e.g. the `/brain` query in `agentic-ai-private`) must pass it. Every question, saved or not, adds one row of counts to `content/_outputs/questions.md` (no question text); a caller that cannot run Python gets a closing `question-log: …` line and appends the row itself (`ENVIRONMENTS.md` → "Questions asked from another tool")
 - **LINT** (`lint`, `health check`, `audit`) — `.claude/skills/brain-lint/`, command `/b:lint` — every finding names its next step and the report ends with "Fix first"; source paths that lead nowhere (`missing_source_file`, often with a ready `fix=`) and open contradictions are warnings, listed apart from issues
 - **OUTPUT** (`generate report about X`) — `.claude/skills/brain-output/`, command `/b:output`
 - **ENHANCE** (`enhance [[Note]]`, `improve X`) — `.claude/skills/brain-enhance/`, command `/b:enhance`
@@ -225,6 +244,13 @@ Each workflow is a skill with a matching slash command:
 - **WATCH** (`watch`, `check my tools`, `re-check tool status`, `is X still maintained`) — `.claude/skills/brain-watch/`, command `/b:watch` — recurring status check of `type: tool` notes: a cheap GitHub/URL pass flags archives, renames, licence changes, new releases and stale repos against `content/_outputs/watch/snapshot.json`; web-search agents research flagged + due notes (`--deep-budget`, default 40); writes only each note's `Status check YYYY-MM-DD` box + `status-checked` / `project-status` (and `repo:` / `homepage:` once), plus `content/_outputs/reports/YYYY-MM-DD_watch.md` with `/b:enhance` and `/b:curate` candidates; never moves a note. Private terms: the git-ignored `content/_privacy.local.md`. Runs monthly as the desktop scheduled task `brain-watch-monthly` (1st of the month, 09:00; own worktree, branch `kb-watch/YYYY-MM-DD`, never pushes)
 - **EXPORT** (`export [[A]] [[B]]`, `export #tag`, `export FOLDER`, `export --public …`) — `.claude/skills/brain-export/`, command `/b:export` — packs selected notes into a portable `brain-pack-*.zip`; two privacy levels: `me` (default, verbatim, read-only) and `--public` (redaction pipeline: policy + `content/_privacy.md` overrides + the always-cut terms of the git-ignored `content/_privacy.local.md`, verdict table, sweep + audit nets, local report that never quotes a private term)
 - **IMPORT** (`import <pack.zip>`) — `.claude/skills/brain-import/`, command `/b:import` — imports a brain-pack bundle from another brain: validates, triages collisions, adapts placement to this vault's taxonomy, stamps provenance, updates indexes, writes report; ≤2 prompts per run
+- **REVIEW** (`review`, `weekly review`, `what changed in my vault`, `przegląd`) — `.claude/skills/brain-review/`, command `/b:review` — periodic review since the last one: what came in, open contradictions, thin places, unanswered questions (from the question log), link metrics against earlier snapshots, use and cost from the Claude Code session traces on this computer, and three moves; writes a report to `_outputs/reports/` and one log row, never a note, asks nothing
+- **LEARN** (`learn`, `quiz me`, `test me on X`, `przepytaj mnie`) — `.claude/skills/brain-learn/`, command `/b:learn` — learn a topic from the vault: the agent explains, the owner explains back, it names the gaps; `--quiz` asks graded questions. Saves the session to `_outputs/learning/` and one log row; changes no note
+- **UPGRADE** (`upgrade`, `update the template`, `zaktualizuj szablon`) — `.claude/skills/brain-upgrade/`, command `/b:upgrade` — pulls a newer template release into this vault: dry run with the changelog, one review table, apply, one commit; never touches notes in `content/`. See "Template updates" below
+
+`.claude/skills/brain-onboard/` (`/b:onboard`) ships with the template; it scaffolds a new
+base and is not for this vault. An agent without slash commands, such as Codex, treats
+`/b:<name>` as the `brain-<name>` skill (the stubs in `.agents/skills/` point it there).
 
 ## Build & Deploy
 
@@ -240,7 +266,8 @@ Run `npx quartz build` after bulk operations to verify. Deploy triggers on push 
 
 - Leave `.obsidian/` (the owner's Obsidian settings), `quartz/` (the vendored Quartz 4
   engine) and `.github/` (the deploy workflow) alone unless the task is about them, that
-  is, the owner asked in this session for a change there.
+  is, the owner asked in this session for a change there. A `/b:upgrade` the owner
+  approved may write the template's own files there (see "Template updates").
 - Never delete user-authored content without confirmation
 - Always preserve existing frontmatter when editing
 - Always add `agent-created: true` to new notes
@@ -249,27 +276,45 @@ Run `npx quartz build` after bulk operations to verify. Deploy triggers on push 
   branch (its own worktree, or the `brain-watch-monthly` task's `kb-watch/YYYY-MM-DD`
   branch) keeps working there; don't switch branches to reach `v4`.
 
-## kb-template maintenance
+## Template updates
 
-**Since 2026-10-13 the template's source of truth is `../second-brain-template`**
-(github.com/plipowczan/second-brain-template); brain is one of its instances. The rules for
-developing the template — its CHANGELOG discipline included — live in that repo's
-`CONTRIBUTING.md`. Template work happens in a session whose working directory is that repo,
-not from here.
+Brain is an instance of the second brain template, `plipowczan/second-brain-template`
+(local clone `../second-brain-template`). `.kb-template.json` records the release it runs
+(adopted 2026-12-09 at `0.4.1`, upgraded the same day to `0.6.1`) and a hash of every
+template file as installed. `.kb-manifest.json` says which files are the template's.
+Template work — its `CHANGELOG.md` discipline and releases included — happens in a session
+whose working directory is that repo (rules: its `CONTRIBUTING.md`), never from here.
 
-- **`kb-template/` is frozen** (see `kb-template/FROZEN.md`). Do not edit it. It is no longer
-  published, so it takes no `CHANGELOG.md` entries. It stays only until brain adopts the
-  template (`brain-upgrade --adopt`, phase 5), which removes it.
-- **`scripts/sync-kb-template.sh` and `scripts/extract-kb-template.sh` refuse to run** — they
-  would overwrite the template from the stale copy. No override; they are history until phase 5.
-- **Changing a shared skill:** make the change in the template first, then port it by hand
-  into brain's `.claude/skills/` (template → brain). `scripts/check-kb-template-drift.sh`
-  compares the live `.claude/skills/` with `../second-brain-template/.claude/skills/` and must
-  print `no drift in shared skills`. Workflow: `docs/kb-template-maintenance.md`.
-- **Template-owned files outside `.claude/skills/`:** `LIMITS.md` (since template 0.3.0) is
-  copied verbatim from the template; port it with every release that changes it. The drift
-  check does not compare it. The "Limits" section and the `sources:` frontmatter example above
-  come from the template's `AGENTS.template.md` and are ported by hand.
+- **Updates arrive through `/b:upgrade`** (`.claude/skills/brain-upgrade/`): a dry run with
+  the changelog, one review table, apply, one commit per cycle, never a note in `content/`.
+  Read `CHANGELOG.md` → "Existing bases" for the steps a release asks for afterwards.
+- **Changing a shared skill, agent, hook or test:** change it in the template, release it,
+  then run `/b:upgrade` here. Do not edit a template file in brain: the edit makes it
+  brain's own, and every later upgrade can only ask about it (`keep (yours)`, CONFLICT).
+- **Template files brain keeps as its own.** `package.json`, `.npmrc` and `.prettierrc`
+  (Quartz's), `.gitignore` and `.github/workflows/kb-maintain.yml` differ from the
+  template's on purpose: answer `keep` when an upgrade asks about them.
+- **Brain's own files in the template's folders stay untouched**: an upgrade plans only
+  files the template ships or once shipped. Among them: `.claude/skills/AGENTS.md`, the
+  `openspec-*` skills and `/opsx:*` commands (in `.claude/`, `.agents/skills/` and
+  `.github/`), `sop-creator`, the caveman skills in `.agents/skills/`, and
+  `.github/workflows/deploy.yaml`.
+- **`AGENTS.md` and `CLAUDE.md` are brain's own.** Brain has no `.kb-onboard.json`, so an
+  upgrade cannot re-render them from `AGENTS.template.md`; it warns, and names old commands
+  or paths they still mention. When a release changes `AGENTS.template.md`, port what
+  applies here by hand (`git -C ../second-brain-template diff vOLD vNEW -- AGENTS.template.md`).
+  The "Limits" section and the `sources:` frontmatter example above came that way.
+- **Seeded files are never written by an upgrade:** `content/**`, `README.md` and
+  `schema.yml`.
+- **What the template added to every session:** the SessionStart hook in
+  `.claude/settings.json` (and `.codex/hooks.json` for Codex) runs
+  `.claude/hooks/load_vault_map.py`, which puts `vault-map.md` in context. The template's
+  `.githooks/pre-commit` (blocks a commit when lint finds missing frontmatter or schema
+  violations) runs only after
+  `git config core.hooksPath .githooks`, which brain has not set.
+- **Tests of the template's skills:** `python tests/run_tests.py` and
+  `python tests/run_skill_tests.py`. `.github/workflows/tests.yml` runs them only for
+  `main`, so in brain (branch `v4`) only by hand from the Actions tab.
 
 ## DOX doc tree (code / harness layer)
 
@@ -283,7 +328,6 @@ two-regime table above).
 
 ### Child docs index
 
-- [`scripts/AGENTS.md`](scripts/AGENTS.md) — drift check of live shared skills against `../second-brain-template`; the disabled kb-template sync/extract scripts (history until phase 5)
 - [`brain-mcp/AGENTS.md`](brain-mcp/AGENTS.md) — TypeScript MCP server exposing vault search
 - [`.claude/skills/AGENTS.md`](.claude/skills/AGENTS.md) — the workflow skills (ingest, compile, qa, lint, …)
 - [`.claude/agents/AGENTS.md`](.claude/agents/AGENTS.md) — custom sub-agents skills dispatch (e.g. `web-search-agent` for the `research*` suite)
