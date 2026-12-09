@@ -32,14 +32,17 @@ directly — that is your domain. You have full autonomy to create and edit note
 | `/content/_outputs/metrics.md` | Link metrics over time, one row per day `/b:review` ran | No |
 | `/content/_outputs/watch/` | `/b:watch` snapshot (`snapshot.json`): the baseline the next run compares with | No |
 | `/content/_graveyard/` | Notes `/b:curate` retired (reversible; excluded from indexes) | No |
-| `/content/templates/` | Obsidian note templates | No |
+| `/content/templates/` | Obsidian note templates; which type uses which is declared in `/schema.yml` | No |
 
 Sub-patterns within topics: `BOOKS/`, `TOOLS/`, `KNOWLEDGE/INFO/`, `KNOWLEDGE/HOWTO/`, `NOTES/`, `HABITS/`
 
-Note types are not declared in `/schema.yml` yet, so `/b:lint` checks types and required
-fields only, not where a type's notes live. `python .claude/skills/brain-lint/scripts/note_types.py show`
-prints what lint accepts today; `note_types.py init` previews a declaration built from the
-vault and writes `schema.yml` only with `--write`, on the owner's yes.
+Note types and where they live inside a topic are declared in `/schema.yml`: for each
+type its required fields (none yet), the templates a new note starts from and the folders
+inside a topic where its notes live. `python .claude/skills/brain-lint/scripts/note_types.py show`
+prints them. The declaration was built from the vault on 2026-12-09 (`note_types.py init`).
+`/b:lint` warns about a note outside its type's folders (`outside_type_folder`), such as
+a project note in its own `PROJECTS/<PROJECT>/` folder: add the folder to the type in
+`schema.yml`, or move the note. `schema.yml` is brain's own; `/b:upgrade` never writes it.
 
 GitHub/open-source repositories → individual `tool` notes in the topic folder matching their domain (e.g., `AI/TOOLS/`, `CODE/TOOLS/`). Each repo gets its own note, not merged into a parent tool note.
 
