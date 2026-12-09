@@ -1,0 +1,45 @@
+# The note types of this base. For each type: the fields every note of that type must
+# have, the templates a new note starts from, and where its notes live inside a topic
+# folder. /b:ingest, /b:compile, /b:import, /b:lint and /b:onboard read this file; no
+# skill keeps a list of its own. It belongs to your base: /b:upgrade never overwrites it.
+#
+# required:  fields /b:lint checks; the optional pre-commit hook blocks a note without one.
+# templates: files in content/templates/, each with the folder inside a topic where a
+#            note made from it goes. The first template is the default.
+# folders:   more folders inside a topic where notes of this type may also live.
+#
+# A folder covers everything below it, "." is the topic folder itself, and an empty value
+# means no folder. A type with no folder at all may live anywhere, and lint never warns
+# about where it is.
+format: 2
+types:
+  basic-note:
+    required: []
+    templates:
+      basic_notes.md: NOTES
+      blog_post.md: NOTES
+      crypto_dyor.md: NOTES
+      plane_trip_planning.md: NOTES
+    folders: [".", Roles, AGENTIC-SYSTEMS, TRIPS, ARCHIVE]
+  knowledge-note:
+    required: []
+    templates:
+      knowledge_note_info.md: KNOWLEDGE/INFO
+      knowledge_note_how_to.md: KNOWLEDGE/HOWTO
+    folders: ["."]
+  tool:
+    required: []
+    templates:
+      tool.md: TOOLS
+  book-note:
+    required: []
+    templates:
+      book.md: BOOKS
+  compiled-note:
+    required: []
+  quote:
+    required: []
+    templates:
+      quote.md: QUOTES
+  quote-note:
+    required: []
