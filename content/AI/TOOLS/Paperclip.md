@@ -61,7 +61,7 @@ Requirements: Node 20+, pnpm 9.15+. Tailscale as the solo-deploy mobile path; th
 | 02 | Hire the team | CEO, CTO, engineers, designers, marketers — any bot, any provider |
 | 03 | Approve and run | Review strategy, set budgets, hit go, monitor from dashboard |
 
-Adapters (as of 2026-05): **OpenClaw, [[Claude Code]], Codex, [[Cursor]], Bash, HTTP**. *"If it can receive a heartbeat, it's hired."*
+Adapters (as of 2026-05): **OpenClaw, [[Claude Code]], Codex, [[Grok Build|Cursor]], Bash, HTTP**. *"If it can receive a heartbeat, it's hired."*
 
 ### 🧩 What Paperclip solves
 
@@ -119,7 +119,7 @@ Risks:
 ## 🔗 Resources
 
 - Roadmap: bring-your-own-ticket-system, Clipmart (one-click company templates)
-- [[Claude Code]] / [[Cursor]] / OpenClaw — supported adapters
+- [[Claude Code]] / [[Grok Build|Cursor]] / OpenClaw — supported adapters
 - [[Agentic Systems]] — my earlier thinking on multi-agent architectures
 - [[Building Always-On Agents (Anthropic)]] — Anthropic's generic architecture for agents that sleep and wake for short runs; my reading: Paperclip's heartbeats and atomic task checkout cover its timers and its one-worker-per-inbox rule
 - [[Agentic Coding]] — the paradigm Paperclip layers a "company" on top of

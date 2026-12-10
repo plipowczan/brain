@@ -20,7 +20,7 @@ Create a coherent presentation (story → structure → slides) in minutes, usin
 ## 🛠️ Prerequisites
 
 - [[Marp CLI]] installed: `npm install -g @marp-team/marp-cli`
-- [[Claude Code]] (or [[Cursor]] / GitHub Copilot — the skill is agent-agnostic)
+- [[Claude Code]] (or [[Grok Build|Cursor]] / GitHub Copilot — the skill is agent-agnostic)
 - (optional) VS Code with the Marp extension for live preview
 - `Omerr/claude-skills` skill installed via [[Vercel Skills]]: `npx skills add Omerr/claude-skills`
 

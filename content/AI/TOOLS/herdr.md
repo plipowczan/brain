@@ -33,7 +33,7 @@ repo: "https://github.com/herdrdev/herdr"
 - **Always running** — herdr is a background server and the terminals live inside it. Close the lid, drop the network, restart the machine: agents keep working and sessions come back. Reattach from any terminal, or over SSH.
 - **Never hunt for the stuck one** — every pane is marked **working**, **blocked** or **idle**. When an agent stops and needs an answer, herdr says so.
 - **Agent-native** — agents drive herdr through the CLI and socket API: they can spawn panes, prompt each other, and *wait until another agent is genuinely blocked*. There's a dedicated [agent skill](https://herdr.dev/docs/agent-skill/).
-- **Runs what you already run** — [[Claude Code]], Codex, [[Cursor]], OpenCode, Grok and the rest. It doesn't wrap them; it owns their terminals.
+- **Runs what you already run** — [[Claude Code]], Codex, [[Grok Build|Cursor]], OpenCode, Grok and the rest. It doesn't wrap them; it owns their terminals.
 - **Keyboard and mouse both first-class** — tmux-style prefix keys *and* click, drag, split. Pick per moment, not per tool.
 - **Plugins** — extend panes and workflows via a [marketplace](https://herdr.dev/plugins/).
 

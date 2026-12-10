@@ -50,7 +50,7 @@ Since v2.0.0 there is also a **REPL agent interface**: instead of a long tool li
 What that means in practice: running Serena locally as an MCP server in my own harness changes nothing, because GPL obligations kick in on distribution, not use. And it's GPL, not AGPL, so offering it over a network doesn't trigger them either. It matters if I redistribute Serena or a modified fork, bundle it into something I ship to a client, or import its code into my own tool. Then the combined work has to go out under GPL-3.0 with source. Whether a product that only talks to an unmodified Serena process over MCP/stdio counts as a "combined work" is a legal question the repo doesn't answer; my reading is that it usually doesn't, but that's my interpretation, not legal advice. If I need permissive terms: pin v1.7.0, or build on SolidLSP alone.
 
 ### Download or use
-Runs as an MCP server; integrates with [[Claude Code]], Codex, [[Cursor]], VS Code, JetBrains IDEs, Claude Desktop and other MCP clients. The `uvx --from git+https://github.com/oraios/serena …` one-liner I first noted is no longer in the README. The documented path is a uv-managed tool from PyPI (`serena-agent`):
+Runs as an MCP server; integrates with [[Claude Code]], Codex, [[Grok Build|Cursor]], VS Code, JetBrains IDEs, Claude Desktop and other MCP clients. The `uvx --from git+https://github.com/oraios/serena …` one-liner I first noted is no longer in the README. The documented path is a uv-managed tool from PyPI (`serena-agent`):
 
 ```
 uv tool install -p 3.13 serena-agent

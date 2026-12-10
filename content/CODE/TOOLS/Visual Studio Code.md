@@ -25,10 +25,10 @@ My primary editor for everything from quick edits to full projects. I use it for
 - First-class [[Git]] integration (diff, stage, commit, resolve conflicts inline).
 - Integrated terminal — run builds, tests, and coding agents without leaving the window.
 - Extensions for whatever stack I'm in (TypeScript, .NET, Tailwind, Markdown).
-It is also the base [[Cursor]] is built on, so muscle memory carries over.
+It is also the base [[Grok Build|Cursor]] is built on, so muscle memory carries over.
 
 ## Alternatives considered
-- **[[Cursor]]** — VS Code fork with deeper AI baked in; I use it when I want agentic editing.
+- **[[Grok Build|Cursor]]** — VS Code fork with deeper AI baked in; I use it when I want agentic editing.
 - **Visual Studio** — heavier full IDE, better for large .NET solutions.
 - **JetBrains (Rider/IntelliJ)** — strongest refactoring, but heavier and paid.
 

@@ -80,7 +80,7 @@ This is a methodology framework — not a set of roles like [[gstack]], not a YA
 For me the value clusters around three things:
 1. **Forced TDD** — in my Claude Code setups on [[Qamera AI]] I often punt tests "for later" and pay for it; Superpowers does not let me.
 2. **Subagent-driven-development with fresh context** — eliminates "context rot" after 30+ tool calls (same pattern as loop nodes in [[Archon]]).
-3. **Multi-host portability** — CC + Cursor + Codex + OpenCode + Copilot + Gemini from a single source; fits my workflow of jumping between [[Claude Code]] and [[Cursor]].
+3. **Multi-host portability** — CC + Cursor + Codex + OpenCode + Copilot + Gemini from a single source; fits my workflow of jumping between [[Claude Code]] and [[Grok Build|Cursor]].
 
 Conflict with [[gstack]]: both try to structure the same thing (think→plan→build→review→test→ship). I'll probably pick one per repo rather than layering them.
 
@@ -98,7 +98,7 @@ Warning: the rigor is literal — "discards code written before the tests". You 
 
 - Author: Jesse Vincent (obra) — https://github.com/obra
 - [[Claude Code]] — primary host
-- [[Cursor]] — second host
+- [[Grok Build|Cursor]] — second host
 - [[Agent Skills]] — SKILL.md standard
 - [[Karpathy Skills]] / [[gstack]] / [[Archon]] / [[Agent Skills (Addy Osmani)]] — neighboring approaches
 

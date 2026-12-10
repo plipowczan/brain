@@ -30,7 +30,7 @@ A [[PLSoft]] advisory engagement with a tech-for-good nonprofit. The work is a s
 - **AI**: [[OpenAI]] embeddings (`text-embedding-3-small`), Claude (Haiku/Sonnet), [[Google Gemini|Gemini]]; [[LangGraph]] + MCP for agent orchestration; [[VoyageAI]] evaluated for retrieval.
 - **Ops layer (business)**: Monday.com (operations/CRM), HubSpot (fundraising), Mailchimp + Mailgun (email), Webflow (marketing site), Metabase (BI), [[Bright Data]] (enrichment via n8n), [[Tactiq]] (meeting transcription).
 - **Legacy being retired**: Bubble (auth), [[Airtable]] (data), [[Zapier]] (automations).
-- **Dev/AI tooling**: [[Claude Code]], [[Cursor]], [[GitHub Copilot]], [[Git]], [[Sentry]], [[Notion]].
+- **Dev/AI tooling**: [[Claude Code]], [[Grok Build|Cursor]], [[GitHub Copilot]], [[Git]], [[Sentry]], [[Notion]].
 
 ## ⚙️ Diagnosis know-how (reusable)
 - **The source-of-truth conflict is organizational, not technical.** A well-designed Postgres schema can still be bypassed if the *operational* source of truth lives in an ops tool (Monday) where records are created in conversations and never reach the database. Map where data is actually *born* before designing sync.

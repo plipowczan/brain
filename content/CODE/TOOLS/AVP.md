@@ -29,7 +29,7 @@ repo: "https://github.com/Mossab28/avp"
 6. The **full suite runs after landings**, once per batch; a position that breaks it twice is found and reverted.
 7. Every position is mirrored to [[Git]] as an ordinary commit (branch `avp/line` by default).
 
-Also: `avp claim`, `avp wait`, `avp why` (blame with reasons), `avp undo`, proof workers on your own runners, approvals on guarded paths. `avp up` wires 13 agents, including [[Claude Code]], Codex, [[Cursor]] and Gemini CLI.
+Also: `avp claim`, `avp wait`, `avp why` (blame with reasons), `avp undo`, proof workers on your own runners, approvals on guarded paths. `avp up` wires 13 agents, including [[Claude Code]], Codex, [[Grok Build|Cursor]] and Gemini CLI.
 
 ### Download or use
 

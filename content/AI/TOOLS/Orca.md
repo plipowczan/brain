@@ -73,14 +73,14 @@ Two features I'd use immediately:
 
 ## Alternatives considered
 - **[[herdr]]** — the same fleet problem solved terminal-natively: one Rust binary, background server, panes marked working/blocked/idle, SSH reattach. Choose herdr for headless/remote and keyboard-first work, Orca for GUI review, diffs, Design Mode and phone steering.
-- **[[Cursor]] / VS Code + terminals** — familiar, but no worktree isolation per agent and no cross-agent tracking.
+- **[[Grok Build|Cursor]] / VS Code + terminals** — familiar, but no worktree isolation per agent and no cross-agent tracking.
 - **Cloud agent platforms (Devin, Codex Cloud)** — run someone else's runtime on someone else's box; Orca runs *your* subscriptions on *your* machine.
 
 ## Resources
 - 🔗 Repo: [github.com/stablyai/orca](https://github.com/stablyai/orca) · [onorca.dev](https://onorca.dev/) · [docs](https://www.onorca.dev/docs/mobile)
 - 🔗 [Worktrees](https://www.onorca.dev/docs/model/worktrees) · [Design Mode](https://www.onorca.dev/docs/browser/design-mode) · [SSH](https://www.onorca.dev/docs/ssh) · [Orca CLI](https://www.onorca.dev/docs/cli/overview) · [Usage tracking](https://www.onorca.dev/docs/agents/usage-tracking)
 - 🔗 [Releases / changelog](https://github.com/stablyai/orca/releases) · [Discord](https://discord.gg/fzjDKHxv8Q)
-- 📖 Related: [[herdr]] · [[Claude Code]] · [[Cursor]] · [[Swarm Research — Orchestrating Coding Agents]] · [[Agentic Coding]] · [[OmniRoute]]
+- 📖 Related: [[herdr]] · [[Claude Code]] · [[Grok Build|Cursor]] · [[Swarm Research — Orchestrating Coding Agents]] · [[Agentic Coding]] · [[OmniRoute]]
 - 📖 [[AI-Native SDLC Playbook]]: the "parallel sessions and subagents" play (2–3 sessions in separate worktrees, add more only while review keeps up), which is the workflow Orca packages
 - 📖 [[Version Control for Parallel AI Coding Agents]]: worktrees compared with merge queues, merge drivers and new version control systems
 - 📖 [[Two-Slice Teams — Git and Code Review After Agents (Przeprogramowani)]]: worktrees isolate agents on one machine, but merge collisions between people need module ownership

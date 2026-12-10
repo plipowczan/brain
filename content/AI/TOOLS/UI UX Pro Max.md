@@ -85,7 +85,7 @@ I use it together with **Tailwind CSS** and **React**. When building components 
 
 ## Alternatives considered
 - Hand prototyping — works, but slow
-- [[Cursor]] with design prompts — no systematic approach to design systems
+- [[Grok Build|Cursor]] with design prompts — no systematic approach to design systems
 - [[Vibe Coding]] without a design skill — leads to generic AI slop
 - Off-the-shelf component libraries (shadcn/ui, Material) — good, but don't adapt to project type
 - [[gstack]] `/design-consultation` + `/design-shotgun` — more interactive, less declarative; UI UX Pro Max delivers a ready spec, gstack walks you through choices
@@ -95,7 +95,7 @@ I use it together with **Tailwind CSS** and **React**. When building components 
 - [uupm.cc](https://uupm.cc/) — landing
 - [[Claude Code]] — primary AI coding assistant
 - [[Vibe Coding]] — context: the generic AI slop problem
-- [[Cursor]] — alternative IDE with AI
+- [[Grok Build|Cursor]] — alternative IDE with AI
 - [[gstack]] — alternative design skill stack
 - [[Awesome Claude Code]] — curated list where the skill also appears
 - [[Extending Claude Code — Tools for Its Blind Spots]] — compiled article featuring this tool

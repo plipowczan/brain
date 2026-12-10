@@ -44,7 +44,7 @@ Lovable is the **Builder-track** tool in [[Value Builders]]. My Week 3 module ru
 
 - **[[v0]]** — Vercel's builder, also taught in the Builder track; v0 leans UI-component-first, Lovable leans full-app + Supabase backend.
 - **Bolt.new** — similar in-browser full-stack AI builder; comparable, different runtime/deploy story.
-- **[[Cursor]] / [[Claude Code]]** — the Tech-track tools: full control, professional workflow, steeper for non-coders.
+- **[[Grok Build|Cursor]] / [[Claude Code]]** — the Tech-track tools: full control, professional workflow, steeper for non-coders.
 - **Replit Agent** — full-stack AI building in a cloud IDE; more dev-oriented environment.
 
 ## Resources

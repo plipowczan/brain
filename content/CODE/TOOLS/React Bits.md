@@ -34,7 +34,7 @@ The site showed **53.6K GitHub stars** on 2026-12-06 and calls itself React's fa
 
 The README says "215+" (its table adds up to 216) and the landing page says "220+". I keep both: the count moves as components are added.
 
-**Agent use.** React Bits is a registry for the shadcn CLI, so any agent with the shadcn MCP server ([[Claude Code]], [[Cursor]], Codex, VS Code, Antigravity) can find and add components. Add the registry to `components.json`:
+**Agent use.** React Bits is a registry for the shadcn CLI, so any agent with the shadcn MCP server ([[Claude Code]], [[Grok Build|Cursor]], Codex, VS Code, Antigravity) can find and add components. Add the registry to `components.json`:
 
 ```json
 {

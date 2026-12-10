@@ -12,7 +12,7 @@ summary: "Personal toolstack: Claude Code, Cursor, Make, n8n, ClickUp, Obsidian,
 
 ## AI & Development
 [[AI/TOOLS/Claude Code]]
-[[AI/TOOLS/Cursor]]
+[[AI/TOOLS/Grok Build|Cursor]]
 [[CODE/TOOLS/Visual Studio Code]]
 [[CODE/TOOLS/Git]]
 [[CODE/TOOLS/Docker]]

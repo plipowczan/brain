@@ -30,7 +30,7 @@ repo: "https://github.com/headroomlabs-ai/headroom"
 
 It sits in front of the model as a transparent proxy. Compression is **reversible** — originals stay local and the model can call `headroom_retrieve` to pull full context when it actually needs it, so quality isn't degraded.
 
-The pitch that lands for me: on heavy [[Claude Code]] / [[Cursor]] / Codex sessions it can stretch your quota far enough to keep working *more than an hour* before hitting limits — directly addressing the same pain as [[Token Optimization for Claude Code]] and [[Caveman]], but on the **input/context** side. (That was the video's claim; the project's own numbers are now much more modest, see Features.)
+The pitch that lands for me: on heavy [[Claude Code]] / [[Grok Build|Cursor]] / Codex sessions it can stretch your quota far enough to keep working *more than an hour* before hitting limits — directly addressing the same pain as [[Token Optimization for Claude Code]] and [[Caveman]], but on the **input/context** side. (That was the video's claim; the project's own numbers are now much more modest, see Features.)
 
 ## 🧩 Features
 

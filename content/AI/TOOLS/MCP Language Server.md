@@ -40,7 +40,7 @@ Confirmed working with **gopls** (Go), **rust-analyzer** (Rust), **pyright** (Py
 Caveat on wording: "retrieval" here is really **navigation/lookup**, and rename/edit are **mutations** — this is a code-intelligence tool surface, not a RAG pipeline.
 
 ### Download or use
-Go binary, run as an MCP server pointed at a workspace + a chosen language server command; register in the agent's MCP config ([[Claude Code]], [[Cursor]], etc.). One server instance per language server.
+Go binary, run as an MCP server pointed at a workspace + a chosen language server command; register in the agent's MCP config ([[Claude Code]], [[Grok Build|Cursor]], etc.). One server instance per language server.
 
 ## Reasoning for
 This is the **lowest-friction way to give a [[Claude Code]] agent type-accurate structure** without adopting a whole graph engine: if the language already has a good LSP, wrap it and the agent can ask "definition of X", "every reference to Y", "does this file compile". Thinner and more composable than [[Serena]] — fewer tools, no refactoring DSL — which makes it a good building block when I want *one* language's intelligence rather than a 40-language toolkit.

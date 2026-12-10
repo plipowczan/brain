@@ -13,7 +13,7 @@ repo: "https://github.com/JCodesMore/ai-website-cloner-template"
 
 # AI Website Cloner Template
 
-🗒️ [ai-website-cloner-template](https://github.com/JCodesMore/ai-website-cloner-template) is a [[Next.js]] project template with one agent skill, `/clone-website`. Give your coding agent a URL and it recreates the site as a clean, editable Next.js app: real assets and fonts, working interactions, routes mapped from the source. The README recommends [[Claude Code]] with Opus 5.5 and also supports Codex, [[Cursor]] and [[OpenCode]]. MIT licence, 40.8k stars on 2026-12-06.
+🗒️ [ai-website-cloner-template](https://github.com/JCodesMore/ai-website-cloner-template) is a [[Next.js]] project template with one agent skill, `/clone-website`. Give your coding agent a URL and it recreates the site as a clean, editable Next.js app: real assets and fonts, working interactions, routes mapped from the source. The README recommends [[Claude Code]] with Opus 5.5 and also supports Codex, [[Grok Build|Cursor]] and [[OpenCode]]. MIT licence, 40.8k stars on 2026-12-06.
 
 ## Links
 

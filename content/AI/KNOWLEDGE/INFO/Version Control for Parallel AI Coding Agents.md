@@ -66,7 +66,7 @@ No candidate is ready to replace Git on a real repository. Leaving it costs pull
 
 ## 🧩 Path to several hundred agents
 
-- **Storage.** 300 agents pushing once every 5 minutes make 60 pushes a minute, ten times GitHub's recommendation. GitHub's rebuilt storage is in private preview with a wider rollout planned for 2027; GitLab's is in private beta; Entire is usable under preview terms; [[Cloudflare]] Artifacts is a building block; [[Cursor]] Origin is an early beta; ERSC has no public access. None publishes a landing rate on one main, and none lowers conflicts.
+- **Storage.** 300 agents pushing once every 5 minutes make 60 pushes a minute, ten times GitHub's recommendation. GitHub's rebuilt storage is in private preview with a wider rollout planned for 2027; GitLab's is in private beta; Entire is usable under preview terms; [[Cloudflare]] Artifacts is a building block; [[Grok Build|Cursor]] Origin is an early beta; ERSC has no public access. None publishes a landing rate on one main, and none lowers conflicts.
 - **Landing.** 3,000 landings a day with 12-minute CI need about 25 parallel builds before retries. First lanes by affected targets and batches with bisection. Above that, post-merge tests with automatic revert and a known-good pointer that agents start from.
 - **Workspaces.** Sandboxes with a partial clone or a copy-on-write snapshot of a prepared checkout, not hundreds of worktrees on one `.git` (reasoning, not measured).
 - **Coordination.** Planner tree, a neutral conflict resolver, hot-file detection that blocks and splits.

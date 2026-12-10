@@ -51,7 +51,7 @@ JetBrains' survey of 28,945 developers ([[State of Developer Ecosystem 2026 (Jet
 Przykład z budowy portfolio (React + Vite + Tailwind):
 - ~60M tokenów przepuszczonych przez AI
 - Koszt API (Claude Sonnet 4.5): ~**$325 USD**
-- Realny koszt z planem PRO+ [[Cursor]]: **$60 USD**
+- Realny koszt z planem PRO+ [[Grok Build|Cursor]]: **$60 USD**
 - Oszczędność ~5x vs. surowe API calls
 
 ## ✅ Dyscyplina testowa i code review

@@ -26,7 +26,7 @@ AI pipeline redukuje to do: research → generowanie klatek → AI transition �
 | [Google Whisk](https://labs.google/fx/tools/whisk) | Generowanie obrazów AI z referencjami stylu |
 | [Google Flow](https://labs.google/fx/tools/flow) | Płynne przejścia między klatkami (opcjonalnie) |
 | [Online Convert](https://image.online-convert.com/convert/mp4-to-jpg) | Konwersja MP4 → sekwencja JPG |
-| [[Cursor]] | AI IDE do budowania komponentów |
+| [[Grok Build\|Cursor]] | AI IDE do budowania komponentów |
 | [Netlify](https://netlify.com) | Hosting static sites |
 | [Framer Motion](https://motion.dev) | Biblioteka animacji React |
 
@@ -138,7 +138,7 @@ Jednorazowa konfiguracja, permanentne korzyści:
 - [Google Flow](https://labs.google/fx/tools/flow) — tworzenie przejść
 - [Framer Motion](https://motion.dev) — biblioteka animacji React
 - [Online Convert](https://image.online-convert.com/convert/mp4-to-jpg) — MP4 → JPG
-- [[Cursor]] — AI-powered IDE
+- [[Grok Build|Cursor]] — AI-powered IDE
 - [[Vibe Coding]] — podejście do tworzenia UI z AI
 
 ---

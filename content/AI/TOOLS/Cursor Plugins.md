@@ -23,7 +23,7 @@ repo: "https://github.com/cursor/plugins"
 
 ## 🚀 Description
 
-[cursor/plugins](https://github.com/cursor/plugins) is the specification and official catalogue for [[Cursor]] plugins. It is a multi-plugin marketplace: a root `.cursor-plugin/marketplace.json` lists everything, and each plugin is a standalone directory with its own `.cursor-plugin/plugin.json`.
+[cursor/plugins](https://github.com/cursor/plugins) is the specification and official catalogue for [[Grok Build|Cursor]] plugins. It is a multi-plugin marketplace: a root `.cursor-plugin/marketplace.json` lists everything, and each plugin is a standalone directory with its own `.cursor-plugin/plugin.json`.
 
 A plugin can bundle any mix of:
 

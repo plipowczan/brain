@@ -135,7 +135,7 @@ These are three different identifiers, **not aliases** — npm intentionally sta
 - [[Vercel Skills]] — `npx skills` cross-harness installer
 - [[Hermes Agent]] — operator layer ECC rc.1 integrates
 - [[Archon]] — harness builder (YAML workflows)
-- [[Claude Code]], [[Cursor]]
+- [[Claude Code]], [[Grok Build|Cursor]]
 - [[Harness Engineering]], [[Context Engineering]], [[Token Optimization for Claude Code]], [[Progressive Disclosure]]
 - [[Skills 2.0 Testing]], [[DELEGATE-52]]
 - [[Agentic Systems]]

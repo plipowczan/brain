@@ -41,7 +41,7 @@ Every DESIGN.md contains 9 sections:
 
 ## 🗒️ Reasoning for
 
-When [[Claude Code]] or [[Cursor]] generates UI, the result tends to look generic. DESIGN.md solves that — the agent has the full design system in context. Workflow:
+When [[Claude Code]] or [[Grok Build|Cursor]] generates UI, the result tends to look generic. DESIGN.md solves that — the agent has the full design system in context. Workflow:
 1. Pick a brand matching your style (e.g. Linear for minimalism, Stripe for elegance)
 2. Copy `DESIGN.md` to the project root
 3. The agent automatically reads the file and generates UI consistent with the design system
@@ -100,7 +100,7 @@ Newer tools now produce or consume the same file: the [[Awwwards Skill]] writes 
 - [Google Stitch DESIGN.md format](https://stitch.withgoogle.com/docs/design-md/format/)
 - [getdesign.md](https://getdesign.md/) — browse & request
 - [[Claude Code]] — primary AI coding assistant
-- [[Cursor]] — AI code editor
+- [[Grok Build|Cursor]] — AI code editor
 - [[DESIGN MD Spec]] · [[designlang]] · [[AI UX Design Tools]] — the format, a checker, and the wider design-tool map
 
 ---

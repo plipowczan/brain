@@ -55,7 +55,7 @@ Authenticated CLIs (`gh`, `aws`, `gcloud`, `kubectl`, `docker`) work inside the 
 - Five hooks do the work: `PreToolUse` routes tool calls into the sandbox, `PostToolUse` captures events, `UserPromptSubmit` captures decisions and corrections, `PreCompact` builds a snapshot, `SessionStart` restores it.
 - The snapshot is at most 2 KB and built in priority tiers: active files, tasks, rules and decisions are always kept; intent and MCP call counts go first when space runs out.
 - After compaction the model gets a "Session Guide": the last request, tasks with their status, plans, key decisions, files modified, unresolved errors, blockers, git operations, project rules, rejected approaches, external references and more. Detailed events stay searchable through `ctx_search`.
-- Coverage differs per agent: full on [[Claude Code]], OpenCode and KiloCode; high on Gemini CLI and the Copilot variants; partial on [[Cursor]] (its validator rejects `sessionStart`), Codex CLI and Kiro; none on Zed and the Antigravity IDE, which have no hooks.
+- Coverage differs per agent: full on [[Claude Code]], OpenCode and KiloCode; high on Gemini CLI and the Copilot variants; partial on [[Grok Build|Cursor]] (its validator rejects `sessionStart`), Codex CLI and Kiro; none on Zed and the Antigravity IDE, which have no hooks.
 
 ### Download or use
 

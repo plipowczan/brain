@@ -14,7 +14,7 @@ homepage: "https://www.usehallmark.com/"
 
 # Hallmark
 
-🗒️ [Nutlope/hallmark](https://github.com/Nutlope/hallmark) is a design skill for [[Claude Code]], Codex, [[Cursor]] and OpenCode whose tagline is that it "refuses to look AI-generated". It is made by Together AI and licensed MIT. It holds a hard floor of rules, picks a visual theme, builds the page around what the visitor came to do, then checks the result in a real browser against the tells that make a page read as machine-made. A reviewer with a fresh context gets the last word.
+🗒️ [Nutlope/hallmark](https://github.com/Nutlope/hallmark) is a design skill for [[Claude Code]], Codex, [[Grok Build|Cursor]] and OpenCode whose tagline is that it "refuses to look AI-generated". It is made by Together AI and licensed MIT. It holds a hard floor of rules, picks a visual theme, builds the page around what the visitor came to do, then checks the result in a real browser against the tells that make a page read as machine-made. A reviewer with a fresh context gets the last word.
 
 It names [[Impeccable]], Anthropic's frontend-design skill, [[Open Design]], Kami, taste-skill, huashu-design, [[UI UX Pro Max]], Emil Kowalski's skills and Vercel's Web Interface Guidelines as its inspirations.
 

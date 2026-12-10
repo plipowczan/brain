@@ -22,7 +22,7 @@ homepage: "https://21st.dev/mcp"
 > **Endpoint:** https://21st.dev/api/mcp (streamable HTTP) — **setup:** https://21st.dev/mcp
 > **Replaces:** Magic MCP from the same vendor. Since v0.2.0 (2026-07-24) the `@21st-dev/magic` package only forwards MCP messages to this server, and every old Magic API key was reset.
 
-🗒️ **21st MCP** — [21st.dev](https://21st.dev/)'s hosted MCP server that plugs its community component library into a coding agent. The agent calls a remote server instead of a local generator: it searches 12,000+ React/Tailwind components, themes and templates, pulls a component's code into your project, finds brand logos ([SVGL](https://svgl.app/)), and, if your account has 21st AI, generates new components. It works in [[Cursor]], [[Claude Code]], Codex, Claude Desktop and [[Lovable]], and in any client that speaks streamable HTTP (VS Code, Windsurf, Cline…).
+🗒️ **21st MCP** — [21st.dev](https://21st.dev/)'s hosted MCP server that plugs its community component library into a coding agent. The agent calls a remote server instead of a local generator: it searches 12,000+ React/Tailwind components, themes and templates, pulls a component's code into your project, finds brand logos ([SVGL](https://svgl.app/)), and, if your account has 21st AI, generates new components. It works in [[Grok Build|Cursor]], [[Claude Code]], Codex, Claude Desktop and [[Lovable]], and in any client that speaks streamable HTTP (VS Code, Windsurf, Cline…).
 
 I first noted this tool as **Magic MCP** on 2026-07-23: "[[v0]] in your IDE". The next day (v0.2.0, 2026-07-24) the vendor replaced it with the unified 21st MCP, so this note now covers the successor. The Magic-era details are at the end.
 
@@ -117,7 +117,7 @@ What I noted on 2026-07-23, when it was still [21st-dev/magic-mcp](https://githu
 - 🔗 CLI: [@21st-dev/cli on npm](https://www.npmjs.com/package/@21st-dev/cli)
 - 🔗 Platform source (older, last push 2025-05): [github.com/serafimcloud/21st](https://github.com/serafimcloud/21st)
 - 🔗 SVGL: [svgl.app](https://svgl.app/)
-- 📖 Related: [[v0]] · [[shadcn-ui]] · [[Cursor]] · [[Claude Code]] · [[Lovable]] · [[UI UX Pro Max]] · [[Impeccable]] · [[AI Tools Map]]
+- 📖 Related: [[v0]] · [[shadcn-ui]] · [[Grok Build|Cursor]] · [[Claude Code]] · [[Lovable]] · [[UI UX Pro Max]] · [[Impeccable]] · [[AI Tools Map]]
 
 ---
 Template: [[templates/tool]]

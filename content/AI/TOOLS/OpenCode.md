@@ -49,7 +49,7 @@ Many tools in this vault name OpenCode as a supported harness, and it had no not
 
 - [[Claude Code]] — Anthropic's agent, tied to Claude models and plans
 - [[oh-my-pi]] — another MIT terminal coding agent with many providers and heavier code intelligence built in
-- [[Cursor]] — an IDE with agents rather than a terminal-first agent
+- [[Grok Build|Cursor]] — an IDE with agents rather than a terminal-first agent
 
 ## Resources
 

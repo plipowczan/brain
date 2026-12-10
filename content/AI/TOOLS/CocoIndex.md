@@ -74,7 +74,7 @@ Run once to backfill. Re-run anytime — only changed files re-embed.
 
 - Solves the **"batch pipelines drift stale"** problem head-on — directly relevant for [[Brain]] (this vault: re-embed only modified notes), [[Qamera AI]] (product catalog freshness), and any RAG-backed agent
 - Same problem space as [[LightRAG]] but with a sharper take on *incrementality* rather than retrieval quality; complementary, not competitive
-- Built-in MCP server (`CocoIndex-code`) gives [[Claude Code]] / [[Cursor]] a whole-repo semantic index without bespoke plumbing — drop-in for [[Agentic Coding]] workflows
+- Built-in MCP server (`CocoIndex-code`) gives [[Claude Code]] / [[Grok Build|Cursor]] a whole-repo semantic index without bespoke plumbing — drop-in for [[Agentic Coding]] workflows
 - The "React for data engineering" mental model maps cleanly to declarative pipelines I already build in [[Make]] / Airtable
 
 ## 📒 Reference example tree (20+ recipes)

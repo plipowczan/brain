@@ -13,7 +13,7 @@ repo: "https://github.com/DeadInternetStudios/100x-engineer-skill"
 
 # 100x Engineer Skill
 
-🗒️ [100x](https://github.com/DeadInternetStudios/100x-engineer-skill) is a set of agent skills plus a `100x` command-line tool for [[Claude Code]], [[Cursor]], Codex and Pi. Its pitch is the "last 10%": the agent says it's done, and the thing almost works. You give it one job (a feature in an existing app, or a small app from scratch); it writes the prompt you would have written with an hour to spare, builds, polishes, tests the part that must not break, has a **second model** review the work in rounds, and ends with a report built from saved evidence rather than from the agent's memory.
+🗒️ [100x](https://github.com/DeadInternetStudios/100x-engineer-skill) is a set of agent skills plus a `100x` command-line tool for [[Claude Code]], [[Grok Build|Cursor]], Codex and Pi. Its pitch is the "last 10%": the agent says it's done, and the thing almost works. You give it one job (a feature in an existing app, or a small app from scratch); it writes the prompt you would have written with an hour to spare, builds, polishes, tests the part that must not break, has a **second model** review the work in rounds, and ends with a report built from saved evidence rather than from the agent's memory.
 
 The README says the author is a former Cursor engineer working alone, and that it builds on Lauren Tan's **pstack** (MIT), one of the community workflows in [[Cursor Plugins]]. MIT licence. On 2026-12-06 the repo had 4.7k stars and its README badge showed release 0.1.6.
 

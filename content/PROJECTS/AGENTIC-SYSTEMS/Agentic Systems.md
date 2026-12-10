@@ -58,7 +58,7 @@ A project to build and maintain replicable AI agent environments across two comp
 - Symlinki do katalogów IDE: `.claude/skills/`, `.github/copilot/`, `.cursor/skills/`, `.agent/skills/`
 - Skrypt `tools/sync-skills.sh` tworzy symlinki do wszystkich IDE targets
 - Git hooks (`post-checkout`, `post-merge`) automatycznie uruchamiają sync po aktualizacji submodułów
-- Efekt: update skill w jednym miejscu → zmiana propaguje się do [[Claude Code]], [[Cursor]], Copilot i Antigravity jednocześnie
+- Efekt: update skill w jednym miejscu → zmiana propaguje się do [[Claude Code]], [[Grok Build|Cursor]], Copilot i Antigravity jednocześnie
 
 ## 📋 6 design principles:
 1. **Kontrola wersji jest fundamentem** — bez Git nie ma zaufania. Bez zaufania nie ma autonomii. Bez autonomii agent jest bezużyteczny

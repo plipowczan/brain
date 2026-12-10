@@ -66,7 +66,7 @@ IAM: **Dataplex Catalog Viewer** (`roles/dataplex.catalogViewer`) to *use* the c
 
 Three connection paths, in order of effort:
 
-**1. MCP Toolbox → [[Claude Code]] / [[Cursor]] / VS Code** — the drop-in for my own stack, mirroring [[CocoIndex]]'s `CocoIndex-code` MCP server. Download the toolbox binary, then add an MCP server:
+**1. MCP Toolbox → [[Claude Code]] / [[Grok Build|Cursor]] / VS Code** — the drop-in for my own stack, mirroring [[CocoIndex]]'s `CocoIndex-code` MCP server. Download the toolbox binary, then add an MCP server:
 
 ```bash
 curl -O https://storage.googleapis.com/mcp-toolbox-for-databases/v0.31.0/darwin/arm64/toolbox

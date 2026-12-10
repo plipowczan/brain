@@ -66,7 +66,7 @@ I have not run it. It is on the radar because it is the most complete worked exa
 
 ## Alternatives considered
 - **[[Claude Code]]**: the incumbent in this vault; extension model is skills, MCP, hooks and now mods ([[Claude Code Mods (RoboNuggets)]]). Its edit tool is exact-string replacement, the failure mode hashline targets, but it is tightly integrated with Anthropic's models.
-- **[[Cursor]]** and **[[GitHub Copilot]]**: IDE-first rather than terminal-first.
+- **[[Grok Build|Cursor]]** and **[[GitHub Copilot]]**: IDE-first rather than terminal-first.
 - **[[Hermes Agent]]** and **[[DeepSeek Harness]]**: other open, hackable agent harnesses, with a different emphasis (messaging gateway, plugin-everything).
 - **[[Serena]]** and **[[MCP Language Server]]**: add LSP-grade code intelligence to an existing agent over MCP, which is the lighter way to get part of what omp bakes in.
 - **[[OmniRoute]]** and **[[LiteLLM]]**: gateways that do the model routing outside the agent. omp already ships fallback chains and round-robin credentials in the harness, so for one agent the gateway layer is optional.

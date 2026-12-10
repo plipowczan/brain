@@ -137,7 +137,7 @@ Layers: Next.js 16 + React 18 + TS frontend · Node 24 + Express + `better-sqlit
 - [[Agent Skills]] — base SKILL.md convention
 - [[Awesome Agent Skills]] — cross-platform skill ecosystem
 - [[Awesome Claude Code]]
-- [[Claude Code]], [[Cursor]]
+- [[Claude Code]], [[Grok Build|Cursor]]
 - [[Everything Claude Code]] — peer cross-harness framework
 - [[Hermes Agent]] — supported as a runtime (via ACP in May) and, since then, as an `od mcp install hermes` target
 - [[DeepSeek Harness]] — now a first-class native runtime (via the `dsh` CLI)

@@ -72,7 +72,7 @@ Backtranslation comes from machine translation evaluation (Sennrich 2015), here 
 
 Python is **the only domain** where most tested models (17/19) achieve lossless manipulation. A result that lines up with (Pimenova et al., 2025) on delegated coding workflows. That explains why vibe coding "works" in practice — we mostly test it on Python. The rest of the professions tank.
 
-Practical implication: don't extrapolate your positive experience with [[Vibe Coding]] / [[Claude Code]] / [[Cursor]] to other domains. Your success in Python coding ≠ model readiness for delegation in accounting, music notation, or 3D objects.
+Practical implication: don't extrapolate your positive experience with [[Vibe Coding]] / [[Claude Code]] / [[Grok Build|Cursor]] to other domains. Your success in Python coding ≠ model readiness for delegation in accounting, music notation, or 3D objects.
 
 ### 🧩 Key effects (ablations)
 
@@ -142,7 +142,7 @@ This study changes my risk model for [[Vibe Coding]] and [[Claude Code]] outside
 - [[Context Engineering]] — the distractor effect shows the value of a clean context
 - [[Harness Engineering]] — tool use does NOT help in delegated editing; important info for harness design
 - [[Archon]] — workflow engine with deterministic gates as mitigation for silent corruption
-- [[Claude Code]], [[Cursor]] — tools where this problem shows up daily
+- [[Claude Code]], [[Grok Build|Cursor]] — tools where this problem shows up daily
 
 ---
 Template: [[templates/knowledge_note_info]]

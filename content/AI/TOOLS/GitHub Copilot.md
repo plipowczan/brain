@@ -39,18 +39,18 @@ The original mainstream in-IDE AI coding assistant, from GitHub (built on OpenAI
 
 ## Reasoning for
 
-GitHub Copilot appears in client dev tooling, alongside [[Claude Code]] and [[Cursor]]. It's the in-editor, stay-in-flow assist — inline completions and quick chat — complementing the heavier agentic tools I lead with. The pragmatic case for noting it: in a client/team context, Copilot is often already adopted and IDE-native, so it's the path of least resistance for day-to-day completion, while [[Claude Code]] handles the larger autonomous, multi-step work. They're different points on the spectrum from *autocomplete* to *agent*, not competitors for the same job.
+GitHub Copilot appears in client dev tooling, alongside [[Claude Code]] and [[Grok Build|Cursor]]. It's the in-editor, stay-in-flow assist — inline completions and quick chat — complementing the heavier agentic tools I lead with. The pragmatic case for noting it: in a client/team context, Copilot is often already adopted and IDE-native, so it's the path of least resistance for day-to-day completion, while [[Claude Code]] handles the larger autonomous, multi-step work. They're different points on the spectrum from *autocomplete* to *agent*, not competitors for the same job.
 
 ## Alternatives considered
 
-- **[[Cursor]]** — AI-first IDE (VS Code fork) with deeper codebase awareness; Copilot is the extension-in-your-existing-editor option.
+- **[[Grok Build|Cursor]]** — AI-first IDE (VS Code fork) with deeper codebase awareness; Copilot is the extension-in-your-existing-editor option.
 - **[[Claude Code]]** — terminal/agentic coding for autonomous multi-step tasks; my primary, with Copilot as inline assist.
 - **Codeium / Windsurf, Supermaven** — strong autocomplete alternatives (incl. free tiers); Copilot leads on ubiquity and IDE integration.
 
 ## Resources
 
 - 📘 [Copilot docs](https://docs.github.com/copilot)
-- 🔗 [[Cursor]] · [[Claude Code]] — the rest of the AI-coding spectrum
+- 🔗 [[Grok Build|Cursor]] · [[Claude Code]] — the rest of the AI-coding spectrum
 
 ---
 Template: [[templates/tool]]

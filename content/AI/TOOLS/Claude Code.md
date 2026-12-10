@@ -67,7 +67,7 @@ From [[Version Control for Parallel AI Coding Agents]] (issues read 2026-11-24, 
 - **Cost, own test on Windows 11** (10,000 small files, 2026-11-24): `git worktree add` took 8.8–10.5 s, and 2.4–2.6 s with `checkout.workers=8`
 
 ## Alternatives considered
-- [[Cursor]] — IDE-based, good for visual work, but CLI gives more control
+- [[Grok Build|Cursor]] — IDE-based, good for visual work, but CLI gives more control
 - GitHub Copilot — inline completions, but less autonomous
 - Codex CLI — OpenAI's alternative
 

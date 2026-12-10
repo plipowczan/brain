@@ -161,7 +161,7 @@ Użycie:
 
 ## 🛠️ Tools
 
-- **[[Cursor]]** — IDE z wbudowanym AI, widzi cały projekt. Composer tworzy/modyfikuje wiele plików. Chat z kontekstem projektu. Cmd+K do inline edycji
+- **[[Grok Build|Cursor]]** — IDE z wbudowanym AI, widzi cały projekt. Composer tworzy/modyfikuje wiele plików. Chat z kontekstem projektu. Cmd+K do inline edycji
 - **shadcn/ui** — komponenty kopiowane do projektu, modyfikowalne. AI świetnie je zna
 - **v0.dev** (opcjonalnie) — narzędzie Vercel do generowania UI z promptów. Dobre na szybkie prototypy
 - **[[Claude Code]]** — AI coding assistant
@@ -219,7 +219,7 @@ From [[How I Prompt AI to Build Good-Looking Demos (Leon Lin)]], an approach tha
 - [shadcn/ui](https://ui.shadcn.com) — biblioteka komponentów
 - [Realtime Colors](https://realtimecolors.com) — generator palet
 - [Font Pair](https://fontpair.co) — inspiracje typografii
-- [[Cursor]] — AI IDE
+- [[Grok Build|Cursor]] — AI IDE
 - [[Claude Code]] — AI coding assistant
 - [[How I Prompt AI to Build Good-Looking Demos (Leon Lin)]] — reference-first prompting for visual builds, with a numeric bar and zero-context critics
 - [Mobbin](https://mobbin.com/) — library of real product screens to use as UI references

@@ -21,7 +21,7 @@ repo: "https://github.com/tt-a1i/archify"
 > **Repo:** https://github.com/tt-a1i/archify
 > **Changed since this note:** Major version 3 and a licence change. v3.0.0 (2026-09-28) brought a redesigned reader, better layout and routing, Lifecycle schema v2 and verified delivery for all types. It removed the guided/story views and the ordinary share-card exports that the note lists…
 
-🗒️ **[tt-a1i/archify](https://github.com/tt-a1i/archify)** — an [[Agent Skills|agent skill]] that turns a plain-English description of a system or process (or a whole repository) into a polished, **interactive, verifiable** self-contained HTML system map you can open, present, theme-toggle, copy, and export at up to 4× resolution. Works in [[Claude Code]], [[Cursor]], Codex CLI, and opencode. MIT-licensed. Not a drawing editor and not a Mermaid theme — its job is turning technical intent into a communication artifact you can trust: every interaction (search, reach tracing, route probing, guided stories) reuses authored topology instead of inventing it.
+🗒️ **[tt-a1i/archify](https://github.com/tt-a1i/archify)** — an [[Agent Skills|agent skill]] that turns a plain-English description of a system or process (or a whole repository) into a polished, **interactive, verifiable** self-contained HTML system map you can open, present, theme-toggle, copy, and export at up to 4× resolution. Works in [[Claude Code]], [[Grok Build|Cursor]], Codex CLI, and opencode. MIT-licensed. Not a drawing editor and not a Mermaid theme — its job is turning technical intent into a communication artifact you can trust: every interaction (search, reach tracing, route probing, guided stories) reuses authored topology instead of inventing it.
 
 ## Links
 ### Description

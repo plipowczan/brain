@@ -59,7 +59,7 @@ The agent you talk to and the harness it runs in: terminal agents, IDEs, open ha
 | Tool | What it is | Status |
 |---|---|---|
 | [[Claude Code]] | Anthropic's agentic coding tool: it reads, edits and runs code in your repo from the terminal, IDE, desktop app or GitHub. | active, v2.1.323 (2026-11-12) |
-| [[Cursor]] | A VS Code fork built around agents (Agents Window, cloud agents, CLI, SDK), now owned by SpaceX after the Anysphere acquisition. | active, 3.30 (changelog 2026-11-06) |
+| [[Grok Build]] | A VS Code fork built around agents (Agents Window, cloud agents, CLI, SDK), formerly Cursor: SpaceX acquired Anysphere and renamed the product Grok Build on 2026-11-30. | active, 3.33 (changelog 2026-12-07, re-checked 2026-12-10) |
 | [[GitHub Copilot]] | GitHub's assistant: completions, chat, cloud and local agents and code review, for teams whose work already lives on GitHub. | active, weekly releases (2026-11-06) |
 | [[Hermes Agent]] | Nous Research's open, model-agnostic personal agent with one gateway for CLI, desktop, web and chat bots, which keeps memory and writes its own skills. | active, v0.23.1 (2026-11-10) |
 | [[Mika]] | An Android app that runs a personal agent on the phone with your own model: it operates any app on a hidden screen, browses, runs code, places calls and learns skills. | added 2026-12-02, not status-checked yet |

@@ -154,7 +154,7 @@ claude mcp add ruflo -- npx ruflo@latest mcp start
 - [[LightRAG]] — RAG framework with KG (peer for ruflo-knowledge-graph)
 - [[Agent Skills]], [[Awesome Agent Skills]], [[Awesome Claude Code]]
 - [[Everything Claude Code]] — peer cross-harness perf system
-- [[Claude Code]], [[Cursor]]
+- [[Claude Code]], [[Grok Build|Cursor]]
 - [[Context Engineering]], [[Harness Engineering]]
 
 ## 🔗 Resources
