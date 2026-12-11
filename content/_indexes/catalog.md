@@ -1,5 +1,5 @@
 ---
-updated: 2026-12-11T11:56:48Z
+updated: 2026-12-11T12:52:04Z
 entries: 512
 ---
 # Note Catalog
@@ -461,7 +461,7 @@ entries: 512
 
 ## LIFE/KNOWLEDGE/HOWTO
 - **How to clean desktop on Windows** | knowledge-note | 2022-11-07 | [knowledge, howto] | Steps to hide Windows 11 desktop icons and auto-hide the taskbar for a clean workspace | → ATTACHMENTS/Pasted image 20221107103611.png, ATTACHMENTS/Pasted image 20221107103703.png, ATTACHMENTS/Pasted image 20221107104314.png, ATTACHMENTS/Pasted image 20221107104405.png, templates/knowledge_note_how_to
-- **How to create a task for delegation** | knowledge-note | 2022-10-19 | [knowledge, howto, delegation] | Four elements of a delegatable task: description, definition of done, single owner, and due date. | → Eisenhower Matrix, Microsoft To Do, ClickUp, templates/knowledge_note_how_to
+- **How to create a task for delegation** | knowledge-note | 2022-10-19 | [knowledge, howto, delegation] | Four elements of a delegatable task: description, definition of done, single owner, and due date. | → Eisenhower Matrix, Microsoft To Do, ClickUp, agentic-ai-private, templates/knowledge_note_how_to
 - **How to create mind map** | knowledge-note | 2022-09-13 | [knowledge, howto, mind-map, learning, notes] | Step-by-step guide to creating mind maps — central topic, branches, keywords, hierarchy, colour, icons — with a worked example, digital options in Obsidian and a recall drill. | → LIFE/KNOWLEDGE/INFO/Mind map, LIFE/TOOLS/Obsidian, BUSINESS/TOOLS/Miro, Zettelkasten, LIFE/BOOKS/Building a Second Brain, Spaced Repetition and Flashcards from Your Own Notes, Cornel Notes Taking System, Learn Like a Pro, templates/knowledge_note_how_to
 - **How to download webm video from URL (html page)** | knowledge-note | 2022-12-02 | [knowledge, howto] | Use browser dev tools to locate and download a webm video file from any HTML page URL. | → ATTACHMENTS/Pasted image 20221202174738.png, ATTACHMENTS/Pasted image 20221202174909.png, ATTACHMENTS/Pasted image 20221202175300.png, ATTACHMENTS/Pasted image 20221202175317.png, ATTACHMENTS/Pasted image 20221202175425.png, ATTACHMENTS/Pasted image 20221202175507.png, ATTACHMENTS/screen-recording-2022-12-02-17_59.webm, templates/knowledge_note_how_to
 - **How to learn** | knowledge-note | 2022-09-13 | [knowledge] | Brief note on effective learning using mind maps, with reference to Włam się do mózgu | → LIFE/KNOWLEDGE/INFO/Mind map, LIFE/BOOKS/Włam się do mózgu
