@@ -6,13 +6,13 @@ openToc: true
 tags: ["tool", "project-management", "crm"]
 type: tool
 agent-reviewed: 2026-12-11
-summary: "Task manager I chose in 2022 and stopped using on 2026-09-08; my tasks now live in the task registry of my agent system."
+summary: "Task manager I chose in 2022 and no longer use: on 2026-09-08 my tasks moved to the task registry of my agent system."
 homepage: "https://clickup.com/"
 ---
 # ClickUp
 Task management software but it can do more than that - it has a lot of features.
 
-**Status (updated 2026-12-11):** I no longer use ClickUp. On 2026-09-08 I moved my tasks into the task registry of my agent system ([[agentic-ai-private]]) and switched ClickUp off. Details in Current Use below.
+**Status (updated 2026-12-11):** I no longer use ClickUp. On 2026-09-08 I moved my tasks into the task registry of my agent system ([[agentic-ai-private]]); ClickUp is now switched off. Details in Current Use below.
 
 ## 🔗 Links
 ### Description
@@ -36,7 +36,7 @@ I don't use ClickUp any more (updated 2026-12-11):
 - **Tasks** — since 2026-09-08 they live in the task registry of my agent system, [[agentic-ai-private]]: one file per task with a YAML header, kept in the repo.
 - **ClickUp** — switched off, including the ClickUp connector on my Claude account and the [[Qamera AI]] queue alerts that went to it.
 
-### Until 2026-09-08
+### Earlier use
 As of 2026-04, ClickUp was my central work tool:
 - **Daily/weekly task execution** — sprint tracking, weekly planning, daily standup notes
 - **CRM** — lead tracking, sales pipeline, follow-ups

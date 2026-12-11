@@ -1,5 +1,5 @@
 ---
-updated: 2026-12-11T11:53:27Z
+updated: 2026-12-11T11:56:48Z
 entries: 512
 ---
 # Note Catalog
@@ -302,7 +302,7 @@ entries: 512
 - **1Password** | tool | 2026-04-09 | [tool, security, passwords] | Password manager and secrets vault — replaces Dashlane | → Authenticator, templates/tool
 - **Airtable** | tool | 2022-09-21 | [tool, database] | No-code relational database tool used as structured data store and automation hub | → Notion, ClickUp, templates/tool
 - **Clay** | tool | 2026-06-13 | [tool, sales, data-enrichment, crm, outbound, automation] | Data-enrichment and outbound platform — spreadsheet UI over 100+ enrichment sources + AI for prospecting/personalization; planned as the enrichment layer for a client's agent system | → Fintech Executive Agent System, Bright Data, Firecrawl, People Data Labs, Autonomous Sales Agent Playbook, templates/tool
-- **ClickUp** | tool | 2022-10-28 | [tool, project-management, crm] | Task manager I chose in 2022 and stopped using on 2026-09-08; my tasks now live in the task registry of my agent system. | → agentic-ai-private, Notion, Qamera AI, PLSoft, Microsoft To Do, templates/tool
+- **ClickUp** | tool | 2022-10-28 | [tool, project-management, crm] | Task manager I chose in 2022 and no longer use: on 2026-09-08 my tasks moved to the task registry of my agent system. | → agentic-ai-private, Notion, Qamera AI, PLSoft, Microsoft To Do, templates/tool
 - **Excalidraw** | tool | 2026-04-05 | [tool, whiteboard, diagrams, drawing, collaboration] | Open-source virtual whiteboard for hand-drawn style diagrams, collaborative and end-to-end encrypted | → Obsidian, Miro, 7 New Claude Features (RoboNuggets), templates/tool
 - **Make** | tool | 2022-09-06 | [tool, make, automation, integration] | Visual workflow automation platform used as middleware for integrations and AI-driven email handling. | → Agentic Systems, Zapier, Airtable
 - **Miro** | tool | 2022-09-06 | [tool, miro] | Online visual collaboration platform for mind maps, diagrams, flowcharts, and presentations. | → LIFE/KNOWLEDGE/HOWTO/How to create mind map, LIFE/KNOWLEDGE/INFO/Mind map, BUSINESS/TOOLS/Excalidraw, 7 New Claude Features (RoboNuggets), templates/tool

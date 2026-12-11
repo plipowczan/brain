@@ -25,10 +25,10 @@ summary: "Personal toolstack: Claude Code, Cursor, Make, n8n, an agent-run task 
 
 ## Productivity
 ### Task management
-[[PROJECTS/AGENTIC-SYSTEMS/agentic-ai-private]] — task registry in my agent system, since 2026-09-08
+[[PROJECTS/AGENTIC-SYSTEMS/agentic-ai-private]] — task registry in my agent system
 [[LIFE/TOOLS/Microsoft To Do]]
 
-Previously: [[BUSINESS/TOOLS/ClickUp]], until 2026-09-08 (switched off)
+Previously: [[BUSINESS/TOOLS/ClickUp]] — my tasks moved out of it on 2026-09-08; it is now switched off
 
 ### Notes
 [[LIFE/TOOLS/Obsidian]]
