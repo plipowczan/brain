@@ -6,7 +6,7 @@ openToc: true
 tags: ["knowledge", "howto", "ai", "claude-code", "agent-skills", "setup", "environment", "sync", "windows", "mcp"]
 type: knowledge-note
 agent-created: true
-agent-reviewed: 2026-10-15
+agent-reviewed: 2026-12-11
 summary: "Canonical unified desired-state manifest of Claude Code plugins, agent skills, CLI tools, MCP servers and runtimes across all my machines — say 'install from Machine Setup Manifest' and every tool gets reinstalled"
 ---
 
@@ -189,7 +189,8 @@ npm i -g @github/copilot @google/gemini-cli @marp-team/marp-cli @openai/codex \
 | `claude-in-chrome` | Chrome extension | Claude in Chrome | browser extension, not a CLI |
 
 ### Account-level remote MCP (claude.ai connectors — signed in via web/desktop, shared across sessions)
-- **Sentry** · **inFakt** (accounting) · **Google Drive** · **Google Calendar** · **Gmail** · **ClickUp** — all ✔ connected. These live on the claude.ai account, not in a local config file; may be absent in headless/cron runs.
+- **Sentry** · **inFakt** (accounting) · **Google Drive** · **Google Calendar** · **Gmail** — all ✔ connected. These live on the claude.ai account, not in a local config file; may be absent in headless/cron runs.
+- **ClickUp** — ✘ switched off, not part of the desired state any more (noted 2026-12-11). My tasks moved out of [[ClickUp]] into the task registry of [[agentic-ai-private]] on 2026-09-08; don't reconnect it.
 
 ---
 

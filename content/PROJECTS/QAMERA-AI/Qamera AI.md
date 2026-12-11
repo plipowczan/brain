@@ -6,7 +6,7 @@ openToc: true
 tags: ["project", "ai", "saas", "product", "qamera"]
 type: basic-note
 agent-created: true
-agent-reviewed: 2026-12-07
+agent-reviewed: 2026-12-11
 sources: ["_raw/processed/2026-12-07_2026-12-07-research-website-copywriting-ai-seo.md"]
 summary: "AI-powered virtual photo studio for e-commerce — B2B SaaS by 200IQ Labs"
 ---
@@ -37,7 +37,7 @@ Primary niche: swimwear & lingerie brands (high sizing complexity, ad censorship
 - **Backend/data**: [[Supabase]] (Postgres + Auth + Storage) with row-level security as the multi-tenant boundary. Airtable survives as a legacy bridge being migrated into Postgres.
 - **Hosting**: [[Vercel]] for the app; a self-hosted Docker stack on [[Hetzner]] runs the worker + queue. [[Docker]] for containers, [[Git]] (OpenSpec-style change proposals) for version control.
 - **AI generation**: multiple providers — [[BytePlus Seedream|BytePlus Seedream 4.0]] (primary text/image-to-image, up to 4K), [[Google Gemini]] (image analysis + idea generation), [[Replicate]] (legacy fallback), [[Topaz Labs]] (upscaling).
-- **Supporting services**: [[Stripe]] (subscriptions + credit top-ups), [[Cloudflare]] Turnstile (CAPTCHA), Keystatic (blog/changelog CMS), Meta Ads Pixel + CAPI (conversion tracking), [[Sentry]] (errors), Vercel Analytics, [[ClickUp]] + email (dead-letter-queue alerts).
+- **Supporting services**: [[Stripe]] (subscriptions + credit top-ups), [[Cloudflare]] Turnstile (CAPTCHA), Keystatic (blog/changelog CMS), Meta Ads Pixel + CAPI (conversion tracking), [[Sentry]] (errors), Vercel Analytics, email (dead-letter-queue alerts; the alerts to [[ClickUp]] are switched off, noted 2026-12-11).
 
 99% of code changes are made by AI coding agents ([[Agentic Coding]]). I design the environment, agents implement.
 
