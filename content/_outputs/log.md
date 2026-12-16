@@ -1,0 +1,9 @@
+# Operation log
+
+| When (UTC) | Operation | What | Notes |
+|---|---|---|---|
+| 2026-12-09 21:14 | ingest | sources=1 created=2 updated=8 contradictions=1 skipped=0 remaining=1 corrected=0 | `AI/KNOWLEDGE/INFO/State of AI 2026 (OpenRouter)`, `AI/TOOLS/OpenRouter`, `AI/KNOWLEDGE/INFO/AI Trends 2026`, `AI/KNOWLEDGE/INFO/AI Bubble — What Happens After the Crash`, `AI/KNOWLEDGE/INFO/Token Optimization for Claude Code`, `AI/KNOWLEDGE/INFO/Jev Engineering for Coding Agents`, `AI/KNOWLEDGE/INFO/Fable 5.2 — Nine Rules for Using It (AI LABS)`, `CODE/KNOWLEDGE/INFO/State of Developer Ecosystem 2026 (JetBrains)`, `AI/TOOLS/LiteLLM`, `AI/TOOLS/OmniRoute` |
+| 2026-12-09 21:29 | enhance | updated=1 | `AI/KNOWLEDGE/INFO/AI Tools Map` |
+| 2026-12-11 17:34 | ingest | sources=1 created=3 updated=7 contradictions=1 skipped=0 remaining=2 corrected=0 | `AI/KNOWLEDGE/INFO/Generative Media Startup Technical Guide (Google Cloud)`, `AI/TOOLS/Google Antigravity`, `AI/TOOLS/Agent Development Kit (ADK)`, `AI/TOOLS/Google Gemini`, `CODE/TOOLS/Google Cloud`, `PROJECTS/QAMERA-AI/Qamera AI`, `AI/KNOWLEDGE/INFO/GPT Image 2 + Seedance Workflow`, `AI/KNOWLEDGE/INFO/AI UX Design Tools`, `AI/TOOLS/DESIGN MD Spec`, `AI/KNOWLEDGE/INFO/AI Tools Map` |
+| 2026-12-14 15:13 | ingest | sources=1 created=2 updated=3 contradictions=1 skipped=0 remaining=2 corrected=0 | `BUSINESS/KNOWLEDGE/INFO/LinkedIn Outbound from Claude via MCP — Sales Team Playbook`, `BUSINESS/TOOLS/Gojiberry`, `BUSINESS/KNOWLEDGE/INFO/Autonomous Sales Agent Playbook`, `BUSINESS/KNOWLEDGE/INFO/Open Hive Sales Playbooks`, `BUSINESS/KNOWLEDGE/HOWTO/Contact a client` |
+| 2026-12-14 18:16 | ingest | sources=2 created=1 updated=5 contradictions=1 skipped=0 remaining=0 corrected=0 | `AI/TOOLS/T3 Code`, `AI/TOOLS/Diagram Design`, `AI/TOOLS/Archify`, `AI/TOOLS/Orca`, `AI/TOOLS/herdr`, `AI/KNOWLEDGE/INFO/AI Tools Map` |
