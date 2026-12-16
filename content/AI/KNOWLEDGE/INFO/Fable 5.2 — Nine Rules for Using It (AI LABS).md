@@ -5,7 +5,7 @@ enableToc: true
 openToc: true
 tags: ["knowledge", "info", "ai", "claude", "claude-code", "coding-agents", "models", "multi-agent", "orchestration", "cost-optimization", "harness"]
 type: knowledge-note
-sources: ["_raw/processed/2026-11-22_yt-EFGvVCpW9zc_fable-5-2-is-insane-only-if-you-use-it-anthropic-s-way.md", "_raw/processed/2026-12-06_Post by @xsmryze on X.md", "https://code.claude.com/docs/en/advisor (read 2026-12-06)"]
+sources: ["_raw/processed/2026-11-22_yt-EFGvVCpW9zc_fable-5-2-is-insane-only-if-you-use-it-anthropic-s-way.md", "_raw/processed/2026-12-06_Post by @xsmryze on X.md", "https://code.claude.com/docs/en/advisor (read 2026-12-06)", "_raw/processed/2026-12-09_openrouter-state-of-ai-2026.md"]
 agent-created: true
 summary: "AI LABS' nine rules for Claude Fable 5.2, drawn from Anthropic's guidance: start on Opus 5.5, give Fable a testable finish line and a high bar, use it for big, 3D and hardest jobs, as a lead over cheaper workers or a fresh reviewer, prepare unattended runs, switch models only between tasks; checked against Anthropic's own Fable guide."
 source_url: "https://www.youtube.com/watch?v=EFGvVCpW9zc"
@@ -65,6 +65,10 @@ Their framing: people use Fable 5.2 for everything and run out of their usage li
 - Two comparisons from the video:
   - A builder on X gave both models the same one-line prompt for a 3D model. Opus 5.5 finished in 27 minutes; Fable 5.2 took 58 minutes and about seven times the tokens, for the same result.
   - AI LABS built the same feature with both: equally good work, Fable about 58% more expensive.
+- **The market behaves the same way** *(added 2026-12-09, [[State of AI 2026 (OpenRouter)]])*:
+  - Fable 5.2 tops the Artificial Analysis Intelligence Index. Yet of the index's ten best models, only Opus 5.5 and Sonnet 5.5 took more than 1% of OpenRouter's tokens in November. So Fable was under 1%, though in a partial month, since six of the ten launched in November.
+  - Opus 5.5 led all models in spend (14%) and carried 47% of Anthropic's tokens on the platform. Fable reached 6% of Anthropic's tokens.
+  - Developers pay for frontier intelligence, but the model they settle on as the default is Opus, as rule 1 says.
 
 ### 2. Say what finished looks like before it starts
 
@@ -215,6 +219,7 @@ I checked the rules against Anthropic's Fable 5.2 migration and prompting guidan
 - [[Jev Engineering for Coding Agents]] — why routing and sub-agents cost what they cost
 - [[Harness Engineering]] · [[Token Optimization for Claude Code]] · [[Claude Code]]
 - [[Claude Code Mods (RoboNuggets)]] — the Cache Tax mod and the one-hour cache
+- [[State of AI 2026 (OpenRouter)]] — where Fable and Opus 5.5 sit in real 2026 traffic and spend
 - [[Elephant-Goldfish Model (EGM)]] · [[Software Factory with Claude Code (ZazenCodes)]] — fresh vs cheaper reviewers
 - [[How I Prompt AI to Build Good-Looking Demos (Leon Lin)]] · [[Cook]] · [[How to Be More Ambitious with Models (Felix Rieseberg)]] — setting the bar high
 

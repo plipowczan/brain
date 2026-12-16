@@ -5,7 +5,7 @@ enableToc: true
 openToc: true
 tags: ["tool", "ai", "llm", "gateway", "proxy", "cost-optimization", "python", "rust", "open-source"]
 type: tool
-source: "https://github.com/BerriAI/litellm"
+sources: ["https://github.com/BerriAI/litellm", "_raw/processed/2026-12-09_openrouter-state-of-ai-2026.md"]
 agent-created: true
 summary: "Open-source AI Gateway — call 100+ LLM APIs in unified OpenAI format, with cost tracking, load balancing, guardrails and logging; Rust core + Python SDK, self-hostable proxy"
 status-checked: 2026-11-13
@@ -72,7 +72,7 @@ Self-host the proxy via Docker/Helm; images are **cosign-signed** to GHCR. Stabl
 Weak points: the 2026-03-24 supply-chain incident means version hygiene is non-negotiable; the proxy is another stateful service to operate; some gateway features are commercial-licensed, not MIT.
 
 ## Alternatives considered
-- **OpenRouter** — hosted gateway, zero-ops but a third-party dependency and markup; LiteLLM is self-hostable.
+- **[[OpenRouter]]** — hosted gateway, zero-ops but a third-party dependency and markup; LiteLLM is self-hostable. *(Added 2026-12-09, from OpenRouter's own [[State of AI 2026 (OpenRouter)]].)* Its router now picks a provider per request by effective price including cache hits, speed, reliability, rate limits and tool-call quality, not by input price alone. For client data it offers zero data retention (ZDR) and provider allow/block lists. Those are the two things a self-hosted LiteLLM setup has to replace with its own fallback rules and its own choice of providers.
 - **Portkey** — similar gateway feature set, more managed/commercial.
 - **Native provider SDKs** — no abstraction tax, but you re-implement fallback, cost tracking, and key management yourself.
 - **[[Ollama]]** — solves *local* serving, not multi-provider routing; complementary, not a replacement.

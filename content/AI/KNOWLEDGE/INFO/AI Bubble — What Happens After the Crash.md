@@ -5,7 +5,7 @@ enableToc: true
 openToc: true
 tags: ["knowledge", "info", "ai", "economics", "infrastructure", "adoption", "business", "bubbles"]
 type: knowledge-note
-source: "_raw/processed/2026-10-18_yt-sD0RcD9rq_c_the-ai-bubble-will-burst-heres-what-happens-next.md"
+sources: ["_raw/processed/2026-10-18_yt-sD0RcD9rq_c_the-ai-bubble-will-burst-heres-what-happens-next.md", "_raw/processed/2026-12-09_openrouter-state-of-ai-2026.md"]
 agent-created: true
 summary: "Not Unprecedented's AI bubble scenario: financing breaks, infrastructure changes hands, and cheaper inference enables ordinary business automation."
 source_url: "https://www.youtube.com/watch?v=sD0RcD9rq_c"
@@ -43,6 +43,14 @@ This is a summary of the author's scenario, not a prediction that a crash is cer
 9. **Abundant generation makes trust and judgment more valuable.** At [09:43](https://www.youtube.com/watch?v=sD0RcD9rq_c&t=583s), cheaper content also means more disposable material. Provenance, accountability, and deciding what deserves to be made become differentiators; useful AI may disappear into ordinary software.
 10. **Historical survival does not protect every investor.** At [10:55](https://www.youtube.com/watch?v=sD0RcD9rq_c&t=655s), railway financing and the dot-com crash illustrate the separation between lasting infrastructure and failed investments. Analogies explain the proposed mechanism; they do not establish the timing or severity of an AI downturn.
 
+## 📒 Measured so far *(added 2026-12-09)*
+
+[[State of AI 2026 (OpenRouter)]] gives real 2026 numbers for two of the video's points. They come from one developer-heavy API platform, not the whole market:
+
+- **Jevons, measured.** From January to late November 2026, paid tokens on OpenRouter grew 52×, price per token fell 84%, and paid spend still grew 8.4×. For nine months, cheaper inference made more work worth running, as point 8 expects.
+- **Then a stall.** Weekly spend went flat for six weeks from early October while tokens kept rising. It passed its October level only in the last week of November. OpenRouter saw similar stalls in October–November 2025 (about six weeks) and at the end of 2024 (about seven). Both times spend roughly quadrupled over the following four months. In this data a spend plateau has so far been a pause, not a turn.
+- **Prices fell for reasons other than subsidies.** Point 4's scenario (prices rise when investor subsidies stop) is untested, since no crash has happened, not refuted. What the data does show is why prices fell: mostly the shape of the traffic, with caching at 33 points, the move to open-weight models at 28 and more input-heavy agent work at 16. Cheaper new models account for only 3 points. *My reading:* effective price per token could keep falling for a while even if list prices stopped dropping, though the caching gains can't repeat once cache rates are near 100%.
+
 ## ☘️ What I take from this
 
 - I would evaluate an AI workflow by the business task it improves and its total operating cost, rather than by the prominence of its model provider.
@@ -54,6 +62,7 @@ This is a summary of the author's scenario, not a prediction that a crash is cer
 
 - [[AI Trends 2026]] — the wider shift toward operational AI and measurable value.
 - [[AI 70-20-10 Rule]] — people and process changes around an AI deployment.
+- [[State of AI 2026 (OpenRouter)]] — 2026 traffic data: Jevons for nine months, then a six-week spend stall.
 
 ## 🔗 Resources
 

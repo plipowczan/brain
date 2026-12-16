@@ -5,7 +5,7 @@ enableToc: true
 openToc: true
 tags: ["knowledge", "info", "research", "survey", "trends", "ai", "coding-agents", "career", "python", "typescript", "postgres"]
 type: knowledge-note
-sources: ["_raw/processed/2026-12-07_State of Developer Ecosystem 2026 Key Findings.md", "https://blog.jetbrains.com/research/2026/11/state-of-developer-ecosystem-2026/"]
+sources: ["_raw/processed/2026-12-07_State of Developer Ecosystem 2026 Key Findings.md", "https://blog.jetbrains.com/research/2026/11/state-of-developer-ecosystem-2026/", "_raw/processed/2026-12-09_openrouter-state-of-ai-2026.md"]
 agent-created: true
 summary: "JetBrains' 10th developer survey (28,945 devs, 2026): AI agents in most work, ROI tracked by tokens few find useful, 18% see a good job market, Python passes JavaScript, TypeScript tops the Promise Index."
 ---
@@ -40,6 +40,7 @@ What tech managers track vs what they find useful:
 - Token usage is the most common way to measure AI's impact, and the least trusted of the two.
 - **Satisfaction with AI's ROI falls with company size:** more than half of managers at small organizations are satisfied, 34% at large ones.
 - **40%** of managers at organizations that don't measure ROI say they're satisfied anyway.
+- **Tokens aren't even a good cost proxy** *(added 2026-12-09)*. OpenRouter's traffic data for 2026 ([[State of AI 2026 (OpenRouter)]]) shows paid tokens growing 52× while paid spend grew 8.4×, because price per token fell 84%. Of the enterprise accounts that sent more tokens in November than in June, 31% spent the same or less. A rising token count can mean a flat bill, so it measures neither value nor cost well.
 
 ## 👤 Job market and career
 - Just **18%** of developers say job-market conditions in their area are favorable. **Japan** is the outlier at 43%.
@@ -106,6 +107,7 @@ Third year of the index. It combines five-year growth, adoption intent and user 
 - [[Specification-Driven Development]] — specs as the agent's main input
 - [[Token Optimization for Claude Code]] — cutting token use; this survey is a reminder that tokens are a cost, not a value metric
 - [[My career path]] — my own view of the profession, from 2022
+- [[State of AI 2026 (OpenRouter)]] — the same year from API traffic instead of a survey: agents, open-weight models, falling prices
 
 ## 🔗 Resources
 - [State of Developer Ecosystem 2026: Key Findings](https://blog.jetbrains.com/research/2026/11/state-of-developer-ecosystem-2026/) — JetBrains Research blog, 2026-11-10

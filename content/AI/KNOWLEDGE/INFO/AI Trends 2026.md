@@ -7,7 +7,7 @@ tags: ["knowledge", "info", "ai", "trends", "strategy"]
 type: knowledge-note
 agent-created: true
 summary: "2026 AI shift from experimentation to operationalization — agentic AI, reasoning models, EU AI Act, domain-specific models"
-sources: ["_raw/processed/2026-12-07_State of Developer Ecosystem 2026 Key Findings.md"]
+sources: ["_raw/processed/2026-12-07_State of Developer Ecosystem 2026 Key Findings.md", "_raw/processed/2026-12-09_openrouter-state-of-ai-2026.md"]
 ---
 
 # 🗒️ Description
@@ -24,6 +24,7 @@ Przesunięcie od modeli generatywnych jako "mądrych asystentów" w stronę syst
 - Kluczowe wdrożenia: obsługa klienta (bankowość 24/7), marketing (kampanie end-to-end), development (testy, bugi, dokumentacja)
 - **Sukces wymaga "ograniczonej autonomii"** — ścisłe ramy bezpieczeństwa + mechanizmy eskalacji do człowieka
 - **In software development it already happened** *(added 2026-12-07)*: in JetBrains' survey of 28,945 developers (May–July 2026), more than half of employed developers use AI agents in over 60% of their work tasks — [[State of Developer Ecosystem 2026 (JetBrains)]]
+- **Measured on API traffic** *(added 2026-12-09)*: on OpenRouter, agent-like API keys passed human ones in tokens in February 2026. By November they sent 79% of tokens (19% in December 2025) and 54% of spend, but only 21% of requests. IDC's "~50% of AI spending by 2029" is a forecast for the whole market; on this one developer-heavy platform agents already passed half of spend in 2026 — [[State of AI 2026 (OpenRouter)]]
 
 Powiązane: [[Agentic Coding]], [[Agentic Systems]], [[NemoClaw]]
 
@@ -36,6 +37,7 @@ AI, która "myśli" zanim odpowie — **System 2** (wolne, analityczne myślenie
 - Microsoft: przejście od "AI jako narzędzia" do "AI jako partnera"
 - **Koszt inteligencji:** Gemini 3 z rozumowaniem = 160M tokenów vs 7,4M bez rozumowania
 - Trade-off szybkość vs inteligencja → organizacje zarządzają "budżetami rozumowania"
+- **Reasoning in real traffic** *(added 2026-12-09)*: on OpenRouter, reasoning was 59% of agents' output tokens in October 2026. Math and logic is the most expensive text task at \$1.01 per million tokens, more than 6× software implementation, which OpenRouter puts down to frontier models with long reasoning traces — [[State of AI 2026 (OpenRouter)]]
 
 # 🏭 Domain-Specific Models (DSLM)
 
@@ -53,6 +55,12 @@ Korzyści DSLM:
 - Wbudowana zgodność z regulacjami
 
 Gartner: do końca 2026 >50% modeli GenAI enterprise = domain-specific. W sektorach regulowanych 80-90%.
+
+> [!contradiction] Domain-specific models vs one general model
+> Earlier: the end of the "one model for everything" era, with a mass move to domain-specific models; Gartner: by the end of 2026 more than 50% of enterprise GenAI models will be domain-specific (source: Gartner, as cited in this note)
+> New: on OpenRouter in October–November 2026, one general open-weight model (DeepSeek V4.1 Flash 1017) led tokens in 29 of 37 task categories. Specialists led only media (Nano Banana 2 for images, Seedance 2.5 for video) and narrow, high-volume classification (TypeSafe's Jev, 99% data work). The measures differ: models deployed in enterprises vs token share on one developer-heavy aggregator (source: _raw/processed/2026-12-09_openrouter-state-of-ai-2026.md)
+
+The same report shows the "hybrid" part in practice: about 60% of organizations on OpenRouter keep one daily-driver model and send specific workloads to others, and the average paid account used 4.6 models in November — [[State of AI 2026 (OpenRouter)]]
 
 **Architektura hybrydowa** jako standard: foundation model (szerokie zadania) + moduły domenowe (specjalistyczne funkcje).
 
@@ -122,6 +130,11 @@ Polska implementacja: Komisja Rozwoju i Bezpieczeństwa Sztucznej Inteligencji +
 - Satisfaction with AI's ROI falls with company size: more than half of managers at small organizations are satisfied, 34% at large ones.
 - 40% of managers at organizations that don't measure ROI say they're satisfied anyway.
 
+**What usage and spend actually did** *(added 2026-12-09, OpenRouter traffic data — [[State of AI 2026 (OpenRouter)]])*:
+- From January to late November 2026, paid tokens grew 52×, price per token fell 84%, and paid spend grew 8.4×.
+- From early October, spend stayed flat for six weeks while tokens kept growing. OpenRouter's two candidate reasons are tighter AI budgets and ultra-cheap agent models taking demand from pricier ones.
+- Of 2,734 enterprise accounts paying in both June and November, 57% sent more tokens per day in November, and 31% of those spent the same or less.
+
 # 👤 Job Market — nowe role
 
 | Nowa rola | Kluczowe kompetencje |
@@ -159,6 +172,7 @@ Polska implementacja: Komisja Rozwoju i Bezpieczeństwa Sztucznej Inteligencji +
 
 - [[AI Bubble — What Happens After the Crash]] — Not Unprecedented's scenario connecting a financing crash with cheaper infrastructure and wider business adoption; forecasts remain attributed to the video.
 - [[State of Developer Ecosystem 2026 (JetBrains)]] — measured 2026 developer data: agent use, how managers measure AI's ROI, the job market.
+- [[State of AI 2026 (OpenRouter)]] — measured 2026 API traffic: the agent takeover, open-weight vs closed models, and why price per token fell 84%.
 
 - Raporty: Gartner, Forrester, IDC, Deloitte, McKinsey, Cisco
 - EU AI Act — pełna dokumentacja regulacyjna

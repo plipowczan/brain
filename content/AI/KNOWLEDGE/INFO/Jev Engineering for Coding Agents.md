@@ -5,7 +5,7 @@ enableToc: true
 openToc: true
 tags: ["knowledge", "info", "ai", "coding-agents", "harness", "context-engineering", "token-optimization", "cost-optimization", "orchestration"]
 type: knowledge-note
-sources: ["_raw/processed/2026-09-29_Jev-Engineering-for-Coding-Agents.pdf", "_raw/processed/2026-11-19_JustVuggcolibri A hierarchical inference engine for frontier MoE models.md", "_raw/processed/2026-11-22_yt-EFGvVCpW9zc_fable-5-2-is-insane-only-if-you-use-it-anthropic-s-way.md", "_raw/processed/2026-12-06_Post by @xsmryze on X.md", "https://code.claude.com/docs/en/advisor (read 2026-12-06)"]
+sources: ["_raw/processed/2026-09-29_Jev-Engineering-for-Coding-Agents.pdf", "_raw/processed/2026-11-19_JustVuggcolibri A hierarchical inference engine for frontier MoE models.md", "_raw/processed/2026-11-22_yt-EFGvVCpW9zc_fable-5-2-is-insane-only-if-you-use-it-anthropic-s-way.md", "_raw/processed/2026-12-06_Post by @xsmryze on X.md", "https://code.claude.com/docs/en/advisor (read 2026-12-06)", "_raw/processed/2026-12-09_openrouter-state-of-ai-2026.md"]
 agent-created: true
 summary: "Diogo Almeida's (TypeSafe) harness thesis: design a coding agent as if there were no KV cache — typed state, per-query context, routing priced per context rebuild"
 ---
@@ -17,6 +17,8 @@ summary: "Diogo Almeida's (TypeSafe) harness thesis: design a coding agent as if
 A 12-page working note (September 2026) that synthesizes design notes by **Diogo Almeida**, founder and CEO of **TypeSafe AI**, on how to build a coding agent around **Jev**, TypeSafe's decision model. The PDF is an independent compilation: it says it is not affiliated with or endorsed by TypeSafe, and the design notes reached the compiler second-hand. I archived it in `_raw/processed/`.
 
 **What Jev is** (checked against launch coverage, not just the PDF): TypeSafe announced it on 2026-09-15 after two years in stealth, with \$40M in funding. Jev is a "System One" model. You hand it a piece of state plus a list of typed questions, and it returns typed answers — a choice from a set you supplied, a score on a rubric, or a yes/no — each with a calibrated probability. It generates the whole output in one parallel pass, which is where the quoted 70–500 ms latency comes from. It is not a code-writing model. It is a decision layer that sits next to one. The yes/no answer type really is spelled `noul`. I first took it for a typo in the PDF, but [[Laya]]'s Jev-compatible server and [[Drex]]'s demo both use the same name. *(Corrected 2026-10-01.)*
+
+**How it's used in practice** *(added 2026-12-09)*: OpenRouter's 2026 report names TypeSafe as a specialist model maker. 99% of Jev's tokens on the platform fall into the data category, as quick classification reads, which fits the "System One" decision role rather than code writing — [[State of AI 2026 (OpenRouter)]].
 
 The thesis in one line: **a coding agent is a while loop around a model, and the loop is not where the leverage is. The leverage is in what the loop puts in front of the model on every turn.**
 
@@ -35,6 +37,7 @@ The thesis in one line: **a coding agent is a while loop around a model, and the
 - [[Claudex Loop]] — cross-model review, one of the background patterns
 - [[Claude Code]] — the harness I actually run; several of these ideas already exist in it in weaker form
 - [[Claude Code Advisor]] — Claude Code's built-in "consult a stronger model" tool, priced against this note's arithmetic
+- [[State of AI 2026 (OpenRouter)]] — 2026 market data: cache rates, input-heavy agent traffic, Jev's footprint, and ZDR and provider controls as routing policy
 - [[Fable 5.2 — Nine Rules for Using It (AI LABS)]] — field numbers for the routing arithmetic (lead-and-workers at 1.7× Opus on a small job) and a counter-claim on how often agents delegate
 - [[Drex]] · [[Laya]] — the two challengers. Drex (Nace.ai, under 10B) claims #1 on Decision Index 0.2, 1.15 points ahead of Jev. Laya is an open-source, Jev-compatible encoder engine that answers in 33 ms, but you have to fine-tune it. Both say Jev's probabilities are overconfident.
 - [[colibri]] — a third Jev-compatible `/v1/systemone` server, this time inside a local inference engine for large MoE models. A Jev client switches by changing `TYPESAFE_BASE_URL`, and the two official Jev SDKs are tested unmodified against `coli serve`. It answers either with any chat model it runs, by scoring each option (four questions about one document came back 5.7× faster than generating the answers), or natively with Laya, GLiNER2.5-Decide and Clef. *(Added 2026-11-19.)*
@@ -46,6 +49,14 @@ The thesis in one line: **a coding agent is a while loop around a model, and the
 The KV cache is why agents are built as **append-only transcripts**. Reusing a cached prefix is cheap. Changing anything early in the context invalidates the cache and forces the model to reprocess everything after it. That one economic fact shapes almost every agent design decision, usually without anyone saying so. The notes call it **the tyranny of the KV cache**.
 
 Imagine the cache away and two things happen. A state-explicit design becomes possible, where context is **assembled per turn rather than accumulated**. And it becomes clear why intuitively right ideas, like routing easy work to a cheap model, fail in practice.
+
+**The market went the other way** *(added 2026-12-09)*. OpenRouter's 2026 traffic data ([[State of AI 2026 (OpenRouter)]]) shows how much the cache now sets the price:
+- 99% of agentic tokens are input.
+- Agentic keys read 91% of their input from cache in November 2026 (55% a year earlier). Providers raced their median agentic cache rate from 55% to 91%.
+- An uncached input token costs nearly 8× a cached one on average, and output 28×.
+- Caching accounts for 33 of the 84 points by which the platform's price per token fell in 2026.
+
+So the "tyranny" got stronger in 2026, not weaker. *My arithmetic, not from either source:* a context assembled fresh each turn is billed as uncached input, so at an 8× discount for cached reads it has to be several times smaller than the accumulated transcript to cost less, not merely smaller. That raises the bar for the per-turn design. It doesn't remove the quality argument (query-aware context instead of blind accumulation).
 
 The four starting assumptions:
 
@@ -115,6 +126,7 @@ With a plausible session shape of X = 0.65, Y = 0.12, Z = 0.23: **pure Opus 4.15
 - [[Fable 5.2 — Nine Rules for Using It (AI LABS)]] reports a Fable lead with cheaper workers costing about **1.7× Opus alone on a small feature**, because the lead rereads everything to check it. That is this arithmetic at work: one team's test, but the direction the notes predict.
 - Anthropic's Fable 5.2 guide adds two switch costs the notes don't price. Prompt caches are scoped to one model. And no earlier model reads Fable 5.2's thinking blocks, so the first turn after a switch rereads the conversation at full price and runs without Fable's reasoning.
 - *(Added 2026-12-06.)* Claude Code's **advisor** is a third shape, neither a switch nor a hand-off: the main model keeps the session (switching the advisor on doesn't invalidate its cache), and a stronger model is consulted at big decisions. Per the docs, each consultation processes the full transcript anew, uncached, at the advisor's rates. In this note's terms the advisor pays the frontier reread on every call (a large-X term per consultation), so it wins when consultations are few and the session short, and loses as both grow. A popular X post's setup ("Sonnet builds, Haiku explores, Opus advises") pairs it with read-only Haiku explorers, which is the narrow-brief, compact-answer routing this note says does pay. Details: [[Claude Code Advisor]].
+- *(Added 2026-12-09.)* **The list prices have moved; the shape hasn't.** Claude Opus 5.5 lists at \$4 input / \$20 output per million tokens ([[State of AI 2026 (OpenRouter)]]), against the notes' \$5 / \$25. *My reading:* Opus's own output-to-input ratio is still 5:1. The report gives no current Sonnet list price, so I can't redo the routed path, and whether the comparison still holds stays open.
 
 ## 🧩 Where tokens actually go
 
@@ -217,6 +229,11 @@ Routing today is framed around difficulty and cost. The notes add a third axis: 
 | Proprietary research code | custom | excludes named vendors |
 
 Once routing is policy-driven, preferences like "avoid vendor X for our own model research" become **configuration rather than discipline**.
+
+**What it looks like in a product today** *(added 2026-12-09, from [[State of AI 2026 (OpenRouter)]])*. Hosted routers already offer the policy layer:
+- **[[OpenRouter]] guardrails:** zero data retention (ZDR), model allow/block lists, provider allow/block lists and, rarely, data-region pinning. Large organizations put ZDR in 37% of their guardrails, and accounts with ZDR on send 22% of all spend there.
+- **The trust axis is real.** In November, 50 providers served one open-weight model (DeepSeek V4.1 Flash 1017) at effective prices 17× apart. "Which provider sees this prompt" is a choice made on every request.
+- **The gap** *(my reading; the report doesn't say how fine-grained the guardrails are)*. The report describes guardrails per account and per key. Nothing in it routes by subtask, so the file-sensitivity routing in the table above still needs the harness.
 
 ### Background processing on shared retrieval
 

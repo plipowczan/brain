@@ -5,7 +5,7 @@ enableToc: true
 openToc: true
 tags: ["knowledge", "info", "ai", "claude-code", "token-optimization", "cost-optimization", "context-engineering"]
 type: knowledge-note
-sources: ["_raw/processed/2026-04-20_stop-burning-tokens.md", "_raw/processed/2026-11-20_mksglucontext-mode Context window optimization for AI coding agents. Sandboxes tool output (98% reduction), persists session memory, and   enforces routing across 17 platforms via MCP + hooks.md", "_raw/processed/2026-11-22_yt-EFGvVCpW9zc_fable-5-2-is-insane-only-if-you-use-it-anthropic-s-way.md"]
+sources: ["_raw/processed/2026-04-20_stop-burning-tokens.md", "_raw/processed/2026-11-20_mksglucontext-mode Context window optimization for AI coding agents. Sandboxes tool output (98% reduction), persists session memory, and   enforces routing across 17 platforms via MCP + hooks.md", "_raw/processed/2026-11-22_yt-EFGvVCpW9zc_fable-5-2-is-insane-only-if-you-use-it-anthropic-s-way.md", "_raw/processed/2026-12-09_openrouter-state-of-ai-2026.md"]
 agent-created: true
 summary: "Curated list of 10 open-source tools that reduce Claude Code token usage by 40–98% — proxies, context sandboxes, CLAUDE.md templates, code graphs"
 ---
@@ -44,6 +44,15 @@ The tools above cut tokens per call. [[Fable 5.2 — Nine Rules for Using It (AI
 - **Sub-agents.** Fable starts them readily when instructions invite it, and they can become a large share of a session's cost. State what a sub-agent costs (Anthropic: in the sub-agent tool's description), and keep lead-and-workers for big parallel jobs: AI LABS measured about 1.7× Opus alone on a small feature.
 - **Model switches.** The prompt cache belongs to one model, so the first message after a switch rereads the whole conversation at full price. Switch between tasks, after `/compact` or in a fresh session. This is the cache cost the Cache Tax mod in [[Claude Code Mods (RoboNuggets)]] warns about.
 
+## 🧩 The cache is the biggest lever *(added 2026-12-09)*
+OpenRouter's traffic data for 2026 ([[State of AI 2026 (OpenRouter)]]) shows what a token cutter is up against. These are platform-wide averages across many models, not Claude Code measurements:
+- **Price ratio.** An uncached input token costs nearly **8×** a cached one, and an output token **28×**. Rereading context from cache is the cheapest thing an agent does.
+- **Agents are mostly rereading.** 99% of agentic tokens are input, the average agentic request carries about 86,000 tokens, and agentic keys send **94 input tokens per output token**.
+- **Agents already hit the cache.** Agentic keys read **91% of their input from cache** in November 2026, up from 55% a year earlier; human keys were at 27%.
+- **Caching cut the price more than anything else.** Of the 84% fall in OpenRouter's blended price per token in 2026, caching accounts for 33 points. Cheaper new models account for 3.
+
+*My reading, not the report's:* a tool that cuts input tokens which would have been cached anyway saves less than its headline percentage suggests. A tool that **breaks the cache**, by rewriting early context or changing the prefix each turn, can cost more than it saves. Output compression ([[Caveman]]) and keeping fresh, uncached material out of context ([[Context Mode]], RTK) work on the expensive buckets. Keeping the prefix stable (`CLAUDE.md`, tool list, model) protects the cheap one. Fewer tokens is the wrong target; fewer uncached and output tokens is the right one.
+
 ## ☘️ Reasoning for me
 - My [[Agentic Systems]] and [[Qamera AI]] Claude Code sessions regularly exceed 200k context — the most sensible bets are **code graph** (Token Savior, Claude Context) + **CLAUDE.md hygiene** (Claude Token Efficient).
 - [[Context Mode]] (SQLite sandbox) fits log and GitHub API ingest scenarios perfectly — slots into [[Context Engineering]] as another layer.
@@ -62,5 +71,6 @@ The tools above cut tokens per call. [[Fable 5.2 — Nine Rules for Using It (AI
 - [[billion-context]] — model-driven reversible context compression via proxy
 - [[Fable 5.2 — Nine Rules for Using It (AI LABS)]] — model, effort, sub-agents and model switches as cost levers
 - [[State of Developer Ecosystem 2026 (JetBrains)]] — how companies use token counts to measure AI's payoff, and how far managers trust them
+- [[State of AI 2026 (OpenRouter)]] — market data on cache rates, input/output ratios and what drove the 84% fall in price per token
 ---
 Template: [[templates/knowledge_note_info]]
