@@ -7,7 +7,7 @@ tags: ["project", "ai", "saas", "product", "qamera"]
 type: basic-note
 agent-created: true
 agent-reviewed: 2026-12-07
-sources: ["_raw/processed/2026-12-07_2026-12-07-research-website-copywriting-ai-seo.md"]
+sources: ["_raw/processed/2026-12-07_2026-12-07-research-website-copywriting-ai-seo.md", "_raw/processed/2026-12-11_startup_technical_guide_genmedia.pdf"]
 summary: "AI-powered virtual photo studio for e-commerce — B2B SaaS by 200IQ Labs"
 ---
 # Qamera AI
@@ -64,6 +64,16 @@ Primary niche: swimwear & lingerie brands (high sizing complexity, ad censorship
 - **A limit on "language of money".** The value-selling rule above anchors every artifact to a profit number. The research adds where that number may come from: time-to-publish or cost-per-image figures only where a customer measured them; conversion or return-rate claims need the customer's data, a period and a named or described store, or they are labelled customer-reported. The research found no independent study of AI product photography and conversion, so no conversion-lift promises (#7, #13, #41).
 - **Proof and tests.** Real before/after pairs from named brands, with permission and labelled as AI-generated; a free sample on the buyer's own product is proof and risk reversal in one (#7). First-party test data with method and date (quality across garment types, turnaround, cost per image vs a studio shoot) is what AI answers can cite (#36). Tests go on value proposition, offer, proof and pricing presentation, measured on activation (first successful generation), not sign-up clicks (#10).
 
+## 🎬 Generation pipeline — patterns from Google's generative-media guide
+
+*Added 2026-12-11 from [[Generative Media Startup Technical Guide (Google Cloud)]] (July 2026). The guide never mentions Qamera: the agent drew this mapping while ingesting the guide, and none of it is decided or built.*
+
+- **Automated QA before the customer sees an image.** A judge model checks each output against the prompt and the style rules. A rubric autorater turns the prompt into yes/no questions (for example: is the garment there, is the background clean, is there no stray text?) and scores each one. A failure goes to an optimizer step that rewrites the prompt and generates again. After **at most three retries** the job stops, logs the fault and lands in a human review queue. It would fit the async job pipeline above as a "needs review" state next to the compare-and-swap transitions. Open question for the credit ledger: does a reservation cover the retries, or only one generation?
+- **Cheap previews, paid renders.** Users already select, compare and approve. The guide's point is to make the preview cheap (low resolution, a faster model) and run the 4K render or the video only after approval. That maps onto the 3–12-credit tiers: previews at the bottom of the scale, the full render as the charged step.
+- **The same model across shots without fine-tuning.** The guide's "brand arcade" blueprint puts one character into many outfits and locations from 3–5 reference images on Nano Banana Pro, and the guide says Gemini Image (the Nano Banana family) takes up to 14 reference images per request. That is the virtual-mannequin and scenery job. Gemini is already in the stack for analysis, so Nano Banana Pro is a candidate to test next to [[BytePlus Seedream]] for it.
+- **Store the recipe, not just the image.** Keep the prompt template, the exact model version, hashes of the reference images and the style settings with every output, so a customer's session can be regenerated later without drift. That also helps when a provider re-routes a retired model ID to a newer model, as [[Google Gemini]] now does.
+- **Provenance next to the IPTC tag.** Google's models embed SynthID and Google supports C2PA. The marketing-site section above already plans the IPTC DigitalSourceType tag; all three marks should survive the pipeline and the platform exports.
+
 ## 🔗 Links
 - [[About]] — my role
 - [[PLSoft]] — my consulting practice (separate entity)
@@ -75,3 +85,4 @@ Primary niche: swimwear & lingerie brands (high sizing complexity, ad censorship
 - [[Dev Libraries & Build Tools]] (Zod, Playwright, Vitest, Pino) · [[Marketing, Sales & Publishing SaaS]] (Keystatic, Meta Ads)
 - [[AI UX Design Tools]] — design skills for the product and marketing site; UI UX Pro Max's SaaS patterns plus Impeccable fit this Next.js + shadcn stack
 - [[Writing Website Copy — Research Overview]] — the 2026-12-07 website-copy research; for this product see [[Website Copy by Site Type]] (#12–14), [[Website Copy by Page Type]] (#20, #46–48) and [[SEO and GEO for Website Copy]]
+- [[Generative Media Startup Technical Guide (Google Cloud)]] — Google's architecture for media apps: judge loop with a retry budget, preview/render split, recipe versioning, SynthID/C2PA

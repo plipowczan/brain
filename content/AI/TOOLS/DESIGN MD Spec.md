@@ -5,7 +5,7 @@ enableToc: true
 openToc: true
 tags: ["tool", "ai", "design", "coding-agents", "specs", "design-systems", "google", "open-source"]
 type: tool
-sources: ["_raw/processed/2026-05-19_google-labs-codedesign.md A format specification for describing a visual identity to coding agents. DESIGN.md gives agents a persistent, structured understanding of a design system.md", "_raw/processed/2026-12-04_designlang.md"]
+sources: ["_raw/processed/2026-05-19_google-labs-codedesign.md A format specification for describing a visual identity to coding agents. DESIGN.md gives agents a persistent, structured understanding of a design system.md", "_raw/processed/2026-12-04_designlang.md", "_raw/processed/2026-12-11_startup_technical_guide_genmedia.pdf"]
 agent-created: true
 summary: "Google Labs format spec — DESIGN.md combines YAML design tokens with markdown rationale so coding agents have a persistent, structured grasp of a design system"
 status-checked: 2026-11-13
@@ -74,6 +74,8 @@ Output is structured JSON — agents can act on it directly. WCAG contrast ratio
 
 Solves the "every agent reinvents your design system" problem. One file in the repo root, every agent (Claude Code, Cursor, Codex) gets the same persistent visual identity. Sits next to `AGENTS.md` / `CLAUDE.md` as another well-known agent-readable file.
 
+**Where the format lives at Google.** DESIGN.md started in Google Stitch, Google's AI design canvas ([[Awesome Design MD]]). Google's July 2026 startup guide ([[Generative Media Startup Technical Guide (Google Cloud)]]) lists two Stitch features side by side: DESIGN.md support for extracting a design system, and a Stitch MCP server that connects Stitch to developer workflows. Whether the MCP server passes the DESIGN.md on to a coding agent, the guide doesn't say, and no note here records trying it.
+
 Component tokens supported: `backgroundColor`, `textColor`, `typography`, `rounded`, `padding`, `size`, `height`, `width`. Variants (hover, active, pressed) are separate entries with related key names.
 
 ## Reasoning for
@@ -99,7 +101,8 @@ When you have an actual brand to enforce across agent-generated UIs. Pairs with 
 - [[UX Pilot]], [[UX RULER]], [[Open Design]] — UX generation tools
 - [[Claude Code]] — host agent
 - Frontend Design — skill that consumes these tokens
-- [[AI UX Design Tools]] — broader landscape
+- [[AI UX Design Tools]] — broader landscape, including Google Stitch
+- [[Generative Media Startup Technical Guide (Google Cloud)]] — Stitch's DESIGN.md extraction and MCP server, as Google describes them
 
 ---
 Template: [[templates/tool]]

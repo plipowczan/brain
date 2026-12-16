@@ -5,7 +5,7 @@ enableToc: true
 openToc: true
 tags: ["knowledge", "info", "ai", "video", "image-generation", "workflow", "ads"]
 type: knowledge-note
-sources: ["_raw/processed/2026-05-09_Post LinkedIn GPT Image 2 Seedance.md", "_raw/processed/2026-11-22_How I prompt AI to build good looking demos.md", "_raw/processed/2026-11-26_Claude Motion Graphics - Guide.pdf", "_raw/processed/2026-11-26_Claude Motion Graphics Pack (everything).zip"]
+sources: ["_raw/processed/2026-05-09_Post LinkedIn GPT Image 2 Seedance.md", "_raw/processed/2026-11-22_How I prompt AI to build good looking demos.md", "_raw/processed/2026-11-26_Claude Motion Graphics - Guide.pdf", "_raw/processed/2026-11-26_Claude Motion Graphics Pack (everything).zip", "_raw/processed/2026-12-11_startup_technical_guide_genmedia.pdf"]
 agent-created: true
 summary: "Storyboard-driven AI video ad workflow: GPT Image 2 generates a frame-by-frame storyboard, Seedance 2 turns each frame into a clip"
 ---
@@ -73,6 +73,23 @@ Two rules from his failures: the video model keeps only text it was shown in a k
 
 **Code vs video model on the same product:** he built a luxury steel watch both ways. The code-only version had flat light and steel that looked like plastic; the Kling 4.0 version looked filmed. That matches Leon Lin's caveat above: code-built scenes look weaker than real or generated imagery, and for metal, glass and skin the gap is too wide. His 20-second ad cost about 790 credits in total, about 330 of them in the final cut, and 29 takes for 6 shots.
 
+## 🧩 Google's version: a Director Agent, then Veo
+
+Added 2026-12-11 from [[Generative Media Startup Technical Guide (Google Cloud)]], Google's July 2026 guide for startups. Its "autonomous storyboarding" blueprint is this workflow with an agent in charge and Google's models throughout:
+
+1. **The Director Agent** (Gemini, built with [[Agent Development Kit (ADK)]]) reads the script and breaks it into a structured array of shots.
+2. **One Veo prompt per shot**, compiled from a fixed template: `[Cinematography] + [Subject] + [Action] + [Context] + [Style & Ambiance]`. The agent also pulls the dialogue and sound-effect cues out of the script and maps them to timestamps.
+3. **Preview:** an image model (Nano Banana) draws one storyboard frame per shot, and the user approves them. It is the same checkpoint as reviewing the GPT Image 2 grid above, frame by frame.
+4. **Render:** each approved frame goes to Veo as the **first frame**, with the shot's prompt and audio cues. Veo makes the clip with dialogue and ambient sound built in, so there is no separate sound pass.
+5. **Assembly:** the app joins the clips in the order of the shot array.
+
+What it adds to the versions above:
+
+- **The approver can be a model.** In the blueprint the user approves the frames. The guide's cost chapter adds that the expensive render can also start when a Gemini judge approves the sequence, and its QA chapter describes that judge for generated assets: a rubric, a retry budget (three attempts in its example), then a person.
+- **Sound in the same step.** Veo generates synchronized dialogue and ambient sound with the clip, so the guide's pipeline has no separate sound step.
+
+It is Google's design; no note here records running it. Veo's place in Google's lineup has also changed since July: see the contradiction callout in [[Google Gemini]].
+
 ## 📖 Further reading
 
 - [[Awesome Nano Banana Pro Prompts]] — prompt library for Google Nano Banana Pro (alternative image model)
@@ -80,6 +97,7 @@ Two rules from his failures: the video model keeps only text it was shown in a k
 - [[How I Prompt AI to Build Good-Looking Demos (Leon Lin)]] — generated reference images as the target for a code-built 3D world, stills before the render
 - [[Open Design]] — bundles the same stack: gpt-image-2 + Seedance 2.0 + HyperFrames as built-in media generation with a prompt gallery (93 prompts)
 - [[Claude Motion Graphics in Three Levels (Samin Yasar)]] — keyframe stills joined by first/last-frame shots, with a model comparison; [[Higgsfield]] — the platform he ran them on
+- [[Generative Media Startup Technical Guide (Google Cloud)]] — Google's agent-run version: Director Agent, Nano Banana storyboard frames, Veo with the approved frame as first frame
 
 ---
 Template: [[templates/knowledge_note_info]]

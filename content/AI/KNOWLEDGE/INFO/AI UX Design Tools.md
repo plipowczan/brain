@@ -6,7 +6,7 @@ openToc: true
 tags: ["knowledge", "info", "ai", "ux", "design", "product"]
 type: knowledge-note
 agent-created: true
-sources: ["_raw/processed/2026-11-22_How I prompt AI to build good looking demos.md", "_raw/processed/2026-12-02_Nutlopehallmark Anti-AI-slop design skill for Claude Code, Cursor, and Codex.md", "_raw/processed/2026-12-04_designlang.md", "_raw/processed/2026-12-06_juliobszskills An agent skill that builds award-caliber websites from one line.md", "_raw/processed/2026-12-06_JCodesMoreai-website-cloner-template Clone any website with one command using AI coding agents.md", "_outputs/answers/2026-12-07_skills-for-company-website-design-and-copy.md", "_raw/processed/2026-12-07_2026-12-07-research-website-copywriting-ai-seo.md"]
+sources: ["_raw/processed/2026-11-22_How I prompt AI to build good looking demos.md", "_raw/processed/2026-12-02_Nutlopehallmark Anti-AI-slop design skill for Claude Code, Cursor, and Codex.md", "_raw/processed/2026-12-04_designlang.md", "_raw/processed/2026-12-06_juliobszskills An agent skill that builds award-caliber websites from one line.md", "_raw/processed/2026-12-06_JCodesMoreai-website-cloner-template Clone any website with one command using AI coding agents.md", "_outputs/answers/2026-12-07_skills-for-company-website-design-and-copy.md", "_raw/processed/2026-12-07_2026-12-07-research-website-copywriting-ai-seo.md", "_raw/processed/2026-12-11_startup_technical_guide_genmedia.pdf"]
 summary: "Hub for AI-driven UX/product design tools — methodology skills (UX RULER) and generative design platforms (UX Pilot)"
 agent-reviewed: 2026-12-07
 ---
@@ -35,6 +35,7 @@ In practice the sensible stack is: **UX RULER** for decisions and product memory
 - [[designlang]] — reads a live site's design system into tokens and verifies AI-made UI against a brand file (MIT CLI)
 - [[Awwwards Skill]] — juliobsz's `/awwwards` (MIT): one line in, a concept-led site out (three scored concepts, `DESIGN.md`, GSAP/Lenis/WebGL), looped on real-browser screenshots and a blind critic until every rubric category reaches 8/10; `/jury` scores any site like an Awwwards jury
 - [[AI Website Cloner Template]] — starting from an existing site instead of a prompt: a Next.js + shadcn template whose `/clone-website` skill rebuilds a live site as editable code and proves it with matched screenshots (migrations, lost source code)
+- **Google Stitch** (no note yet; [stitch.withgoogle.com](https://stitch.withgoogle.com/)) — Google's output-first design canvas, the home of the [[DESIGN MD Spec|DESIGN.md]] format. Plain language in, interactive hi-fi prototypes out ("vibe design": you describe the business goal, not the screens). It has an infinite canvas, real-time voice critique, an agent manager for exploring several ideas in parallel, DESIGN.md for extracting a design system, and a Stitch MCP server for developer workflows. This is Google's own description, from its July 2026 guide ([[Generative Media Startup Technical Guide (Google Cloud)]]); no note here records using Stitch.
 
 ## 🧩 Feature comparison
 

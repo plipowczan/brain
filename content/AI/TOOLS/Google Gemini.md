@@ -5,6 +5,7 @@ enableToc: true
 openToc: true
 tags: ["tool", "ai", "llm", "multimodal", "image-understanding", "google", "api"]
 type: tool
+sources: ["_raw/processed/2026-12-11_startup_technical_guide_genmedia.pdf"]
 agent-created: true
 agent-reviewed: 2026-11-13
 summary: "Google's multimodal LLM family — strong image understanding, large context, and image generation (Nano Banana); used for vision/analysis and idea generation across my AI pipelines"
@@ -31,9 +32,29 @@ Google's multimodal large-language-model family, accessed via the Gemini API (an
 - **Multimodal input** — reason over text + images (and more) in a single call; strong at vision/analysis tasks.
 - **Large context window** — 1M tokens on the Gemini 4 models; long documents and many-image prompts in one request.
 - **Image generation** — Nano Banana 2.1 (`gemini-nano-banana-2.1`, GA 2026-10-06) is the newest; Nano Banana Pro (`gemini-3-pro-image`) is still listed as stable; Nano Banana 2 (`gemini-3.1-flash-image`) is deprecated in favour of 2.1, with no shutdown date yet. Imagen 4 shut down on 2026-08-17; video now comes from Gemini Omni Flash.
+
+> [!contradiction] Is Veo still a separate video model?
+> Earlier: video now comes from Gemini Omni Flash (source: status check 2026-11-13, https://aistudio.google.com/docs/changelog)
+> New: Veo is "a dedicated video generation model", 4/6/8-second clips up to 4K with native audio, listed next to Gemini Omni and Omni Flash (source: _raw/processed/2026-12-11_startup_technical_guide_genmedia.pdf)
+> Context: the guide was written in July 2026, before the status check, so "New" here means newly ingested, not more recent. The two claims may not even conflict, since the status check may have meant the Gemini API and the guide covers Google Cloud as a whole. Check Veo's model page before building on it.
+
 - **Speech** — Gemini 3.8 Flash TTS and Flash-Lite TTS (GA 2026-09-22), Gemini 3.8 Live for low-latency voice, Gemini 3.5 Transcribe.
 - **Tool/function calling & structured output** — for pipeline integration. Computer Use went GA on 2026-10-30.
 - **Access paths** — Gemini API + Google AI Studio for prototyping; Gemini Enterprise Agent Platform (formerly Vertex AI) for production Google Cloud integration.
+
+### Generative media, as Google's startup guide describes it (July 2026)
+
+*Added 2026-12-11 from [[Generative Media Startup Technical Guide (Google Cloud)]]. Everything in this section is as of that guide, so older than the status check above. It is Google describing its own models.*
+
+- **Gemini Image (Nano Banana):** accurate, multilingual text inside images, characters and objects kept consistent across scenes, grounding in Google Search, and **up to 14 reference images** per request, combined or edited while keeping their characteristics.
+- **Gemini Omni:** any input to video for now, strongest at **conversational video editing** over several turns.
+- **Veo:** 4, 6 or 8-second clips up to 4K, with native synchronized audio (dialogue, effects, ambience), reference images for consistency and exact first and last frames (see the callout above).
+- **Lyria:** music with structure set by timestamps, vocals in eight languages, 30-second clips or songs up to about 3 minutes.
+- **Gemini Audio:** TTS with one or several speakers, style, accent and pace by prompt; speech translation across 70+ languages that keeps the speaker's intonation; Gemini Live for low-latency voice and vision agents, with a Live Avatar feature.
+- **Genie:** a world model for explorable 720p worlds at 20–24 fps, only through Google's own app.
+- **Gemini as orchestrator and judge:** in the guide's architecture a Gemini model is the main agent and calls the media models as tools ([[Agent Development Kit (ADK)]]). As "Gemini-as-a-judge", next to a Gecko-based rubric autorater, it also checks their output against the prompt and the brand rules, with a retry budget (the guide's example: three attempts) before a person checks.
+- **Explicit context caching:** cache a large brand book, a long script or a reference-image library once. Cached tokens are billed at a **90% discount**, plus storage fees, and only the new instructions pay full price.
+- **AI Studio extras:** "Get Code" exports a tested prompt configuration as Python, Node.js or Go on the `google-genai` SDK. The Build tab ([ai.dev/apps](https://ai.dev/apps)) is an agentic coding environment powered by [[Google Antigravity]].
 
 ### Things that changed in 2026 and bite pipelines
 
@@ -69,6 +90,7 @@ Gemini covers the vision-heavy and ideation parts of my pipelines. In [[Qamera A
 - 🧪 [Google AI Studio](https://aistudio.google.com/)
 - 🍌 [[Awesome Nano Banana Pro Prompts]] — image-gen prompting
 - ☁️ [Gemini Enterprise Agent Platform (formerly Vertex AI)](https://cloud.google.com/products/gemini-enterprise-agent-platform)
+- 🎬 [[Generative Media Startup Technical Guide (Google Cloud)]] — Google's July 2026 guide to building media apps on these models: orchestration, judge loops, preview/render split, provenance
 
 ---
 Template: [[templates/tool]]
