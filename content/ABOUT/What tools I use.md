@@ -5,8 +5,8 @@ enableToc: true
 openToc: true
 tags: ["tools", "about"]
 type: basic-note
-agent-reviewed: 2026-04-09
-summary: "Personal toolstack: Claude Code, Cursor, Make, n8n, ClickUp, Obsidian, and infrastructure tools"
+agent-reviewed: 2026-12-11
+summary: "Personal toolstack: Claude Code, Cursor, Make, n8n, an agent-run task registry, Obsidian, and infrastructure tools"
 ---
 # What tools I use
 
@@ -25,8 +25,10 @@ summary: "Personal toolstack: Claude Code, Cursor, Make, n8n, ClickUp, Obsidian,
 
 ## Productivity
 ### Task management
-[[BUSINESS/TOOLS/ClickUp]]
+[[PROJECTS/AGENTIC-SYSTEMS/agentic-ai-private]] — task registry in my agent system
 [[LIFE/TOOLS/Microsoft To Do]]
+
+Previously: [[BUSINESS/TOOLS/ClickUp]] — my tasks moved out of it on 2026-09-08; it is now switched off
 
 ### Notes
 [[LIFE/TOOLS/Obsidian]]

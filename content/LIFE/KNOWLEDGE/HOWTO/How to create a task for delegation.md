@@ -5,6 +5,7 @@ enableToc: true
 openToc: true
 tags: ["knowledge", "howto", "delegation"]
 type: knowledge-note
+agent-reviewed: 2026-12-11
 summary: "Four elements of a delegatable task: description, definition of done, single owner, and due date."
 ---
 
@@ -33,7 +34,7 @@ A well-defined task has:
 ## 🔗 Related
 - [[Eisenhower Matrix]] — framework for deciding which tasks deserve time and priority before delegating
 - [[Microsoft To Do]] — task management tool for tracking delegated items
-- [[ClickUp]] — project management tool used to assign and track delegated tasks
+- [[ClickUp]] — the project management tool I used to assign and track delegated tasks; my tasks moved out of it on 2026-09-08 into the task registry of [[agentic-ai-private]]
 
 ---
 Template: [[templates/knowledge_note_how_to]]

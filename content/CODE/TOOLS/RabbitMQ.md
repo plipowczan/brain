@@ -6,6 +6,7 @@ openToc: true
 tags: ["tool", "message-queue", "broker", "amqp", "async", "infrastructure"]
 type: tool
 agent-created: true
+agent-reviewed: 2026-12-11
 summary: "Mature message broker (AMQP) for reliable async job pipelines — the queue behind Qamera AI's HTTP-variant generation pipeline"
 homepage: "https://www.rabbitmq.com/"
 ---
@@ -36,7 +37,7 @@ docker run -p 5672:5672 -p 15672:15672 rabbitmq:management   # broker + web UI
 
 ## Reasoning for
 
-RabbitMQ is the queue at the heart of [[Qamera AI]]'s asynchronous image-generation pipeline — but used in a deliberate **HTTP variant**: the web app publishes a `run_due` message to RabbitMQ, a thin Node worker on [[Hetzner]] consumes it and enforces platform/per-account limits, then calls *back into the web app over authenticated HTTP* to do the actual generation. This keeps the heavy domain logic in the [[Next.js]] app (and out of the worker), while RabbitMQ provides the durable hand-off, retries, and dead-letter alerting (wired to [[ClickUp]] + email) that a credit-charging pipeline needs. I reached for RabbitMQ over [[Redis]] here precisely because lost or double-processed jobs would mean mischarged credits — the stronger acking/DLQ semantics earn their keep.
+RabbitMQ is the queue at the heart of [[Qamera AI]]'s asynchronous image-generation pipeline — but used in a deliberate **HTTP variant**: the web app publishes a `run_due` message to RabbitMQ, a thin Node worker on [[Hetzner]] consumes it and enforces platform/per-account limits, then calls *back into the web app over authenticated HTTP* to do the actual generation. This keeps the heavy domain logic in the [[Next.js]] app (and out of the worker), while RabbitMQ provides the durable hand-off, retries, and dead-letter alerting (by email; the alerts to [[ClickUp]] are switched off, noted 2026-12-11) that a credit-charging pipeline needs. I reached for RabbitMQ over [[Redis]] here precisely because lost or double-processed jobs would mean mischarged credits — the stronger acking/DLQ semantics earn their keep.
 
 ## Alternatives considered
 
