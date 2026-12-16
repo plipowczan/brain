@@ -5,7 +5,7 @@ enableToc: true
 openToc: true
 tags: ["knowledge", "info", "business", "sales", "outbound", "lead-generation", "linkedin", "agents", "prompts", "automation", "methodology"]
 type: knowledge-note
-sources: ["_raw/processed/2026-11-27_open-hive-playbooks.md", "_raw/processed/2026-11-27_aden-hive-hive-repo.md", "https://www.linkedin.com/legal/user-agreement", "https://api.sejm.gov.pl/eli/acts/DU/2024/1221/text.html", "https://www.rb2b.com/gdpr"]
+sources: ["_raw/processed/2026-11-27_open-hive-playbooks.md", "_raw/processed/2026-11-27_aden-hive-hive-repo.md", "https://www.linkedin.com/legal/user-agreement", "https://api.sejm.gov.pl/eli/acts/DU/2024/1221/text.html", "https://www.rb2b.com/gdpr", "_raw/processed/2026-12-14_gojiberry-claude-linkedin-mcp.md"]
 agent-created: true
 summary: "The 16 public Open Hive agent playbooks (15 sales, 1 marketing) read as one GTM pipeline: what each does, the twelve prompt patterns worth reusing (drafts not sends, tracker as truth, verify side effects, score plus reason), and where they break in the EU"
 ---
@@ -47,6 +47,8 @@ These are vendor prompts. The copy counts are Open Hive's own numbers, and no pl
 | Hygiene | Email Deliverability & Warmup Builder | 1,251 | pauses sequences on its own; never restarts them |
 
 Four send to other people without a review of each message: the Personalized Outbound Email Drip (the operator's "Run" approves the day's batch), Outbound BDR, the Influencer outreach and the Inbound Sales Email Reply Sweep. The other twelve stop at a draft, a table, an alert or a digest sent to me — the page's own line is "The Queen drafts; you approve."
+
+**Another signal list, with claimed results.** [[Gojiberry]]'s [[LinkedIn Outbound from Claude via MCP — Sales Team Playbook|team playbook]] gives eight signals to start with. It calls competitor-content engagement the hottest and mere recent activity the weakest, and does not rank the rest. Unlike these playbooks it states outcomes — about 35% LinkedIn acceptance, 30% reply rate, 1–3 demos per 100 contacted — but they are the vendor's own customer averages, unverified.
 
 ## 🧩 What each playbook does
 

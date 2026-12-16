@@ -5,7 +5,7 @@ enableToc: true
 openToc: true
 tags: ["knowledge", "info", "business", "ai", "agents", "sales", "automation", "lead-generation"]
 type: knowledge-note
-sources: ["_raw/processed/2026-04-14_Autonomous_Sales_Agent_Playbook.md", "_raw/processed/2026-11-27_open-hive-playbooks.md"]
+sources: ["_raw/processed/2026-04-14_Autonomous_Sales_Agent_Playbook.md", "_raw/processed/2026-11-27_open-hive-playbooks.md", "_raw/processed/2026-12-14_gojiberry-claude-linkedin-mcp.md"]
 agent-created: true
 summary: "Playbook for building autonomous AI sales agents replacing $1.4k/mo SaaS stacks with ~$20/mo agent architecture"
 ---
@@ -23,6 +23,10 @@ A playbook by Romàn from [gojiberry.ai](https://gojiberry.ai/) — how to repla
 > [!contradiction] Replies without a human, or drafts only
 > Earlier: the agent handles follow-up "without a human in the loop" and answers a lead in under 2 minutes (source: _raw/processed/2026-04-14_Autonomous_Sales_Agent_Playbook.md)
 > New: Open Hive's Reply Handler & Meeting Booker says "Do NOT auto-send any reply. Save everything as drafts" and flags objections for review; speed comes from the draft being ready, not from sending (source: _raw/processed/2026-11-27_open-hive-playbooks.md)
+
+> [!contradiction] The same author now keeps the rep in the loop
+> Earlier: follow-up runs "without a human in the loop" (source: _raw/processed/2026-04-14_Autonomous_Sales_Agent_Playbook.md)
+> New: Romàn's team playbook of 2026-12-07 gives each reply an AI-drafted answer and "the rep decides what to send"; Review Mode holds every lead and message for approval, and the team chooses when to relax it (source: _raw/processed/2026-12-14_gojiberry-claude-linkedin-mcp.md)
 
 ## 🧩 Architecture — 4 components
 
@@ -71,7 +75,12 @@ Agent: OpenClaw (\$0) + TidyCal (\$29 lifetime) + Resend (\$0) + Claude API (~\$
 
 [[Open Hive Sales Playbooks]] cover the same ground — signal detection, research, triage, copy, a file-or-table CRM — but stop at a draft. The Reply Handler sorts each reply into seven classes (interested, not now, wrong person, objection, unsubscribe, out of office, question) and maps each to a next step: interested → a time slot with the booking link, objection → a draft flagged for my review, unsubscribe → off every sequence at once. My own agent repos follow that model, not the one above ([[Open Hive Playbooks — Fit for My Agent Systems]]).
 
+## 🧩 The newer team design (2026-12-07)
+
+[[LinkedIn Outbound from Claude via MCP — Sales Team Playbook]] is the same author's later version, built for a team of SDRs: [[Gojiberry]] no longer only detects signals, it also sends, from one agent per rep on the rep's own LinkedIn account and inbox, and Claude drives it over MCP. No OpenClaw and no Markdown CRM; meetings sync to HubSpot, Pipedrive or Attio.
+
 ## 🔗 Links
+- [[LinkedIn Outbound from Claude via MCP — Sales Team Playbook]] · [[Gojiberry]]
 - [[Open Hive Sales Playbooks]] · [[Open Hive]] — the approval-first version of the same stack
 - [[AI/KNOWLEDGE/INFO/Agentic Coding|Agentic Coding]] — related concept of AI agents in development
 - [[BUSINESS/TOOLS/Make|Make]], [[BUSINESS/TOOLS/n8n|n8n]] — alternative automation platforms mentioned in comparison
