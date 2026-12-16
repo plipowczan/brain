@@ -5,7 +5,7 @@ enableToc: true
 openToc: true
 tags: ["tool", "ai", "coding-agents", "orchestration", "ide", "workspaces", "mobile", "open-source", "mit"]
 type: tool
-sources: ["_raw/processed/2026-09-06_stablyaiorca Orca is the ADE for working with a fleet of parallel agents.md", "_raw/processed/2026-11-25_2026-11-25-research-version-control-for-ai-agents.md"]
+sources: ["_raw/processed/2026-09-06_stablyaiorca Orca is the ADE for working with a fleet of parallel agents.md", "_raw/processed/2026-11-25_2026-11-25-research-version-control-for-ai-agents.md", "_raw/processed/2026-12-14_pingdotggt3code The best way to control Claude Code, Codex and more from any computer or phone.md"]
 agent-created: true
 agent-reviewed: 2026-10-01
 summary: "stablyai/orca — free MIT desktop ADE for running a fleet of coding agents in parallel, each in its own git worktree, with a mobile companion for steering them from your phone, click-to-prompt Design Mode, native GitHub/Linear and SSH worktrees."
@@ -73,6 +73,7 @@ Two features I'd use immediately:
 
 ## Alternatives considered
 - **[[herdr]]** — the same fleet problem solved terminal-natively: one Rust binary, background server, panes marked working/blocked/idle, SSH reattach. Choose herdr for headless/remote and keyboard-first work, Orca for GUI review, diffs, Design Mode and phone steering.
+- **[[T3 Code]]** — an open-source (MIT) control plane with desktop, web, iOS and Android clients; each thread can have its own worktree. My comparison from the two READMEs: both give a phone view of agents on your own machine and run on your own subscriptions.
 - **[[Grok Build|Cursor]] / VS Code + terminals** — familiar, but no worktree isolation per agent and no cross-agent tracking.
 - **Cloud agent platforms (Devin, Codex Cloud)** — run someone else's runtime on someone else's box; Orca runs *your* subscriptions on *your* machine.
 

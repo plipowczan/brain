@@ -5,7 +5,7 @@ enableToc: true
 openToc: true
 tags: ["tool", "ai", "coding-agents", "harness", "terminal", "orchestration", "rust", "open-source", "apache-2.0"]
 type: tool
-source: "_raw/processed/2026-09-06_herdrdevherdr the runtime your coding agents live on.md"
+sources: ["_raw/processed/2026-09-06_herdrdevherdr the runtime your coding agents live on.md", "_raw/processed/2026-12-14_pingdotggt3code The best way to control Claude Code, Codex and more from any computer or phone.md"]
 agent-created: true
 agent-reviewed: 2026-09-06
 summary: "herdrdev/herdr — a background terminal runtime that owns your coding agents' sessions: agents survive lid-close, network drops and reboots, every pane is marked working/blocked/idle, and agents drive it themselves via CLI and socket API. One Rust binary, Apache 2.0."
@@ -67,6 +67,7 @@ Sits at the same layer as the harness questions in [[Harness Engineering]] — b
 ## Alternatives considered
 - **tmux / screen** — the honest baseline, and herdr borrows the prefix-key muscle memory. What tmux doesn't do is know whether the thing inside a pane is working, blocked or idle, or let an agent drive it as a first-class API.
 - **[[Orca]]** — solves an overlapping problem from the GUI end: a desktop/mobile ADE with per-agent git worktrees, diffs and mobile steering. herdr is the terminal-native, headless-friendly, single-binary answer; Orca is the IDE-shaped one.
+- **[[T3 Code]]** — also from the GUI end: one server with desktop, web and phone clients showing the same threads. herdr owns terminals; T3 Code gives the agents its own interface.
 - **Running agents in IDE terminals** — zero setup, but nothing survives a restart and nothing tells you which one is waiting.
 
 ## Resources
