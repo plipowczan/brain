@@ -5,7 +5,7 @@ enableToc: true
 openToc: true
 tags: ["knowledge", "info", "public-speaking", "presentation", "research", "evidence-based", "compiled", "practice"]
 type: compiled-note
-source: "_raw/research-workspaces/wystapienia-publiczne-prelekcje/report.md"
+sources: ["_raw/research-workspaces/wystapienia-publiczne-prelekcje/report.md", "_raw/processed/2026-12-07_2026-12-07-research-trening-artykulacji-15-minut-dziennie.md"]
 agent-created: true
 agent-reviewed: 2026-11-06
 summary: "Eleven techniques for improving between talks and around them — spaced rehearsal, self-review, peer dry run, clubs, retrospective, signature talk, reuse, YouTube artefact, ethics, abstract, Polish/English layer — evidence graded; Polish speech tempo left open."
@@ -92,6 +92,19 @@ Siblings: [[Talk Narrative and Structure]], [[Slides for Technical Talks]],
   was discarded. I do not import the English 130–150 words per minute, and the Polish "4–5 syllables per
   second" figure circulating online is second-hand. The first move is to record one full run and measure
   syllables per second with pauses removed. See [[Delivery and Stage Operations]] for the voice controls.
+  - *Update 2026-12-07, from [[Articulation Training in 15 Minutes a Day]] (item 29).* The "4–5
+    syllables per second" figure traces to a handbook chapter on speech disfluency (Woźniak 2012),
+    quoted by Cholewiak 2016 and Michalik et al. 2018. It describes colloquial speech with pauses
+    left out. Measured Polish adult references exist: an articulation rate (pauses excluded) of about
+    5.1–5.5 syllables per second in task dialogues and reading (Karpiński et al. 2014; Yu et al.
+    2014). Instruction givers spoke faster than followers, 5.43 against 4.88, and a presenter is in
+    the giver role. There is still no Polish norm for talks or lectures, and no number for me, so
+    the item stays open.
+  - *How to measure it:* a 2–3 minute talk excerpt plus 1 minute of a fixed reading passage, same
+    phone and room each time. Count syllables from the text by hand (vowel letters; not "i" before
+    another vowel; not the prepositions z/w). Remove silences of about 0.15–0.2 s or longer with
+    Praat's "To TextGrid (silences)", and filled pauses too. Report articulation rate (pauses
+    excluded) and speaking rate (pauses included) separately.
 - **No evidence about Polish talks.** The language-layer advice is expert practice. No study tests English
   slides with Polish narration.
 - **Data-retention terms of LLM tools used as a rehearsal partner** were not verified. Do not paste a
@@ -113,6 +126,7 @@ Siblings: [[Talk Narrative and Structure]], [[Slides for Technical Talks]],
 - [[Public Speaking]] — hub note
 - [[Talk Narrative and Structure]] · [[Slides for Technical Talks]] · [[Delivery and Stage Operations]]
 - [[What Carries Over Between Talks]] — my own record of what survives from one talk to the next
+- [[Articulation Training in 15 Minutes a Day]] — daily articulation routine; tempo measurement method (item 29)
 - [[The Art of Public Speaking]] — a classic on preparing and delivering a speech
 - [[TED Talks]] — Anderson on preparing a talk
 

@@ -5,7 +5,7 @@ enableToc: true
 openToc: true
 tags: ["knowledge", "info", "public-speaking", "presentation", "research", "evidence-based", "compiled"]
 type: compiled-note
-source: "_raw/research-workspaces/wystapienia-publiczne-prelekcje/report.md"
+sources: ["_raw/research-workspaces/wystapienia-publiczne-prelekcje/report.md", "_raw/processed/2026-12-07_2026-12-07-research-trening-artykulacji-15-minut-dziennie.md"]
 agent-created: true
 agent-reviewed: 2026-11-06
 summary: "Eleven techniques for the day itself — voice, body, nerves, camera versus room, recovery, stage tech, question channel, moderator contract, demo reset, room recon, backup kit — evidence graded."
@@ -32,6 +32,7 @@ Siblings: [[Talk Narrative and Structure]], [[Slides for Technical Talks]],
 | Technique | What it is | Priority |
 |---|---|---|
 | **Voice** | Four separately trainable controls. Pace: measured in syllables per second, not a borrowed words-per-minute figure. Pauses: 15–20 planned silent ones of 1–3 seconds around the key sentences. Projection: sized to the microphone, not the room. Fillers: cut down, not out, by habit reversal. Measure each from a recording. | Pauses high and nearly free; fillers medium |
+| **Articulation** | A fifth control, researched separately in [[Articulation Training in 15 Minutes a Day]]. On the day, use "overenunciate" as the inner cue: in a study of 12 talkers it gave the largest intelligibility gain over habitual speech, 26 percentage points against 15 for "speak clearly" (Lam & Tjaden 2013). Its risk is slowing down and sounding unnatural, so I keep clear speech at or above about 80% of my habitual syllables per second (the research run's threshold, not from a source). Right before the talk, the cork exercise primes articulation: 2–3 minutes of reading with the cork, then a minute without, never more than 3–5 minutes at a stretch. Its effect fades within minutes (Niebuhr et al. 2026), so it is a primer, not training. An SOVT reset (straw phonation or lip trills) belongs to the voice warm-up, not to diction. | Medium; the cue costs nothing |
 | **Body, stage position, pointer** | Stand beside the screen where I can see both the slide and the room (Weatherman), not behind the lectern (Bunker). Let hands gesture. Point with the body or with a highlight built into the slide, and treat the laser as an occasional tool (Lightsaber), not a crutch (Laser Weapons). | Medium; slide-built highlights high for recorded talks |
 | **Speaking anxiety** | In the last minutes, relabel the racing heart as readiness ("I am excited") instead of trying to calm down, remind myself the audience sees far less than I feel, use slow long exhales if I want a physical lever, skip power posing. The one intervention with a large effect is repeated exposure. | Medium; cheap enough to always do |
 
@@ -73,6 +74,7 @@ Siblings: [[Talk Narrative and Structure]], [[Slides for Technical Talks]],
 | Anonymous question tool | "Upvotes surface the best questions" and "it fixes the gender gap" | One early upvote raised final ratings by 25% in a randomised study (Muchnik, Aral & Taylor 2013), so vote ranking snowballs; the moderator should not treat the top as fixed. Questions typed into a named chat showed the same gender gap as spoken ones (Zhang et al. 2023), so default anonymity is what matters. The classic disaster was a named Twitter feed projected behind the speaker without moderation: the failure was the projection, not anonymity. |
 | Time signals | "A time card keeps a speaker on time" | Enforcement does. How strictly limits were enforced was among the main predictors of overrunning across 11 conferences (Edlund et al. 2018). |
 | Demo reset | "It makes the demo deterministic" | False for demos built on LLM calls: a reset restores an agent's inputs, not its outputs. |
+| Vocal warm-up backstage | "It makes the diction clearer" | Breathing, SOVT and voice exercises are tested on voice measures (phonation time, voice handicap scores), not on articulation, and no study found shows clearer connected speech afterwards. Lip and tongue exercises without speech have no evidence of carrying over to speech either (Cochrane CD009383). Warm up for the voice; for diction, use speech itself: the cue above, or a minute of voiced syllable rows ([[Articulation Training in 15 Minutes a Day]], items 1–8). |
 
 ### Where the evidence is thin
 
@@ -120,6 +122,7 @@ Siblings: [[Talk Narrative and Structure]], [[Slides for Technical Talks]],
 
 - [[Conference Talk Craft]] — wave one: demo strategy, environment hygiene, data leaks, Q&A protocol
 - [[Public Speaking]] — hub note
+- [[Articulation Training in 15 Minutes a Day]] — daily articulation routine, pre-talk primer, triage and red flags
 - [[Talk Narrative and Structure]] · [[Slides for Technical Talks]] · [[Practising and Reviewing Talks]]
 - [[The Art of Public Speaking]] — Carnegie on voice and emphasis
 - [[TED Talks]] — Anderson on stage fright and delivery

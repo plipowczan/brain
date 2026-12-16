@@ -7,6 +7,7 @@ tags: ["knowledge", "info", "health", "hashimoto", "thyroid", "diet", "evidence-
 type: knowledge-note
 agent-created: true
 agent-reviewed: 2026-06-21
+sources: ["_raw/processed/2026-12-07_2026-12-07-research-trening-artykulacji-15-minut-dziennie.md"]
 summary: "Evidence-based diet management for Hashimoto's — iodine caution, goitrogens overstated, selenium nuance, gluten, fasting, levothyroxine timing. Each claim flagged by evidence strength."
 ---
 
@@ -109,6 +110,7 @@ Every dedicated timing claim **failed verification** (rate-limited/inconclusive)
 
 ## 🔗 See also
 - [[Strength Training for Desk Workers 40+]] — evidence-flagged research on resistance training tailored to Hashimoto's + a weekly 24h fast (protein/leucine dosing, fasted-training interaction, thyroid-specific caveats).
+- [[Articulation Training in 15 Minutes a Day]]: item 40 lists the voice and speech red flags. Overt hypothyroidism changes voice measures and subclinical does not (Ersoz Unlu 2022). There are no data on treated, euthyroid Hashimoto's, which is an absence of data, not reassurance. New slow speech, a lower or muffled voice, or a feeling of an enlarged tongue is a reason to check my thyroid status before drilling harder.
 
 ---
 Template: [[templates/knowledge_note_info]]

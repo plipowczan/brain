@@ -7,7 +7,8 @@ tags: ["knowledge", "info", "public-speaking", "presentation"]
 type: knowledge-note
 agent-created: true
 agent-reviewed: 2026-11-06
-summary: "Hub for speaking craft — the researched playbook in five notes, the two canonical books, and where they agree and contradict each other."
+sources: ["_raw/processed/2026-12-07_2026-12-07-research-trening-artykulacji-15-minut-dziennie.md"]
+summary: "Hub for speaking craft — the researched playbook in five notes, an articulation-training report, the two canonical books, and where they agree and contradict each other."
 ---
 
 # Public Speaking
@@ -31,6 +32,7 @@ The material here is cut for that, not for professional speaking.
 | [[Slides for Technical Talks]] | Wave 2: 14 slide techniques — assertion-evidence, code on slides, diagram builds, legibility, accessibility — each checked against what survives a Marp PDF export. |
 | [[Delivery and Stage Operations]] | Wave 2: 11 techniques for the day itself — voice, body, nerves, recovery, stage tech, question channel, moderator contract, demo reset, room recon, backup kit. |
 | [[Practising and Reviewing Talks]] | Wave 2: 11 techniques around the talk — spaced rehearsal, self-review, dry run, clubs, retrospective, signature talk, reuse, abstract, ethics, Polish/English layer. |
+| [[Articulation Training in 15 Minutes a Day]] | A separate research run: 40 exercises, tools and methods for clearer Polish articulation, graded by evidence, with a 15-minute daily plan, a triage table (when to see a logopeda instead) and measurements at weeks 0, 4 and 8. |
 | [[TED Talks]] | Chris Anderson. The idea is the payload; trust before content; the five-step explanation ladder. |
 | [[The Art of Public Speaking]] | Dale Carnegie, 1915. Emphasis and monotony, gesture from real feeling, the voice as a trained instrument, and an eight-question argument test. |
 | [[What Carries Over Between Talks]] | Audit of my own preparation across a series of talks: the lessons get re-solved instead of banked, and the effort drifts to the deck. |
@@ -73,11 +75,15 @@ effect as a reason to close after Q&A. Both books above repeat at least one of t
 the wrong reason is removed. The four wave-2 notes repeat the exercise: each has a "sound practice,
 wrong justification" table, and the gaps they could not close are named instead of filled — for
 example, my own speaking tempo in Polish is still open in [[Practising and Reviewing Talks]].
+[[Articulation Training in 15 Minutes a Day]] adds the counting method and a measured Polish
+reference, but not my own number.
 
 ## 📖 Further reading
 
 - Research workspace with the full field-by-field data:
   `_raw/research-workspaces/wystapienia-publiczne-prelekcje/`
+- Research workspace behind the articulation report:
+  `_raw/research-workspaces/trening-artykulacji-15-minut-dziennie/`
 - [[The Leader In You]] — the adjacent skill: the room after the talk rather than the stage
 - [[Progressive Disclosure]] — the same layered-reveal principle, applied to knowledge bases
 
